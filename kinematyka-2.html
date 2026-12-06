@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Rozgrzewka: kinematyka 2 – rzut poziomy i ruch po okręgu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gelasio:wght@500;600;700&family=Source+Sans+3:wght@400;600;700&display=swap">
+<style>
+:root{
+  --bg:#F5F7FA; --paper:#FFFFFF; --ink:#16233A; --muted:#55627A; --line:#D7DEE8;
+  --navy:#1B3A6B; --azure:#2E6DA4; --berry:#C2185B; --emerald:#1B7A5A; --amber:#B8860B;
+  --ok-bg:#E6F4EE; --bad-bg:#FBE7EF; --note-bg:#EEF4FB; --sel-bg:#E3EDF8;
+  --display:"Gelasio","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
+  --body:"Source Sans 3","Segoe UI",system-ui,-apple-system,sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0F1724; --paper:#162236; --ink:#E6ECF5; --muted:#9AA8BE; --line:#2A3A55;
+  --navy:#9DB8E6; --azure:#6FA6DC; --berry:#F06292; --emerald:#4DC497; --amber:#E2B34A;
+  --ok-bg:#123629; --bad-bg:#3A1626; --note-bg:#17304F; --sel-bg:#1E3A5F; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0F1724; --paper:#162236; --ink:#E6ECF5; --muted:#9AA8BE; --line:#2A3A55;
+  --navy:#9DB8E6; --azure:#6FA6DC; --berry:#F06292; --emerald:#4DC497; --amber:#E2B34A;
+  --ok-bg:#123629; --bad-bg:#3A1626; --note-bg:#17304F; --sel-bg:#1E3A5F; color-scheme:dark}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.5;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
+  padding-top:max(20px,env(safe-area-inset-top,0px));padding-bottom:max(40px,env(safe-area-inset-bottom,0px))}
+.wrap{max-width:660px;margin:0 auto;display:flex;flex-direction:column;gap:18px;width:100%}
+.eyebrow{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--azure);font-weight:700}
+h1,h2{font-family:var(--display);color:var(--navy);text-wrap:balance;margin:0;line-height:1.2}
+h1{font-size:30px} h2{font-size:21px;font-weight:600}
+p{margin:0}
+.muted{color:var(--muted)}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:20px;display:flex;flex-direction:column;gap:14px;min-width:0}
+label{font-weight:600}
+input[type=text]{font:inherit;padding:12px 14px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);width:100%}
+input[type=text]:focus-visible{outline:3px solid var(--azure);outline-offset:1px}
+.btn{font:inherit;font-weight:700;border:0;border-radius:8px;padding:13px 18px;background:var(--navy);color:var(--paper);cursor:pointer;align-self:flex-start}
+.btn.secondary{background:transparent;color:var(--navy);border:1px solid var(--line)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+button:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.facts{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:15px;color:var(--muted)}
+.facts b{color:var(--ink)}
+.bar{height:6px;background:var(--line);border-radius:3px;overflow:hidden}
+.bar>span{display:block;height:100%;background:var(--azure);transition:width .25s}
+.qhead{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums}
+.zhead{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline}
+.zhead .z{font-family:var(--display);font-weight:700;font-size:19px;color:var(--navy)}
+.zhead .t{font-size:13px;color:var(--muted)}
+.ctx{border-left:3px solid var(--line);padding-left:12px}
+.cmd{font-weight:700}
+.opts{display:flex;flex-direction:column;gap:10px}
+.opt{font:inherit;text-align:left;display:flex;gap:12px;align-items:flex-start;width:100%;padding:12px 14px;border:1.5px solid var(--line);border-radius:8px;background:var(--paper);color:var(--ink);cursor:pointer}
+.opt .k{font-weight:700;color:var(--azure);min-width:1.3em}
+.opt:hover:not(:disabled){border-color:var(--azure)}
+.opt.sel{border-color:var(--azure);background:var(--sel-bg)}
+.opt:disabled,.pill:disabled,.pfb:disabled{cursor:default}
+.ok{border-color:var(--emerald)!important;background:var(--ok-bg)!important}
+.bad{border-color:var(--berry)!important;background:var(--bad-bg)!important}
+.pf{display:flex;flex-direction:column;gap:10px}
+.pfrow{display:grid;grid-template-columns:1.6em 1fr auto;gap:10px;align-items:start;border-top:1px solid var(--line);padding-top:10px}
+.pfrow .n{font-weight:700;color:var(--azure)}
+.pfrow .s{min-width:0}
+.pfbtns{display:flex;gap:6px}
+.pfb{font:inherit;font-weight:700;width:44px;height:40px;border:1.5px solid var(--line);border-radius:8px;background:var(--paper);color:var(--ink);cursor:pointer}
+.pfb.sel{border-color:var(--azure);background:var(--sel-bg)}
+.note{grid-column:2 / -1;font-size:15px;display:flex;flex-direction:column;gap:6px}
+.fill{line-height:2.3}
+.gap{display:inline-flex;gap:4px;flex-wrap:wrap;vertical-align:middle}
+.pill{font:inherit;font-size:16px;line-height:1.3;padding:5px 10px;border:1.5px solid var(--line);border-radius:999px;background:var(--paper);color:var(--ink);cursor:pointer}
+.pill.sel{border-color:var(--azure);background:var(--sel-bg);font-weight:600}
+.gaplab{font-size:12px;font-weight:700;color:var(--azure);margin-right:2px}
+.abgrid{display:flex;flex-direction:column;gap:12px}
+.abrow{display:flex;gap:10px;flex-wrap:wrap}
+.abrow .opt{flex:1 1 140px;width:auto}
+.why{border-left:4px solid var(--amber);background:var(--note-bg);padding:12px 14px;border-radius:0 8px 8px 0;display:flex;flex-direction:column;gap:10px}
+.verdict{font-weight:700}
+.verdict.good{color:var(--emerald)} .verdict.wrong{color:var(--berry)}
+.wrongbox{border-left:4px solid var(--berry);background:var(--bad-bg);padding:10px 12px;border-radius:0 8px 8px 0;display:flex;flex-direction:column;gap:6px;font-size:16px}
+.wrongbox .h{font-weight:700;color:var(--berry);font-size:14px;text-transform:uppercase;letter-spacing:.04em}
+.stepsbox{display:flex;flex-direction:column;gap:6px}
+.stepsbox .h{font-weight:700;color:var(--navy);font-size:14px;text-transform:uppercase;letter-spacing:.04em}
+.stepsbox ol{margin:0;padding-left:1.4em;display:flex;flex-direction:column;gap:4px}
+.formula{font-family:var(--display);font-style:italic;white-space:nowrap}
+.score{font-family:var(--display);font-size:56px;color:var(--navy);line-height:1;font-variant-numeric:tabular-nums}
+.score small{font-size:24px;color:var(--muted)}
+.mistakes{display:flex;flex-direction:column;gap:10px;padding:0;margin:0;list-style:none}
+.mistakes li{border-top:1px solid var(--line);padding-top:10px;display:flex;flex-direction:column;gap:2px}
+.mistakes .n{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.copybox{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:14px;background:var(--bg);border:1px dashed var(--line);border-radius:8px;padding:12px;white-space:pre-wrap;word-break:break-word;user-select:all}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.toast{font-size:14px;color:var(--emerald);font-weight:600}
+textarea{font:inherit;font-size:15px;padding:12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);width:100%;resize:vertical}
+textarea:focus-visible{outline:3px solid var(--azure);outline-offset:1px}
+.tablewrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--muted);font-weight:600}
+.meter{display:inline-block;height:8px;border-radius:4px;background:var(--line);width:80px;vertical-align:middle;overflow:hidden;margin-right:8px}
+.meter>i{display:block;height:100%;background:var(--berry)}
+.hot{color:var(--berry);font-weight:700}
+.keylist{display:flex;flex-direction:column;gap:14px}
+.keyitem{border-top:1px solid var(--line);padding-top:12px;display:flex;flex-direction:column;gap:6px}
+.keyitem .ans{color:var(--emerald);font-weight:600}
+@media (prefers-reduced-motion: reduce){.bar>span{transition:none}}
+</style>
+</head>
+<body>
+<main class="wrap">
+
+  <section id="start" class="wrap">
+    <div>
+      <div class="eyebrow">Rozgrzewka przed lekcją · fizyka rozszerzona</div>
+      <h1>Kinematyka 2: ruchy złożone i ruch po okręgu</h1>
+    </div>
+    <div class="facts">
+      <span><b>8</b> zadań</span><span><b>16</b> pkt</span><span>około <b>7 min</b></span><span>zadania w stylu matury CKE</span>
+    </div>
+    <div class="card">
+      <label for="imie">Twoje imię i pierwsza litera nazwiska</label>
+      <input type="text" id="imie" placeholder="np. Ola K." autocomplete="name" maxlength="40">
+      <p class="muted" style="font-size:15px">Zaznacz odpowiedź i kliknij „Sprawdź”. Zobaczysz, co jest dobrze, co źle i dlaczego. Gdy się pomylisz, dostaniesz też wyjaśnienie Twojego błędu i rozwiązanie krok po kroku. Na końcu skopiujesz wynik i wkleisz go na Discordzie.</p>
+      <p id="nameMsg" role="alert" style="color:var(--berry);font-weight:600;font-size:15px" hidden>Wpisz imię i pierwszą literę nazwiska (co najmniej 2 znaki).</p>
+      <button class="btn" id="startBtn">Zaczynam</button>
+    </div>
+    <p class="muted" style="font-size:14px">Zakres: podstawa programowa, fizyka rozszerzona, dział II (pkt 7–9 i 11): ruch złożony jako suma ruchów prostych, rzut poziomy, ruch jednostajny po okręgu (okres, częstotliwość, prędkość liniowa i kątowa, przyspieszenie dośrodkowe), ruch niejednostajny po okręgu.</p>
+  </section>
+
+  <section id="quiz" class="wrap" hidden>
+    <div class="qhead"><span id="qnum"></span><span id="qscore"></span></div>
+    <div class="bar"><span id="qbar" style="width:0%"></span></div>
+    <div class="card" id="qcard"></div>
+  </section>
+
+  <section id="result" class="wrap" hidden>
+    <div>
+      <div class="eyebrow">Wynik</div>
+      <h1 id="rname"></h1>
+    </div>
+    <div class="score" id="rscore"></div>
+    <div class="card">
+      <h2>Wyślij wynik</h2>
+      <p>Skopiuj wynik i wklej go na Discordzie na kanale lekcji.</p>
+      <div class="copybox" id="rcopy"></div>
+      <div class="row">
+        <button class="btn" id="copyBtn">Kopiuj wynik</button>
+        <span class="toast" id="copyMsg" hidden></span>
+      </div>
+    </div>
+    <div class="card">
+      <h2>Do powtórki</h2>
+      <ul class="mistakes" id="rmiss"></ul>
+    </div>
+    <button class="btn secondary" id="againBtn">Rozwiąż jeszcze raz</button>
+  </section>
+
+  <section id="teacher" class="wrap" hidden>
+    <div>
+      <div class="eyebrow">Tylko dla Ciebie · panel nauczyciela</div>
+      <h1 id="tTitle"></h1>
+    </div>
+    <div class="card">
+      <h2>Wyniki uczniów</h2>
+      <label for="paste">Wklej wiadomości z kanału Discorda (może być cały kanał naraz)</label>
+      <textarea id="paste" rows="5"></textarea>
+      <div class="row"><button class="btn" id="statBtn">Policz</button><span class="muted" id="statInfo"></span></div>
+      <div id="stats"></div>
+    </div>
+    <div class="card">
+      <h2>Klucz odpowiedzi</h2>
+      <div id="key" class="keylist"></div>
+    </div>
+    <button class="btn secondary" id="backBtn">Wróć do quizu</button>
+  </section>
+
+  <button class="btn secondary" id="teacherBtn" hidden style="align-self:center">Panel nauczyciela</button>
+
+</main>
+
+<script>
+const QUIZ = "Kinematyka 2";
+const T = [
+  { type:"mc", topic:"Składanie ruchów",
+    ctx:"Łódka płynie przez rzekę. Wioślarz cały czas ustawia dziób prostopadle do brzegu i wiosłuje tak samo mocno. Nurt rzeki znosi łódkę w dół rzeki. Ruch łódki to suma dwóch ruchów: w poprzek rzeki (wiosła) i wzdłuż rzeki (nurt).",
+    cmd:"Dokończ zdanie. Wybierz właściwą odpowiedź spośród podanych.",
+    stem:"W porównaniu z jeziorem (woda stoi) czas przepłynięcia na drugi brzeg jest",
+    opts:["taki sam, ale łódka przybije niżej.","dłuższy, bo nurt spowalnia łódkę.","krótszy, bo nurt dodaje łódce prędkości.","taki sam, a łódka przybije naprzeciwko."], ok:0,
+    w:{ 1:"Nurt płynie wzdłuż brzegu, czyli prostopadle do kierunku, w którym wiosłuje wioślarz. Prędkość nurtu nie ma składowej „w poprzek rzeki”, więc nie może spowolnić przeprawy. Ruchy w prostopadłych kierunkach są od siebie niezależne.",
+        2:"Nurt rzeczywiście zwiększa wypadkową prędkość łódki względem brzegu, ale tylko wzdłuż rzeki. Na czas przeprawy wpływa wyłącznie prędkość w poprzek rzeki, a tę daje tylko wiosłowanie — taka sama jak na jeziorze.",
+        3:"Czas się zgadza, ale miejsce nie. Przez cały czas przeprawy nurt przesuwa łódkę w dół rzeki, więc łódka przybije niżej niż naprzeciwko miejsca startu. Żeby trafić naprzeciwko, trzeba skierować dziób trochę pod prąd." },
+    steps:["Rozłóż ruch na dwa niezależne: w poprzek rzeki i wzdłuż rzeki.","W poprzek: tylko wiosłowanie, prędkość jak na jeziorze → ten sam czas przeprawy.","Wzdłuż: tylko nurt → przez ten czas łódka przesuwa się w dół rzeki.","Wypadkowa prędkość to suma wektorów; tor jest ukośny."],
+    e:"<b>Zapamiętaj:</b> ruch złożony = suma niezależnych ruchów prostych. Ruch w jednym kierunku nie wpływa na ruch w kierunku prostopadłym." },
+
+  { type:"pf", topic:"Rzut poziomy",
+    ctx:"Kulka A toczy się po stole i spada z jego krawędzi (rzut poziomy). W tej samej chwili z tej samej wysokości upuszczono kulkę B (spadek swobodny). Opór powietrza pomijamy.",
+    cmd:"Oceń prawdziwość poniższych zdań. Zaznacz P, jeśli zdanie jest prawdziwe, albo F – jeśli jest fałszywe.",
+    items:[
+      { s:"Obie kulki uderzą w podłogę w tej samej chwili.", v:true,
+        e:"W pionie obie kulki zaczynają z prędkością 0 i spadają z przyspieszeniem g. Ruch poziomy kulki A tego nie zmienia.",
+        w:"Wydaje się, że kulka A ma „dłuższą drogę”, więc leci dłużej. Ale czas spadania zależy tylko od ruchu w pionie: wysokość ta sama, prędkość pionowa na starcie 0, przyspieszenie g — u obu kulek tak samo. Ruch poziomy nie przeszkadza w spadaniu." },
+      { s:"W czasie lotu pozioma składowa prędkości kulki A się nie zmienia.", v:true,
+        e:"W poziomie nic nie działa na kulkę (opór pomijamy), więc w poziomie porusza się ruchem jednostajnym.",
+        w:"Przyspieszenie g działa tylko w pionie. W poziomie nie ma żadnego przyspieszenia, więc pozioma składowa prędkości pozostaje taka, jak w chwili zjechania ze stołu. Rośnie tylko składowa pionowa." },
+      { s:"Tor kulki A względem podłogi jest łukiem okręgu.", v:false,
+        e:"Ruch jednostajny w poziomie + jednostajnie przyspieszony w pionie dają tor w kształcie paraboli.",
+        w:"Łuk okręgu powstałby, gdyby coś ciągle kierowało kulkę do jednego środka (jak sznurek). W rzucie poziomym kulka w poziomie jedzie jednostajnie, a w pionie spada coraz szybciej (y rośnie jak t²). Taki tor to parabola." }
+    ]},
+
+  { type:"fill", topic:"Rzut poziomy – porównanie",
+    ctx:"Z tego samego balkonu wyrzucono poziomo dwie piłki. Druga piłka dostała 2 razy większą prędkość początkową niż pierwsza. Opór powietrza pomijamy.",
+    cmd:"Uzupełnij zdania. Wybierz właściwą odpowiedź w każdej luce.",
+    parts:["W porównaniu z pierwszą piłką druga piłka leci ",
+      {o:["tak samo długo","2 razy dłużej"], w:"Czas lotu w rzucie poziomym zależy tylko od wysokości, bo w pionie obie piłki zaczynają z prędkością 0 i spadają z przyspieszeniem g. Prędkość pozioma nie zmienia czasu spadania."},
+      ", spada na ziemię ",
+      {o:["2 razy dalej","4 razy dalej"], w:"4 razy wyszłoby, gdyby zasięg zależał od kwadratu prędkości. W poziomie piłka porusza się jednostajnie: zasięg = v₀ · t. Czas lotu jest taki sam, prędkość 2 razy większa, więc zasięg 2 razy większy."},
+      " od balkonu (w poziomie), a jej przyspieszenie w czasie lotu jest ",
+      {o:["takie samo","2 razy większe"], w:"Przyspieszenie w rzucie poziomym to zawsze g, skierowane pionowo w dół — niezależnie od tego, jak mocno rzucisz. Większa prędkość początkowa nie oznacza większego przyspieszenia."}],
+    steps:["Pion: obie piłki spadają z tej samej wysokości od v = 0 z przyspieszeniem g → ten sam czas lotu.","Poziom: ruch jednostajny, zasięg z = v₀ · t.","t takie samo, v₀ 2 razy większe → z 2 razy większy.","Przyspieszenie obu piłek: g, pionowo w dół."],
+    e:"<b>Zapamiętaj:</b> w rzucie poziomym czas lotu zależy tylko od wysokości: <span class=\"formula\">t = √(2h/g)</span>, a zasięg <span class=\"formula\">z = v₀·t</span>." },
+
+  { type:"mc", topic:"Prędkość w ruchu po okręgu",
+    ctx:"Kamień przywiązany do sznurka krąży ruchem jednostajnym po okręgu w płaszczyźnie poziomej. W pewnej chwili sznurek się zrywa. Patrzymy z góry.",
+    cmd:"Dokończ zdanie. Wybierz właściwą odpowiedź spośród podanych.",
+    stem:"Tuż po zerwaniu sznurka kamień porusza się",
+    opts:["wzdłuż stycznej do okręgu.","wzdłuż promienia, na zewnątrz okręgu.","wzdłuż promienia, do środka okręgu.","dalej po łuku tego okręgu."], ok:0,
+    w:{ 1:"Kamień nie jest „wyrzucany” na zewnątrz. W ruchu po okręgu jego prędkość jest zawsze styczna do okręgu. Po zerwaniu sznurka nic nie zmienia tej prędkości, więc kamień leci po stycznej. Odczucie „wyrzucania” to bezwładność widziana z obracającego się układu.",
+        2:"Do środka ciągnął sznurek. Gdy się zerwał, nic już kamienia do środka nie ciągnie. Kamień zachowuje prędkość, jaką miał w chwili zerwania — a ta była styczna do okręgu.",
+        3:"Żeby poruszać się po łuku, ciało musi mieć przyspieszenie do środka okręgu, a to dawał sznurek. Bez sznurka kamień porusza się po linii prostej, w kierunku prędkości z chwili zerwania, czyli po stycznej." },
+    steps:["W ruchu po okręgu wektor prędkości jest w każdej chwili styczny do okręgu.","Sznurek zmieniał tylko kierunek prędkości (przyspieszenie dośrodkowe).","Po zerwaniu nic nie zmienia prędkości → kamień leci prosto, po stycznej."],
+    e:"<b>Zapamiętaj:</b> prędkość w ruchu po okręgu jest zawsze styczna do toru, a przyspieszenie dośrodkowe — prostopadłe do niej, do środka. Tak lecą iskry spod szlifierki." },
+
+  { type:"ab", topic:"Prędkość liniowa i kątowa",
+    ctx:"Ziemia obraca się wokół własnej osi. Razem z nią krążą po okręgach Kraków i Quito (miasto leżące na równiku). Kraków leży bliżej osi obrotu Ziemi niż Quito.",
+    cmd:"Dokończ zdanie. Wybierz odpowiedź A albo B oraz jej uzasadnienie 1., 2. albo 3.",
+    stem:"Prędkość liniowa Quito w porównaniu z prędkością liniową Krakowa jest",
+    A:["większa,","taka sama,"], okA:0,
+    R:["oba miasta mają ten sam okres obrotu: 24 h.","na równiku przyspieszenie dośrodkowe jest równe zeru.","przy tej samej prędkości kątowej v rośnie z promieniem."], okR:2,
+    wA:[null,"Oba miasta mają ten sam okres i tę samą prędkość kątową ω. Ale prędkość liniowa to v = ω·r, a Quito krąży po dużo większym okręgu (promień = promień Ziemi). W tym samym czasie (24 h) Quito pokonuje dłuższą drogę, więc ma większą prędkość."],
+    wR:["To zdanie jest prawdziwe, ale z niego wynika tylko, że oba miasta mają tę samą prędkość KĄTOWĄ. Prędkość liniowa zależy jeszcze od promienia okręgu, po którym krąży punkt.","To zdanie jest fałszywe. Quito krąży po okręgu, więc ma przyspieszenie dośrodkowe a = ω²r — i to największe na Ziemi, bo r jest tam największe. Zero jest na biegunach (r = 0).",null],
+    steps:["Cała Ziemia obraca się raz na 24 h → ten sam okres T i ta sama prędkość kątowa ω = 2π/T dla obu miast.","Promień okręgu to odległość od osi Ziemi: dla Quito ok. 6400 km, dla Krakowa ok. 4100 km.","v = ω·r → większe r daje większe v. Quito: ok. 465 m/s, Kraków: ok. 300 m/s."],
+    e:"Poprawnie: <b>A3</b>.<br><b>Zapamiętaj:</b> punkty jednej obracającej się bryły mają to samo ω, ale różne <span class=\"formula\">v = ω·r</span>." },
+
+  { type:"pf", topic:"Okres, częstotliwość, ω",
+    ctx:"Bęben pralki obraca się ruchem jednostajnym. Przy wirowaniu pralka przełącza się na 2 razy więcej obrotów na minutę. Skarpetka leży przy ściance bębna. Wzory: <span class=\"formula\">f = 1/T</span>, <span class=\"formula\">ω = 2πf</span>, <span class=\"formula\">a<sub>d</sub> = ω²r</span>.",
+    cmd:"Oceń prawdziwość poniższych zdań. Zaznacz P, jeśli zdanie jest prawdziwe, albo F – jeśli jest fałszywe.",
+    items:[
+      { s:"Po przełączeniu okres obrotu bębna jest 2 razy krótszy.", v:true,
+        e:"2 razy więcej obrotów na minutę = 2 razy większa częstotliwość f. <span class=\"formula\">T = 1/f</span>, więc okres 2 razy krótszy.",
+        w:"Okres to czas jednego obrotu. Jeśli w ciągu minuty bęben robi 2 razy więcej obrotów, to na jeden obrót potrzebuje 2 razy mniej czasu. Okres i częstotliwość są odwrotnie proporcjonalne: T = 1/f." },
+      { s:"Po przełączeniu prędkość kątowa bębna jest 2 razy mniejsza.", v:false,
+        e:"<span class=\"formula\">ω = 2πf</span>: częstotliwość 2 razy większa → prędkość kątowa 2 razy WIĘKSZA.",
+        w:"Prędkość kątowa mówi, jak duży kąt bęben zakreśla w sekundzie. Więcej obrotów na minutę → większy kąt na sekundę → większe ω. Mylisz pewnie ω z okresem: to okres zmalał 2 razy, a ω wzrosła 2 razy (ω = 2π/T)." },
+      { s:"Po przełączeniu przyspieszenie dośrodkowe skarpetki jest 4 razy większe.", v:true,
+        e:"<span class=\"formula\">a<sub>d</sub> = ω²r</span>: ω 2 razy większa, r to samo → a<sub>d</sub> 2² = 4 razy większe.",
+        w:"Przyspieszenie dośrodkowe zależy od KWADRATU prędkości kątowej: a = ω²r. Promień bębna się nie zmienia, ω rośnie 2 razy, więc a rośnie 2 · 2 = 4 razy. Dlatego szybkie wirowanie tak mocno odciska wodę z prania." }
+    ]},
+
+  { type:"mc", topic:"Ruch niejednostajny po okręgu",
+    ctx:"Samochód jedzie po zakręcie w kształcie łuku okręgu i na tym zakręcie przyspiesza (jego szybkość rośnie). Przyspieszenie ma wtedy dwie składowe: styczną (zmienia wartość prędkości) i dośrodkową (zmienia kierunek prędkości).",
+    cmd:"Dokończ zdanie. Wybierz właściwą odpowiedź spośród podanych.",
+    stem:"Wektor wypadkowego przyspieszenia samochodu jest skierowany",
+    opts:["ukośnie: do środka łuku i do przodu.","dokładnie do środka łuku, prostopadle do prędkości.","dokładnie do przodu, stycznie do toru jazdy.","ukośnie: na zewnątrz łuku i do przodu."], ok:0,
+    w:{ 1:"Dokładnie do środka okręgu przyspieszenie jest tylko w ruchu JEDNOSTAJNYM po okręgu (stała szybkość). Tu szybkość rośnie, więc dochodzi składowa styczna, skierowana do przodu. Suma obu składowych jest ukośna.",
+        2:"Gdyby przyspieszenie było tylko styczne, samochód jechałby prosto. Żeby skręcać, musi mieć też składową dośrodkową (do środka łuku). Wypadkowe przyspieszenie to suma obu, więc jest ukośne.",
+        3:"Składowa dośrodkowa jest skierowana do środka łuku, a nie na zewnątrz. Na zewnątrz „wypycha” tylko w odczuciu pasażera (bezwładność). Przyspieszenie samochodu względem drogi ma składową do środka." },
+    steps:["Kierunek prędkości się zmienia (zakręt) → jest składowa dośrodkowa, do środka łuku.","Wartość prędkości rośnie → jest składowa styczna, do przodu.","Przyspieszenie wypadkowe = suma tych dwóch prostopadłych wektorów → skierowane ukośnie: do środka i do przodu."],
+    e:"<b>Zapamiętaj:</b> w ruchu niejednostajnym po okręgu <span class=\"formula\">a = a<sub>s</sub> + a<sub>d</sub></span> (wektorowo). Przy hamowaniu na zakręcie składowa styczna jest skierowana do tyłu." },
+
+  { type:"fill", topic:"Przyspieszenie dośrodkowe",
+    ctx:"Rowerzysta jedzie po okrągłym torze ze stałą szybkością. Przyspieszenie dośrodkowe: <span class=\"formula\">a<sub>d</sub> = v²/r</span>.",
+    cmd:"Uzupełnij zdania. Wybierz właściwą odpowiedź w każdej luce.",
+    parts:["Wektor prędkości rowerzysty ",
+      {o:["ciągle zmienia kierunek","ma stały kierunek"], w:"Wartość prędkości (szybkość) jest stała, ale prędkość to wektor. Na okręgu rowerzysta ciągle skręca, więc kierunek wektora prędkości zmienia się w każdej chwili."},
+      ", więc jego przyspieszenie ",
+      {o:["nie jest równe zeru","jest równe zeru"], w:"Przyspieszenie jest równe zeru tylko wtedy, gdy wektor prędkości się nie zmienia (ani wartość, ani kierunek). Tu zmienia się kierunek, więc jest przyspieszenie — dośrodkowe. „Stała szybkość” nie znaczy „brak przyspieszenia”."},
+      ". Na torze o 2 razy większym promieniu, przy tej samej szybkości, jego przyspieszenie dośrodkowe byłoby ",
+      {o:["2 razy mniejsze","2 razy większe"], w:"We wzorze a = v²/r promień jest w mianowniku. Większy promień = łagodniejszy łuk, kierunek prędkości zmienia się wolniej, więc przyspieszenie jest mniejsze. Uwaga: przy tej samej ω wzór a = ω²r daje odwrotnie, ale tu stała jest szybkość v, nie ω."}],
+    steps:["Prędkość to wektor: zmiana kierunku = zmiana prędkości.","Zmiana prędkości oznacza przyspieszenie (tu: dośrodkowe).","a = v²/r: v bez zmian, r 2 razy większy → a 2 razy mniejsze."],
+    e:"<b>Pułapka:</b> ruch jednostajny po okręgu to ruch z przyspieszeniem. Przy tej samej szybkości ostrzejszy zakręt (mniejsze r) = większe przyspieszenie." }
+];
+
+
+const $ = id => document.getElementById(id);
+const L = ["A","B","C","D"];
+const maxPts = t => t.type==="pf" ? t.items.length : t.type==="fill" ? t.parts.filter(p=>typeof p!=="string").length : 1;
+const TOTAL = T.reduce((s,t)=>s+maxPts(t),0);
+let name="", i=0, pts=0, log=[], ans={}, checked=false;
+let isTeacher = false;
+
+$("tTitle").textContent = QUIZ + ": wyniki i klucz";
+$("paste").placeholder = QUIZ + " | Ola K. | 12/16 pkt | do powtórki: zad. 2 (zd. 2), zad. 5";
+
+function shuffle(n){ const a=[...Array(n).keys()]; for(let k=n-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[a[k],a[j]]=[a[j],a[k]];} return a; }
+function show(id){ for(const s of ["start","quiz","result","teacher"]) $(s).hidden = s!==id; $("teacherBtn").hidden = !(isTeacher && id==="start"); window.scrollTo(0,0); }
+function el(tag, cls, html){ const e=document.createElement(tag); if(cls) e.className=cls; if(html!=null) e.innerHTML=html; return e; }
+
+try{ const v=localStorage.getItem("quiz-imie"); if(v) $("imie").value=v; }catch(e){}
+for(const ev of ["input","change","keyup"]) $("imie").addEventListener(ev, () => { if($("imie").value.trim().length >= 2) $("nameMsg").hidden = true; });
+$("imie").addEventListener("keydown", e => { if(e.key==="Enter") { e.preventDefault(); $("startBtn").click(); } });
+$("startBtn").addEventListener("click", () => {
+  if($("imie").value.trim().length < 2){ $("nameMsg").hidden=false; $("imie").focus(); return; }
+  $("nameMsg").hidden=true;
+  name=$("imie").value.trim(); try{ localStorage.setItem("quiz-imie",name); }catch(e){}
+  begin();
+});
+function begin(){ i=0; pts=0; log=[]; show("quiz"); render(); }
+
+function render(){
+  const t=T[i]; ans={}; checked=false;
+  $("qnum").textContent=`Zadanie ${i+1} z ${T.length}`;
+  $("qscore").textContent=`${pts} / ${TOTAL} pkt`;
+  $("qbar").style.width=(i/T.length*100)+"%";
+  const c=$("qcard"); c.innerHTML="";
+  const h=el("div","zhead"); h.append(el("span","z",`Zadanie ${i+1}. (0–${maxPts(t)})`), el("span","t",t.topic)); c.append(h);
+  if(t.ctx) c.append(el("p","ctx",t.ctx));
+  c.append(el("p","cmd",t.cmd));
+  const body=el("div"); c.append(body);
+  if(t.type==="mc") renderMC(t,body);
+  if(t.type==="pf") renderPF(t,body);
+  if(t.type==="fill") renderFill(t,body);
+  if(t.type==="ab") renderAB(t,body);
+  const why=el("div","why"); why.id="why"; why.hidden=true; c.append(why);
+  const b=el("button","btn","Sprawdź"); b.id="checkBtn"; b.disabled=true; b.addEventListener("click",onCheck); c.append(b);
+}
+function ready(n){ $("checkBtn").disabled = Object.keys(ans).length < n; }
+function pick(group, btn, key, val, need){
+  if(checked) return;
+  for(const x of group) x.classList.remove("sel");
+  btn.classList.add("sel"); ans[key]=val; ready(need);
+}
+
+function renderMC(t,body){
+  body.append(el("p",null,t.stem+" …"));
+  const box=el("div","opts"); body.append(box); const btns=[];
+  shuffle(t.opts.length).forEach((src,pos)=>{
+    const b=el("button","opt"); b.dataset.src=src;
+    b.append(el("span","k",L[pos]+"."), el("span",null,t.opts[src]));
+    b.addEventListener("click",()=>pick(btns,b,"x",src,1)); btns.push(b); box.append(b);
+  });
+}
+function renderPF(t,body){
+  const box=el("div","pf"); body.append(box);
+  t.items.forEach((it,k)=>{
+    const r=el("div","pfrow"); r.id=`pf-${k}`;
+    r.append(el("span","n",(k+1)+"."), el("span","s",it.s));
+    const bb=el("div","pfbtns"); const g=[];
+    for(const [lab,val] of [["P",true],["F",false]]){
+      const b=el("button","pfb",lab); b.dataset.v=val; b.setAttribute("aria-label",`Zdanie ${k+1}: ${lab==="P"?"prawda":"fałsz"}`);
+      b.addEventListener("click",()=>pick(g,b,k,val,t.items.length)); g.push(b); bb.append(b);
+    }
+    r.append(bb); box.append(r);
+  });
+}
+function renderFill(t,body){
+  const p=el("p","fill"); body.append(p); let g=0;
+  const need=t.parts.filter(x=>typeof x!=="string").length;
+  for(const part of t.parts){
+    if(typeof part==="string"){ p.append(el("span",null,part)); continue; }
+    const k=g++; const span=el("span","gap"); span.id=`gap-${k}`; const grp=[];
+    span.append(el("span","gaplab",`(${k+1})`));
+    shuffle(part.o.length).forEach(src=>{
+      const b=el("button","pill",part.o[src]); b.dataset.src=src;
+      b.addEventListener("click",()=>pick(grp,b,k,src,need)); grp.push(b); span.append(b);
+    });
+    p.append(span);
+  }
+}
+function renderAB(t,body){
+  body.append(el("p",null,t.stem+" …"));
+  const g=el("div","abgrid"); body.append(g);
+  const r1=el("div","abrow"), ga=[];
+  t.A.forEach((a,k)=>{ const b=el("button","opt"); b.id=`ab-a${k}`; b.dataset.src=k;
+    b.append(el("span","k",L[k]+"."), el("span",null,a));
+    b.addEventListener("click",()=>pick(ga,b,"a",k,2)); ga.push(b); r1.append(b); });
+  g.append(r1, el("p","muted","ponieważ"));
+  const r2=el("div","opts"), gr=[];
+  t.R.forEach((r,k)=>{ const b=el("button","opt"); b.id=`ab-r${k}`; b.dataset.src=k;
+    b.append(el("span","k",(k+1)+"."), el("span",null,r));
+    b.addEventListener("click",()=>pick(gr,b,"r",k,2)); gr.push(b); r2.append(b); });
+  g.append(r2);
+}
+
+const stripT = s => String(s).replace(/<[^>]*>/g,"");
+function wrongBox(title, items){
+  const d=el("div","wrongbox"); d.append(el("span","h",title));
+  for(const it of items) d.append(el("span",null,(it.lead?`<b>${it.lead}</b> `:"")+it.text));
+  return d;
+}
+function stepsBox(steps){
+  const d=el("div","stepsbox"); d.append(el("span","h","Rozwiązanie krok po kroku"));
+  const ol=el("ol"); for(const s of steps) ol.append(el("li",null,s)); d.append(ol); return d;
+}
+function mark(btn, good){ btn.classList.add(good?"ok":"bad"); }
+
+function onCheck(){
+  if(checked) return; checked=true;
+  const t=T[i]; let got=0; const why=$("why"); why.innerHTML=""; const badp=[];
+  document.querySelectorAll("#qcard button.opt, #qcard button.pill, #qcard button.pfb").forEach(b=>b.disabled=true);
+  if(t.type==="mc"){
+    got = ans.x===t.ok ? 1 : 0;
+    document.querySelectorAll("#qcard .opt").forEach(b=>{ const s=+b.dataset.src; if(s===t.ok) mark(b,true); else if(s===ans.x) mark(b,false); });
+    why.append(el("span","verdict "+(got?"good":"wrong"), got?"Dobrze. 1 pkt.":"Źle. 0 pkt. Poprawnie: „"+t.opts[t.ok]+"”"));
+    if(!got && t.w && t.w[ans.x]) why.append(wrongBox("Gdzie był błąd", [{lead:`Twoja odpowiedź „${t.opts[ans.x]}”:`, text:t.w[ans.x]}]));
+    if(!got && t.steps) why.append(stepsBox(t.steps));
+    why.append(el("span",null,t.e));
+  }
+  if(t.type==="pf"){
+    t.items.forEach((it,k)=>{
+      const good = ans[k]===it.v; if(good) got++; else badp.push("zd. "+(k+1));
+      const row=$(`pf-${k}`);
+      row.querySelectorAll(".pfb").forEach(b=>{ const v=b.dataset.v==="true"; if(v===it.v) mark(b,true); else if(b.classList.contains("sel")) mark(b,false); });
+      const note=el("div","note"); note.append(el("span",null,`<b>${it.v?"P":"F"}.</b> ${it.e}`));
+      if(!good && it.w) note.append(wrongBox(`Zaznaczyłeś/aś ${it.v?"F":"P"} — gdzie był błąd`, [{text:it.w}]));
+      row.append(note);
+    });
+    why.append(el("span","verdict "+(got===t.items.length?"good":"wrong"), `${got} z ${t.items.length} pkt. Wyjaśnienia są pod każdym zdaniem${got<t.items.length?", a przy błędnych dokładniej, na czerwono":""}.`));
+  }
+  if(t.type==="fill"){
+    let k=0; const right=[], wr=[];
+    for(const part of t.parts){ if(typeof part==="string") continue;
+      const good = ans[k]===0; if(good) got++; else { badp.push("luka "+(k+1)); if(part.w) wr.push({lead:`(${k+1}) Twój wybór „${part.o[ans[k]]}”:`, text:part.w}); }
+      $(`gap-${k}`).querySelectorAll(".pill").forEach(b=>{ const s=+b.dataset.src; if(s===0) mark(b,true); else if(s===ans[k]) mark(b,false); });
+      right.push(`(${k+1}) ${part.o[0]}`); k++; }
+    why.append(el("span","verdict "+(got===k?"good":"wrong"), `${got} z ${k} pkt. Poprawnie: ${right.join("; ")}.`));
+    if(wr.length) why.append(wrongBox("Gdzie był błąd", wr));
+    if(got<k && t.steps) why.append(stepsBox(t.steps));
+    why.append(el("span",null,t.e));
+  }
+  if(t.type==="ab"){
+    got = (ans.a===t.okA && ans.r===t.okR) ? 1 : 0;
+    document.querySelectorAll("#qcard [id^=ab-a]").forEach(b=>{ const s=+b.dataset.src; if(s===t.okA) mark(b,true); else if(s===ans.a) mark(b,false); });
+    document.querySelectorAll("#qcard [id^=ab-r]").forEach(b=>{ const s=+b.dataset.src; if(s===t.okR) mark(b,true); else if(s===ans.r) mark(b,false); });
+    let msg = "Dobrze. 1 pkt.";
+    if(!got){
+      if(ans.a===t.okA) msg="Źle. 0 pkt. Odpowiedź A/B dobra, ale uzasadnienie złe — punkt jest tylko za komplet.";
+      else if(ans.r===t.okR) msg="Źle. 0 pkt. Uzasadnienie dobre, ale odpowiedź A/B zła — punkt jest tylko za komplet.";
+      else msg="Źle. 0 pkt. Odpowiedź i uzasadnienie są złe.";
+    }
+    why.append(el("span","verdict "+(got?"good":"wrong"), msg));
+    const wr=[];
+    if(ans.a!==t.okA && t.wA && t.wA[ans.a]) wr.push({lead:`Twój wybór ${L[ans.a]} („${t.A[ans.a]}”):`, text:t.wA[ans.a]});
+    if(ans.r!==t.okR && t.wR && t.wR[ans.r]) wr.push({lead:`Twoje uzasadnienie ${ans.r+1}.:`, text:t.wR[ans.r]});
+    if(wr.length) why.append(wrongBox("Gdzie był błąd", wr));
+    if(!got && t.steps) why.append(stepsBox(t.steps));
+    why.append(el("span",null,t.e));
+  }
+  pts+=got; log.push({n:i+1, got, max:maxPts(t), parts:badp});
+  $("qscore").textContent=`${pts} / ${TOTAL} pkt`;
+  why.hidden=false;
+  const b=$("checkBtn"); b.textContent = i===T.length-1 ? "Zobacz wynik" : "Następne zadanie";
+  b.disabled=false; b.removeEventListener("click",onCheck);
+  b.addEventListener("click",()=>{ i++; if(i<T.length) render(); else finish(); },{once:true});
+  why.scrollIntoView({behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block:"nearest"});
+}
+
+function finish(){
+  $("rname").textContent=name;
+  $("rscore").innerHTML=`${pts}<small> / ${TOTAL} pkt</small>`;
+  const miss=log.filter(l=>l.got<l.max);
+  $("rcopy").textContent=`${QUIZ} | ${name} | ${pts}/${TOTAL} pkt | do powtórki: ${miss.length?miss.map(l=>"zad. "+l.n+(l.parts.length?" ("+l.parts.join(", ")+")":"")).join(", "):"nic"}`;
+  const ul=$("rmiss"); ul.innerHTML="";
+  if(!miss.length) ul.append(el("li",null,"Wszystko dobrze. Nic do powtórki."));
+  for(const l of miss){ const t=T[l.n-1]; const li=el("li");
+    li.append(el("span","n",`Zadanie ${l.n} · ${l.got} z ${l.max} pkt`), el("span",null,t.topic));
+    ul.append(li); }
+  $("copyMsg").hidden=true; show("result");
+}
+
+$("copyBtn").addEventListener("click",()=>{
+  const text=$("rcopy").textContent, msg=$("copyMsg");
+  const done=()=>{ msg.textContent="Skopiowano. Teraz wklej na Discordzie."; msg.hidden=false; };
+  const fb=()=>{ const r=document.createRange(); r.selectNodeContents($("rcopy")); const s=getSelection(); s.removeAllRanges(); s.addRange(r);
+    msg.textContent="Tekst zaznaczony. Przytrzymaj go i wybierz „Kopiuj”."; msg.hidden=false; };
+  try{ navigator.clipboard.writeText(text).then(done,fb); }catch(e){ fb(); }
+});
+$("againBtn").addEventListener("click",begin);
+
+
+const escT = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]));
+function keyHTML(t){
+  if(t.type==="mc") return `<p>${t.stem} …</p><p class="ans">→ ${t.opts[t.ok]}</p>`;
+  if(t.type==="ab") return `<p>${t.stem} … ponieważ …</p><p class="ans">→ ${L[t.okA]}${t.okR+1}: ${t.A[t.okA]} ${t.R[t.okR]}</p>`;
+  if(t.type==="pf") return t.items.map((it,k)=>`<p>${k+1}. ${it.s} <span class="ans">${it.v?"P":"F"}</span></p>`).join("");
+  if(t.type==="fill"){ let g=0; return "<p>"+t.parts.map(p=>typeof p==="string"?p:`<span class="ans">[(${++g}) ${p.o[0]}]</span>`).join("")+"</p>"; }
+}
+function renderKey(){
+  const box=$("key"); box.innerHTML="";
+  T.forEach((t,k)=>{
+    const d=el("div","keyitem");
+    d.append(el("div","zhead",`<span class="z">Zadanie ${k+1}. (0–${maxPts(t)})</span><span class="t">${escT(t.topic)}</span>`));
+    if(t.ctx) d.append(el("p","ctx",t.ctx));
+    d.append(el("div",null,keyHTML(t)));
+    if(t.steps) d.append(el("p","muted",t.steps.join(" → ")));
+    if(t.e) d.append(el("p","muted",t.e));
+    box.append(d);
+  });
+}
+const reEsc = s => s.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");
+function parseResults(text){
+  const re=new RegExp(reEsc(QUIZ)+"\\s*\\|\\s*([^|\\n]+?)\\s*\\|\\s*(\\d+)\\s*\\/\\s*(\\d+)\\s*pkt\\s*\\|\\s*do powtórki:\\s*([^\\n]*)","g");
+  const byName=new Map(); let m;
+  while((m=re.exec(text))){
+    const miss=[]; const zr=/zad\.\s*(\d+)(?:\s*\(([^)]*)\))?/g; let z;
+    while((z=zr.exec(m[4]))) miss.push({n:+z[1], parts:z[2]?z[2].split(",").map(s=>s.trim()).filter(Boolean):[]});
+    byName.set(m[1].trim(), {name:m[1].trim(), pts:+m[2], max:+m[3], miss, raw:m[4].trim()});
+  }
+  return [...byName.values()];
+}
+function renderStats(){
+  const S=parseResults($("paste").value), out=$("stats"); out.innerHTML="";
+  if(!S.length){ $("statInfo").textContent=`Nie znalazłam żadnego wyniku. Sprawdź, czy wklejone linijki zaczynają się od „${QUIZ} |”.`; return; }
+  const avg=(S.reduce((s,x)=>s+x.pts,0)/S.length).toFixed(1).replace(".",",");
+  $("statInfo").textContent=`Uczniów: ${S.length} · średnio ${avg} / ${TOTAL} pkt`;
+  let rows="";
+  T.forEach((t,k)=>{
+    const n=k+1, who=S.filter(s=>s.miss.some(x=>x.n===n));
+    const pct=Math.round(who.length/S.length*100);
+    const cnt={}; who.forEach(s=>s.miss.filter(x=>x.n===n).forEach(x=>x.parts.forEach(p=>cnt[p]=(cnt[p]||0)+1)));
+    const parts=Object.entries(cnt).sort((a,b)=>b[1]-a[1]).map(([p,c])=>`${p}: ${c}×`).join(", ");
+    rows+=`<tr><td><b>${n}.</b> ${escT(t.topic)}</td><td class="${pct>=50?"hot":""}"><span class="meter"><i style="width:${pct}%"></i></span>${who.length} z ${S.length}</td><td>${parts?escT(parts):(who.length?"całe zadanie":"–")}</td></tr>`;
+  });
+  const t1=el("div","tablewrap",`<table><thead><tr><th>Zadanie</th><th>Ilu straciło punkty</th><th>Gdzie najczęściej</th></tr></thead><tbody>${rows}</tbody></table>`);
+  const srows=S.sort((a,b)=>a.pts-b.pts).map(s=>`<tr><td>${escT(s.name)}</td><td>${s.pts}/${s.max}</td><td>${escT(s.raw)}</td></tr>`).join("");
+  const t2=el("div","tablewrap",`<table><thead><tr><th>Uczeń</th><th>Wynik</th><th>Do powtórki</th></tr></thead><tbody>${srows}</tbody></table>`);
+  out.append(el("p","muted","Na czerwono: zadania, w których punkty straciła co najmniej połowa uczniów. Od nich zacznij lekcję."), t1, el("h2",null,"Uczniowie"), t2);
+}
+$("statBtn").addEventListener("click",renderStats);
+$("teacherBtn").addEventListener("click",()=>{ renderKey(); show("teacher"); });
+$("backBtn").addEventListener("click",()=>show("start"));
+
+</script>
+</body>
+</html>
