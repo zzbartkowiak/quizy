@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Rozgrzewka: elektrostatyka 2 – potencjał i kondensator</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gelasio:wght@500;600;700&family=Source+Sans+3:wght@400;600;700&display=swap">
+<style>
+:root{
+  --bg:#F5F7FA; --paper:#FFFFFF; --ink:#16233A; --muted:#55627A; --line:#D7DEE8;
+  --navy:#1B3A6B; --azure:#2E6DA4; --berry:#C2185B; --emerald:#1B7A5A; --amber:#B8860B;
+  --ok-bg:#E6F4EE; --bad-bg:#FBE7EF; --note-bg:#EEF4FB; --sel-bg:#E3EDF8;
+  --display:"Gelasio","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
+  --body:"Source Sans 3","Segoe UI",system-ui,-apple-system,sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0F1724; --paper:#162236; --ink:#E6ECF5; --muted:#9AA8BE; --line:#2A3A55;
+  --navy:#9DB8E6; --azure:#6FA6DC; --berry:#F06292; --emerald:#4DC497; --amber:#E2B34A;
+  --ok-bg:#123629; --bad-bg:#3A1626; --note-bg:#17304F; --sel-bg:#1E3A5F; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0F1724; --paper:#162236; --ink:#E6ECF5; --muted:#9AA8BE; --line:#2A3A55;
+  --navy:#9DB8E6; --azure:#6FA6DC; --berry:#F06292; --emerald:#4DC497; --amber:#E2B34A;
+  --ok-bg:#123629; --bad-bg:#3A1626; --note-bg:#17304F; --sel-bg:#1E3A5F; color-scheme:dark}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.5;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
+  padding-top:max(20px,env(safe-area-inset-top,0px));padding-bottom:max(40px,env(safe-area-inset-bottom,0px))}
+.wrap{max-width:660px;margin:0 auto;display:flex;flex-direction:column;gap:18px;width:100%}
+.eyebrow{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--azure);font-weight:700}
+h1,h2{font-family:var(--display);color:var(--navy);text-wrap:balance;margin:0;line-height:1.2}
+h1{font-size:30px} h2{font-size:21px;font-weight:600}
+p{margin:0}
+.muted{color:var(--muted)}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:20px;display:flex;flex-direction:column;gap:14px;min-width:0}
+label{font-weight:600}
+input[type=text]{font:inherit;padding:12px 14px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);width:100%}
+input[type=text]:focus-visible{outline:3px solid var(--azure);outline-offset:1px}
+.btn{font:inherit;font-weight:700;border:0;border-radius:8px;padding:13px 18px;background:var(--navy);color:var(--paper);cursor:pointer;align-self:flex-start}
+.btn.secondary{background:transparent;color:var(--navy);border:1px solid var(--line)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+button:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.facts{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:15px;color:var(--muted)}
+.facts b{color:var(--ink)}
+.bar{height:6px;background:var(--line);border-radius:3px;overflow:hidden}
+.bar>span{display:block;height:100%;background:var(--azure);transition:width .25s}
+.qhead{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums}
+.zhead{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline}
+.zhead .z{font-family:var(--display);font-weight:700;font-size:19px;color:var(--navy)}
+.zhead .t{font-size:13px;color:var(--muted)}
+.ctx{border-left:3px solid var(--line);padding-left:12px}
+.cmd{font-weight:700}
+.opts{display:flex;flex-direction:column;gap:10px}
+.opt{font:inherit;text-align:left;display:flex;gap:12px;align-items:flex-start;width:100%;padding:12px 14px;border:1.5px solid var(--line);border-radius:8px;background:var(--paper);color:var(--ink);cursor:pointer}
+.opt .k{font-weight:700;color:var(--azure);min-width:1.3em}
+.opt:hover:not(:disabled){border-color:var(--azure)}
+.opt.sel{border-color:var(--azure);background:var(--sel-bg)}
+.opt:disabled,.pill:disabled,.pfb:disabled{cursor:default}
+.ok{border-color:var(--emerald)!important;background:var(--ok-bg)!important}
+.bad{border-color:var(--berry)!important;background:var(--bad-bg)!important}
+.pf{display:flex;flex-direction:column;gap:10px}
+.pfrow{display:grid;grid-template-columns:1.6em 1fr auto;gap:10px;align-items:start;border-top:1px solid var(--line);padding-top:10px}
+.pfrow .n{font-weight:700;color:var(--azure)}
+.pfrow .s{min-width:0}
+.pfbtns{display:flex;gap:6px}
+.pfb{font:inherit;font-weight:700;width:44px;height:40px;border:1.5px solid var(--line);border-radius:8px;background:var(--paper);color:var(--ink);cursor:pointer}
+.pfb.sel{border-color:var(--azure);background:var(--sel-bg)}
+.note{grid-column:2 / -1;font-size:15px;display:flex;flex-direction:column;gap:6px}
+.fill{line-height:2.3}
+.gap{display:inline-flex;gap:4px;flex-wrap:wrap;vertical-align:middle}
+.pill{font:inherit;font-size:16px;line-height:1.3;padding:5px 10px;border:1.5px solid var(--line);border-radius:999px;background:var(--paper);color:var(--ink);cursor:pointer}
+.pill.sel{border-color:var(--azure);background:var(--sel-bg);font-weight:600}
+.gaplab{font-size:12px;font-weight:700;color:var(--azure);margin-right:2px}
+.abgrid{display:flex;flex-direction:column;gap:12px}
+.abrow{display:flex;gap:10px;flex-wrap:wrap}
+.abrow .opt{flex:1 1 140px;width:auto}
+.why{border-left:4px solid var(--amber);background:var(--note-bg);padding:12px 14px;border-radius:0 8px 8px 0;display:flex;flex-direction:column;gap:10px}
+.verdict{font-weight:700}
+.verdict.good{color:var(--emerald)} .verdict.wrong{color:var(--berry)}
+.wrongbox{border-left:4px solid var(--berry);background:var(--bad-bg);padding:10px 12px;border-radius:0 8px 8px 0;display:flex;flex-direction:column;gap:6px;font-size:16px}
+.wrongbox .h{font-weight:700;color:var(--berry);font-size:14px;text-transform:uppercase;letter-spacing:.04em}
+.stepsbox{display:flex;flex-direction:column;gap:6px}
+.stepsbox .h{font-weight:700;color:var(--navy);font-size:14px;text-transform:uppercase;letter-spacing:.04em}
+.stepsbox ol{margin:0;padding-left:1.4em;display:flex;flex-direction:column;gap:4px}
+.formula{font-family:var(--display);font-style:italic;white-space:nowrap}
+.score{font-family:var(--display);font-size:56px;color:var(--navy);line-height:1;font-variant-numeric:tabular-nums}
+.score small{font-size:24px;color:var(--muted)}
+.mistakes{display:flex;flex-direction:column;gap:10px;padding:0;margin:0;list-style:none}
+.mistakes li{border-top:1px solid var(--line);padding-top:10px;display:flex;flex-direction:column;gap:2px}
+.mistakes .n{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.copybox{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:14px;background:var(--bg);border:1px dashed var(--line);border-radius:8px;padding:12px;white-space:pre-wrap;word-break:break-word;user-select:all}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.toast{font-size:14px;color:var(--emerald);font-weight:600}
+textarea{font:inherit;font-size:15px;padding:12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);width:100%;resize:vertical}
+textarea:focus-visible{outline:3px solid var(--azure);outline-offset:1px}
+.tablewrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--muted);font-weight:600}
+.meter{display:inline-block;height:8px;border-radius:4px;background:var(--line);width:80px;vertical-align:middle;overflow:hidden;margin-right:8px}
+.meter>i{display:block;height:100%;background:var(--berry)}
+.hot{color:var(--berry);font-weight:700}
+.keylist{display:flex;flex-direction:column;gap:14px}
+.keyitem{border-top:1px solid var(--line);padding-top:12px;display:flex;flex-direction:column;gap:6px}
+.keyitem .ans{color:var(--emerald);font-weight:600}
+@media (prefers-reduced-motion: reduce){.bar>span{transition:none}}
+</style>
+</head>
+<body>
+<main class="wrap">
+
+  <section id="start" class="wrap">
+    <div>
+      <div class="eyebrow">Rozgrzewka przed lekcją · fizyka rozszerzona</div>
+      <h1>Elektrostatyka 2: przewodniki, potencjał, napięcie, kondensator</h1>
+    </div>
+    <div class="facts">
+      <span><b>8</b> zadań</span><span><b>16</b> pkt</span><span>około <b>7 min</b></span><span>zadania w stylu matury CKE</span>
+    </div>
+    <div class="card">
+      <label for="imie">Twoje imię i pierwsza litera nazwiska</label>
+      <input type="text" id="imie" placeholder="np. Ola K." autocomplete="name" maxlength="40">
+      <p class="muted" style="font-size:15px">Zaznacz odpowiedź i kliknij „Sprawdź”. Zobaczysz, co jest dobrze, co źle i dlaczego. Gdy się pomylisz, dostaniesz też wyjaśnienie Twojego błędu i rozwiązanie krok po kroku. Na końcu skopiujesz wynik i wkleisz go na Discordzie.</p>
+      <p id="nameMsg" role="alert" style="color:var(--berry);font-weight:600;font-size:15px" hidden>Wpisz imię i pierwszą literę nazwiska (co najmniej 2 znaki).</p>
+      <button class="btn" id="startBtn">Zaczynam</button>
+    </div>
+    <p class="muted" style="font-size:14px">Zakres: podstawa programowa, fizyka rozszerzona, dział VII: rozkład ładunku na przewodniku, klatka Faradaya, ostrza, ruch cząstki w polu jednorodnym, energia potencjalna, potencjał i napięcie, kondensator płaski i jego pojemność.</p>
+  </section>
+
+  <section id="quiz" class="wrap" hidden>
+    <div class="qhead"><span id="qnum"></span><span id="qscore"></span></div>
+    <div class="bar"><span id="qbar" style="width:0%"></span></div>
+    <div class="card" id="qcard"></div>
+  </section>
+
+  <section id="result" class="wrap" hidden>
+    <div>
+      <div class="eyebrow">Wynik</div>
+      <h1 id="rname"></h1>
+    </div>
+    <div class="score" id="rscore"></div>
+    <div class="card">
+      <h2>Wyślij wynik</h2>
+      <p>Skopiuj wynik i wklej go na Discordzie na kanale lekcji.</p>
+      <div class="copybox" id="rcopy"></div>
+      <div class="row">
+        <button class="btn" id="copyBtn">Kopiuj wynik</button>
+        <span class="toast" id="copyMsg" hidden></span>
+      </div>
+    </div>
+    <div class="card">
+      <h2>Do powtórki</h2>
+      <ul class="mistakes" id="rmiss"></ul>
+    </div>
+    <button class="btn secondary" id="againBtn">Rozwiąż jeszcze raz</button>
+  </section>
+
+  <section id="teacher" class="wrap" hidden>
+    <div>
+      <div class="eyebrow">Tylko dla Ciebie · panel nauczyciela</div>
+      <h1 id="tTitle"></h1>
+    </div>
+    <div class="card">
+      <h2>Wyniki uczniów</h2>
+      <label for="paste">Wklej wiadomości z kanału Discorda (może być cały kanał naraz)</label>
+      <textarea id="paste" rows="5"></textarea>
+      <div class="row"><button class="btn" id="statBtn">Policz</button><span class="muted" id="statInfo"></span></div>
+      <div id="stats"></div>
+    </div>
+    <div class="card">
+      <h2>Klucz odpowiedzi</h2>
+      <div id="key" class="keylist"></div>
+    </div>
+    <button class="btn secondary" id="backBtn">Wróć do quizu</button>
+  </section>
+
+  <button class="btn secondary" id="teacherBtn" hidden style="align-self:center">Panel nauczyciela</button>
+
+</main>
+
+<script>
+const QUIZ = "Elektrostatyka 2";
+const T = [
+  { type:"mc", topic:"Klatka Faradaya",
+    ctx:"Podczas burzy w samochód o metalowej karoserii uderza piorun. Pasażerom nic się nie dzieje.",
+    cmd:"Dokończ zdanie. Wybierz właściwą odpowiedź spośród podanych.",
+    stem:"Pasażerowie są bezpieczni, ponieważ",
+    opts:["ładunek zostaje na karoserii, a pole w środku jest zerowe.","gumowe opony całkowicie izolują samochód od ziemi.","metalowa karoseria odpycha pioruny daleko od samochodu.","w środku samochodu potencjał zawsze jest równy zeru."], ok:0,
+    w:{ 1:"Kilka centymetrów gumy nie zatrzyma pioruna, który przeskoczył kilometry powietrza. Chroni metalowa „klatka”: ładunek rozkłada się na jej zewnętrznej powierzchni, a wewnątrz pole elektryczne jest równe zeru.",
+        2:"Metal niczego nie odpycha — piorun może trafić w samochód. Ważne jest to, co dzieje się potem: ładunek płynie po zewnętrznej powierzchni karoserii, nie przez wnętrze.",
+        3:"Potencjał wewnątrz jest taki sam jak potencjał karoserii, czyli może być bardzo duży. Bezpieczeństwo daje to, że wszędzie w środku potencjał jest JEDNAKOWY, więc nie ma napięcia ani pola, które przepchnęłoby prąd przez ludzi." },
+    steps:["Ładunek na przewodniku gromadzi się na jego zewnętrznej powierzchni.","Wewnątrz zamkniętej metalowej powłoki natężenie pola E = 0.","Brak pola = brak napięcia między punktami w środku = brak prądu przez ludzi."],
+    e:"<b>Zapamiętaj:</b> klatka Faradaya ekranuje pole elektryczne. Na tej samej zasadzie kuchenka mikrofalowa ma metalową siatkę w drzwiczkach." },
+
+  { type:"pf", topic:"Ładunek na przewodniku",
+    ctx:"Metalowy przewodnik w kształcie gruszki (z jednym zaostrzonym końcem) naładowano i odizolowano od otoczenia.",
+    cmd:"Oceń prawdziwość poniższych zdań. Zaznacz P, jeśli zdanie jest prawdziwe, albo F – jeśli jest fałszywe.",
+    items:[
+      { s:"Na ostrzu przewodnika gęstość ładunku jest największa.", v:true,
+        e:"Ładunek gromadzi się tam, gdzie powierzchnia jest najbardziej zakrzywiona. Na tym działa piorunochron.",
+        w:"Ładunki się odpychają i „uciekają” jak najdalej od siebie. Na ostrzu powierzchnia jest najbardziej zakrzywiona i tam ładunku jest najgęściej, a pole przy ostrzu najsilniejsze." },
+      { s:"Ładunek rozkłada się równomiernie w całej objętości przewodnika.", v:false,
+        e:"W przewodniku w równowadze cały ładunek jest na powierzchni.",
+        w:"Gdyby ładunek był w środku, działałoby tam pole i elektrony by się przesuwały. Ruch ustaje dopiero, gdy cały nadmiar ładunku znajdzie się na powierzchni, a wewnątrz pole jest równe zeru." },
+      { s:"Wewnątrz naładowanego przewodnika natężenie pola elektrycznego jest równe zeru.", v:true,
+        e:"Inaczej swobodne elektrony ciągle by się przesuwały.",
+        w:"W metalu są swobodne elektrony. Jakiekolwiek pole w środku od razu by je przesuwało. Gdy ładunki przestają się ruszać (stan równowagi), pole w środku musi być zerowe." }
+    ]},
+
+  { type:"fill", topic:"Potencjał i napięcie",
+    ctx:"Potencjał to energia potencjalna przypadająca na jednostkowy ładunek dodatni: <span class=\"formula\">V = Ep / q</span>.",
+    cmd:"Uzupełnij zdania. Wybierz właściwą odpowiedź w każdej luce.",
+    parts:["Napięcie między dwoma punktami to ",
+      {o:["różnica potencjałów","suma potencjałów"], w:"Napięcie mówi, o ile zmieni się energia ładunku między dwoma punktami, czyli U = V_A − V_B. Liczy się różnica — tak jak przy wysokości liczy się różnica poziomów, a nie suma."},
+      ". Jednostką napięcia jest wolt, czyli ",
+      {o:["dżul na kulomb","kulomb na dżul"], w:"Potencjał to energia podzielona przez ładunek (V = Ep/q), więc 1 V = 1 J / 1 C. Odwrotność nie ma sensu fizycznego."},
+      ". Linie pola elektrycznego biegną od punktów o potencjale ",
+      {o:["wyższym do niższego","niższym do wyższego"], w:"Ładunek dodatni sam z siebie przesuwa się tam, gdzie ma mniejszą energię, czyli do niższego potencjału — tak jak kamień spada w dół. Linie pola pokazują ten kierunek."}, "."],
+    steps:["U = V_A − V_B.","[U] = J/C = V.","Linie pola: od „+” (wysoki V) do „−” (niski V)."],
+    e:"<b>Zapamiętaj:</b> potencjał przypomina wysokość, napięcie — różnicę wysokości, a ładunek dodatni „spada” wzdłuż linii pola." },
+
+  { type:"mc", topic:"Ruch cząstki w polu",
+    ctx:"Elektron wlatuje między okładki naładowanego kondensatora płaskiego z prędkością skierowaną prostopadle do linii pola. Siłę ciężkości pomijamy.",
+    cmd:"Dokończ zdanie. Wybierz właściwą odpowiedź spośród podanych.",
+    stem:"Tor elektronu między okładkami jest",
+    opts:["łukiem paraboli, jak w rzucie poziomym.","łukiem okręgu, jak w polu magnetycznym.","linią prostą, bo pole jest jednorodne.","linią prostą wzdłuż linii pola elektrycznego."], ok:0,
+    w:{ 1:"Po okręgu cząstka porusza się wtedy, gdy siła jest zawsze prostopadła do prędkości (siła Lorentza). Siła elektryczna w polu jednorodnym ma stały kierunek — jak siła ciężkości — więc tor jest parabolą.",
+        2:"Pole jednorodne daje STAŁĄ siłę, ale ta siła jest prostopadła do prędkości początkowej. Elektron leci ze stałą prędkością w poziomie i przyspiesza w pionie — to daje zakrzywiony tor.",
+        3:"Ruch wzdłuż linii pola byłby wtedy, gdyby elektron wleciał RÓWNOLEGLE do linii pola albo startował z miejsca. Tu ma prędkość w poprzek, więc tor się zakrzywia." },
+    steps:["Wzdłuż okładek siła nie działa → stała prędkość.","W poprzek działa stała siła F = eE → stałe przyspieszenie.","Ruch jednostajny + jednostajnie przyspieszony w poprzek = parabola."],
+    e:"<b>Zapamiętaj:</b> elektron w polu jednorodnym = „rzut poziomy”, tylko zamiast g jest a = eE/m. Odchyla się w stronę okładki dodatniej." },
+
+  { type:"ab", topic:"Energia potencjalna ładunku",
+    ctx:"Proton przesuwa się w polu elektrycznym zgodnie ze zwrotem linii pola. Praca sił pola jest związana ze zmianą energii potencjalnej: <span class=\"formula\">W = −ΔEp</span>.",
+    cmd:"Dokończ zdanie. Wybierz odpowiedź A albo B oraz jej uzasadnienie 1., 2. albo 3.",
+    stem:"Energia potencjalna protonu",
+    A:["rośnie,","maleje,"], okA:1,
+    R:["proton przesuwa się do punktów o wyższym potencjale.","siła pola wykonuje nad protonem pracę ujemną.","siła pola wykonuje pracę dodatnią, a W = −ΔEp."], okR:2,
+    wA:["Proton jest dodatni, więc siła pola działa na niego zgodnie z liniami pola. Gdy przesuwa się w tę stronę, pole go „ciągnie” i rozpędza — energia potencjalna zamienia się w kinetyczną, czyli maleje.",null],
+    wR:["Jest odwrotnie: linie pola biegną od wyższego do niższego potencjału. Proton idący zgodnie z liniami przechodzi do NIŻSZEGO potencjału.","Siła pola na proton ma zwrot zgodny z ruchem, więc jej praca jest dodatnia, nie ujemna. Ujemną pracę pole wykonuje, gdy proton jest przesuwany przeciw liniom pola.",null],
+    steps:["Siła na proton: F = eE, zwrot zgodny z liniami pola.","Ruch też zgodny z liniami → praca siły pola W > 0.","W = −ΔEp → ΔEp < 0 → energia potencjalna maleje."],
+    e:"Poprawnie: <b>B3</b>.<br><b>Pułapka:</b> dla elektronu jest na odwrót — przy ruchu zgodnym z liniami pola jego Ep rośnie." },
+
+  { type:"pf", topic:"Pojemność kondensatora",
+    ctx:"Pojemność kondensatora płaskiego zależy od jego budowy: <span class=\"formula\">C = ε₀ε<sub>r</sub>S / d</span>, gdzie S to powierzchnia okładek, a d to odległość między nimi.",
+    cmd:"Oceń prawdziwość poniższych zdań. Zaznacz P, jeśli zdanie jest prawdziwe, albo F – jeśli jest fałszywe.",
+    items:[
+      { s:"Kondensator o większej powierzchni okładek ma większą pojemność.", v:true,
+        e:"S jest w liczniku: większe okładki mieszczą więcej ładunku przy tym samym napięciu.",
+        w:"Ze wzoru C = ε₀ε_rS/d: S × 2 → C × 2. Na większych okładkach ładunek może się rozłożyć luźniej, więc przy tym samym napięciu zmieści się go więcej." },
+      { s:"Gdy rozsuniemy okładki, pojemność kondensatora wzrośnie.", v:false,
+        e:"d jest w mianowniku: większa odległość → mniejsza pojemność.",
+        w:"Ze wzoru C = ε₀ε_rS/d: d × 2 → C / 2. Okładki dalej od siebie słabiej się „przyciągają ładunkami”, więc przy tym samym napięciu zbierze się na nich mniej ładunku." },
+      { s:"Pojemność kondensatora zależy od napięcia, do jakiego go naładujemy.", v:false,
+        e:"Pojemność zależy tylko od budowy (S, d, rodzaj izolatora). Wzór C = Q/U to definicja, a nie zależność od U.",
+        w:"Gdy napięcie wzrośnie 2 razy, ładunek na okładkach też wzrośnie 2 razy, a stosunek Q/U zostanie taki sam. Pojemność to cecha kondensatora, jak pojemność butelki — nie zależy od tego, ile do niej nalejesz." }
+    ]},
+
+  { type:"mc", topic:"Odłączony kondensator",
+    ctx:"Kondensator płaski naładowano, odłączono od źródła napięcia, a potem rozsunięto jego okładki. Przy odłączonym kondensatorze ładunek nie ma dokąd odpłynąć.",
+    cmd:"Dokończ zdanie. Wybierz właściwą odpowiedź spośród podanych.",
+    stem:"Po rozsunięciu okładek napięcie między nimi",
+    opts:["wzrosło, bo ładunek został, a pojemność zmalała.","zmalało, bo okładki są teraz dalej od siebie.","nie zmieniło się, bo ładunek nie mógł odpłynąć.","spadło do zera, bo kondensator odłączono od źródła."], ok:0,
+    w:{ 1:"Intuicja „dalej = słabiej” tu zawodzi. Ładunek Q jest stały, a pojemność C maleje (d rośnie). Z U = Q/C: mniejsze C → większe U.",
+        2:"Ładunek rzeczywiście się nie zmienił, ale napięcie zależy też od pojemności: U = Q/C. Pojemność zmalała, więc napięcie wzrosło.",
+        3:"Odłączenie od źródła nie rozładowuje kondensatora — ładunek zostaje na okładkach i wciąż jest napięcie. Kondensator rozładowałby się dopiero po połączeniu okładek przewodem." },
+    steps:["Kondensator odłączony → Q = const.","d rośnie → C = ε₀S/d maleje.","U = Q/C → U rośnie."],
+    e:"<b>Zapamiętaj:</b> odłączony kondensator → stały ładunek. Podłączony do źródła → stałe napięcie. Od tego zaczynasz każde takie zadanie." },
+
+  { type:"fill", topic:"Przyspieszanie elektronu napięciem",
+    ctx:"Elektron startuje z miejsca i jest przyspieszany między dwiema elektrodami napięciem U. Praca sił pola to <span class=\"formula\">W = e·U</span>.",
+    cmd:"Uzupełnij zdania. Wybierz właściwą odpowiedź w każdej luce.",
+    parts:["Przyspieszany elektron ",
+      {o:["zyskuje","traci"], w:"Elektron jest przyspieszany, czyli się rozpędza — jego energia kinetyczna rośnie. Siła pola wykonuje nad nim pracę dodatnią e·U, która zamienia się na Ek."},
+      " energię kinetyczną równą eU. Przyspieszony napięciem 2U miałby energię kinetyczną ",
+      {o:["2 razy większą","4 razy większą"], w:"Energia jest wprost proporcjonalna do napięcia: Ek = e·U, bez żadnego kwadratu. 2 razy większe napięcie → 2 razy większa energia. Kwadrat jest we wzorze Ek = mv²/2 — dlatego to prędkość wzrośnie tylko √2 razy."},
+      ". Elektronowolt (eV) jest jednostką ",
+      {o:["energii","napięcia"], w:"Elektronowolt to energia, jaką zyskuje elektron przyspieszony napięciem 1 V: 1 eV = 1,6·10⁻¹⁹ J. Mimo „wolta” w nazwie to jednostka energii, a nie napięcia."}, "."],
+    steps:["Praca pola: W = e·U.","W = ΔEk, a elektron startował z miejsca → Ek = eU.","U × 2 → Ek × 2.","1 eV = e · 1 V = 1,6·10⁻¹⁹ J."],
+    e:"<b>Zapamiętaj:</b> 1 eV = 1,6·10⁻¹⁹ J (a nie 10⁻¹⁸). Elektronowolty spotkasz w fizyce atomowej i jądrowej." }
+];
+
+
+const $ = id => document.getElementById(id);
+const L = ["A","B","C","D"];
+const maxPts = t => t.type==="pf" ? t.items.length : t.type==="fill" ? t.parts.filter(p=>typeof p!=="string").length : 1;
+const TOTAL = T.reduce((s,t)=>s+maxPts(t),0);
+let name="", i=0, pts=0, log=[], ans={}, checked=false;
+let isTeacher = false;
+
+$("tTitle").textContent = QUIZ + ": wyniki i klucz";
+$("paste").placeholder = QUIZ + " | Ola K. | 12/16 pkt | do powtórki: zad. 2 (zd. 2), zad. 5";
+
+function shuffle(n){ const a=[...Array(n).keys()]; for(let k=n-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[a[k],a[j]]=[a[j],a[k]];} return a; }
+function show(id){ for(const s of ["start","quiz","result","teacher"]) $(s).hidden = s!==id; $("teacherBtn").hidden = !(isTeacher && id==="start"); window.scrollTo(0,0); }
+function el(tag, cls, html){ const e=document.createElement(tag); if(cls) e.className=cls; if(html!=null) e.innerHTML=html; return e; }
+
+try{ const v=localStorage.getItem("quiz-imie"); if(v) $("imie").value=v; }catch(e){}
+for(const ev of ["input","change","keyup"]) $("imie").addEventListener(ev, () => { if($("imie").value.trim().length >= 2) $("nameMsg").hidden = true; });
+$("imie").addEventListener("keydown", e => { if(e.key==="Enter") { e.preventDefault(); $("startBtn").click(); } });
+$("startBtn").addEventListener("click", () => {
+  if($("imie").value.trim().length < 2){ $("nameMsg").hidden=false; $("imie").focus(); return; }
+  $("nameMsg").hidden=true;
+  name=$("imie").value.trim(); try{ localStorage.setItem("quiz-imie",name); }catch(e){}
+  begin();
+});
+function begin(){ i=0; pts=0; log=[]; show("quiz"); render(); }
+
+function render(){
+  const t=T[i]; ans={}; checked=false;
+  $("qnum").textContent=`Zadanie ${i+1} z ${T.length}`;
+  $("qscore").textContent=`${pts} / ${TOTAL} pkt`;
+  $("qbar").style.width=(i/T.length*100)+"%";
+  const c=$("qcard"); c.innerHTML="";
+  const h=el("div","zhead"); h.append(el("span","z",`Zadanie ${i+1}. (0–${maxPts(t)})`), el("span","t",t.topic)); c.append(h);
+  if(t.ctx) c.append(el("p","ctx",t.ctx));
+  c.append(el("p","cmd",t.cmd));
+  const body=el("div"); c.append(body);
+  if(t.type==="mc") renderMC(t,body);
+  if(t.type==="pf") renderPF(t,body);
+  if(t.type==="fill") renderFill(t,body);
+  if(t.type==="ab") renderAB(t,body);
+  const why=el("div","why"); why.id="why"; why.hidden=true; c.append(why);
+  const b=el("button","btn","Sprawdź"); b.id="checkBtn"; b.disabled=true; b.addEventListener("click",onCheck); c.append(b);
+}
+function ready(n){ $("checkBtn").disabled = Object.keys(ans).length < n; }
+function pick(group, btn, key, val, need){
+  if(checked) return;
+  for(const x of group) x.classList.remove("sel");
+  btn.classList.add("sel"); ans[key]=val; ready(need);
+}
+
+function renderMC(t,body){
+  body.append(el("p",null,t.stem+" …"));
+  const box=el("div","opts"); body.append(box); const btns=[];
+  shuffle(t.opts.length).forEach((src,pos)=>{
+    const b=el("button","opt"); b.dataset.src=src;
+    b.append(el("span","k",L[pos]+"."), el("span",null,t.opts[src]));
+    b.addEventListener("click",()=>pick(btns,b,"x",src,1)); btns.push(b); box.append(b);
+  });
+}
+function renderPF(t,body){
+  const box=el("div","pf"); body.append(box);
+  t.items.forEach((it,k)=>{
+    const r=el("div","pfrow"); r.id=`pf-${k}`;
+    r.append(el("span","n",(k+1)+"."), el("span","s",it.s));
+    const bb=el("div","pfbtns"); const g=[];
+    for(const [lab,val] of [["P",true],["F",false]]){
+      const b=el("button","pfb",lab); b.dataset.v=val; b.setAttribute("aria-label",`Zdanie ${k+1}: ${lab==="P"?"prawda":"fałsz"}`);
+      b.addEventListener("click",()=>pick(g,b,k,val,t.items.length)); g.push(b); bb.append(b);
+    }
+    r.append(bb); box.append(r);
+  });
+}
+function renderFill(t,body){
+  const p=el("p","fill"); body.append(p); let g=0;
+  const need=t.parts.filter(x=>typeof x!=="string").length;
+  for(const part of t.parts){
+    if(typeof part==="string"){ p.append(el("span",null,part)); continue; }
+    const k=g++; const span=el("span","gap"); span.id=`gap-${k}`; const grp=[];
+    span.append(el("span","gaplab",`(${k+1})`));
+    shuffle(part.o.length).forEach(src=>{
+      const b=el("button","pill",part.o[src]); b.dataset.src=src;
+      b.addEventListener("click",()=>pick(grp,b,k,src,need)); grp.push(b); span.append(b);
+    });
+    p.append(span);
+  }
+}
+function renderAB(t,body){
+  body.append(el("p",null,t.stem+" …"));
+  const g=el("div","abgrid"); body.append(g);
+  const r1=el("div","abrow"), ga=[];
+  t.A.forEach((a,k)=>{ const b=el("button","opt"); b.id=`ab-a${k}`; b.dataset.src=k;
+    b.append(el("span","k",L[k]+"."), el("span",null,a));
+    b.addEventListener("click",()=>pick(ga,b,"a",k,2)); ga.push(b); r1.append(b); });
+  g.append(r1, el("p","muted","ponieważ"));
+  const r2=el("div","opts"), gr=[];
+  t.R.forEach((r,k)=>{ const b=el("button","opt"); b.id=`ab-r${k}`; b.dataset.src=k;
+    b.append(el("span","k",(k+1)+"."), el("span",null,r));
+    b.addEventListener("click",()=>pick(gr,b,"r",k,2)); gr.push(b); r2.append(b); });
+  g.append(r2);
+}
+
+const stripT = s => String(s).replace(/<[^>]*>/g,"");
+function wrongBox(title, items){
+  const d=el("div","wrongbox"); d.append(el("span","h",title));
+  for(const it of items) d.append(el("span",null,(it.lead?`<b>${it.lead}</b> `:"")+it.text));
+  return d;
+}
+function stepsBox(steps){
+  const d=el("div","stepsbox"); d.append(el("span","h","Rozwiązanie krok po kroku"));
+  const ol=el("ol"); for(const s of steps) ol.append(el("li",null,s)); d.append(ol); return d;
+}
+function mark(btn, good){ btn.classList.add(good?"ok":"bad"); }
+
+function onCheck(){
+  if(checked) return; checked=true;
+  const t=T[i]; let got=0; const why=$("why"); why.innerHTML=""; const badp=[];
+  document.querySelectorAll("#qcard button.opt, #qcard button.pill, #qcard button.pfb").forEach(b=>b.disabled=true);
+  if(t.type==="mc"){
+    got = ans.x===t.ok ? 1 : 0;
+    document.querySelectorAll("#qcard .opt").forEach(b=>{ const s=+b.dataset.src; if(s===t.ok) mark(b,true); else if(s===ans.x) mark(b,false); });
+    why.append(el("span","verdict "+(got?"good":"wrong"), got?"Dobrze. 1 pkt.":"Źle. 0 pkt. Poprawnie: „"+t.opts[t.ok]+"”"));
+    if(!got && t.w && t.w[ans.x]) why.append(wrongBox("Gdzie był błąd", [{lead:`Twoja odpowiedź „${t.opts[ans.x]}”:`, text:t.w[ans.x]}]));
+    if(!got && t.steps) why.append(stepsBox(t.steps));
+    why.append(el("span",null,t.e));
+  }
+  if(t.type==="pf"){
+    t.items.forEach((it,k)=>{
+      const good = ans[k]===it.v; if(good) got++; else badp.push("zd. "+(k+1));
+      const row=$(`pf-${k}`);
+      row.querySelectorAll(".pfb").forEach(b=>{ const v=b.dataset.v==="true"; if(v===it.v) mark(b,true); else if(b.classList.contains("sel")) mark(b,false); });
+      const note=el("div","note"); note.append(el("span",null,`<b>${it.v?"P":"F"}.</b> ${it.e}`));
+      if(!good && it.w) note.append(wrongBox(`Zaznaczyłeś/aś ${it.v?"F":"P"} — gdzie był błąd`, [{text:it.w}]));
+      row.append(note);
+    });
+    why.append(el("span","verdict "+(got===t.items.length?"good":"wrong"), `${got} z ${t.items.length} pkt. Wyjaśnienia są pod każdym zdaniem${got<t.items.length?", a przy błędnych dokładniej, na czerwono":""}.`));
+  }
+  if(t.type==="fill"){
+    let k=0; const right=[], wr=[];
+    for(const part of t.parts){ if(typeof part==="string") continue;
+      const good = ans[k]===0; if(good) got++; else { badp.push("luka "+(k+1)); if(part.w) wr.push({lead:`(${k+1}) Twój wybór „${part.o[ans[k]]}”:`, text:part.w}); }
+      $(`gap-${k}`).querySelectorAll(".pill").forEach(b=>{ const s=+b.dataset.src; if(s===0) mark(b,true); else if(s===ans[k]) mark(b,false); });
+      right.push(`(${k+1}) ${part.o[0]}`); k++; }
+    why.append(el("span","verdict "+(got===k?"good":"wrong"), `${got} z ${k} pkt. Poprawnie: ${right.join("; ")}.`));
+    if(wr.length) why.append(wrongBox("Gdzie był błąd", wr));
+    if(got<k && t.steps) why.append(stepsBox(t.steps));
+    why.append(el("span",null,t.e));
+  }
+  if(t.type==="ab"){
+    got = (ans.a===t.okA && ans.r===t.okR) ? 1 : 0;
+    document.querySelectorAll("#qcard [id^=ab-a]").forEach(b=>{ const s=+b.dataset.src; if(s===t.okA) mark(b,true); else if(s===ans.a) mark(b,false); });
+    document.querySelectorAll("#qcard [id^=ab-r]").forEach(b=>{ const s=+b.dataset.src; if(s===t.okR) mark(b,true); else if(s===ans.r) mark(b,false); });
+    let msg = "Dobrze. 1 pkt.";
+    if(!got){
+      if(ans.a===t.okA) msg="Źle. 0 pkt. Odpowiedź A/B dobra, ale uzasadnienie złe — punkt jest tylko za komplet.";
+      else if(ans.r===t.okR) msg="Źle. 0 pkt. Uzasadnienie dobre, ale odpowiedź A/B zła — punkt jest tylko za komplet.";
+      else msg="Źle. 0 pkt. Odpowiedź i uzasadnienie są złe.";
+    }
+    why.append(el("span","verdict "+(got?"good":"wrong"), msg));
+    const wr=[];
+    if(ans.a!==t.okA && t.wA && t.wA[ans.a]) wr.push({lead:`Twój wybór ${L[ans.a]} („${t.A[ans.a]}”):`, text:t.wA[ans.a]});
+    if(ans.r!==t.okR && t.wR && t.wR[ans.r]) wr.push({lead:`Twoje uzasadnienie ${ans.r+1}.:`, text:t.wR[ans.r]});
+    if(wr.length) why.append(wrongBox("Gdzie był błąd", wr));
+    if(!got && t.steps) why.append(stepsBox(t.steps));
+    why.append(el("span",null,t.e));
+  }
+  pts+=got; log.push({n:i+1, got, max:maxPts(t), parts:badp});
+  $("qscore").textContent=`${pts} / ${TOTAL} pkt`;
+  why.hidden=false;
+  const b=$("checkBtn"); b.textContent = i===T.length-1 ? "Zobacz wynik" : "Następne zadanie";
+  b.disabled=false; b.removeEventListener("click",onCheck);
+  b.addEventListener("click",()=>{ i++; if(i<T.length) render(); else finish(); },{once:true});
+  why.scrollIntoView({behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block:"nearest"});
+}
+
+function finish(){
+  $("rname").textContent=name;
+  $("rscore").innerHTML=`${pts}<small> / ${TOTAL} pkt</small>`;
+  const miss=log.filter(l=>l.got<l.max);
+  $("rcopy").textContent=`${QUIZ} | ${name} | ${pts}/${TOTAL} pkt | do powtórki: ${miss.length?miss.map(l=>"zad. "+l.n+(l.parts.length?" ("+l.parts.join(", ")+")":"")).join(", "):"nic"}`;
+  const ul=$("rmiss"); ul.innerHTML="";
+  if(!miss.length) ul.append(el("li",null,"Wszystko dobrze. Nic do powtórki."));
+  for(const l of miss){ const t=T[l.n-1]; const li=el("li");
+    li.append(el("span","n",`Zadanie ${l.n} · ${l.got} z ${l.max} pkt`), el("span",null,t.topic));
+    ul.append(li); }
+  $("copyMsg").hidden=true; show("result");
+}
+
+$("copyBtn").addEventListener("click",()=>{
+  const text=$("rcopy").textContent, msg=$("copyMsg");
+  const done=()=>{ msg.textContent="Skopiowano. Teraz wklej na Discordzie."; msg.hidden=false; };
+  const fb=()=>{ const r=document.createRange(); r.selectNodeContents($("rcopy")); const s=getSelection(); s.removeAllRanges(); s.addRange(r);
+    msg.textContent="Tekst zaznaczony. Przytrzymaj go i wybierz „Kopiuj”."; msg.hidden=false; };
+  try{ navigator.clipboard.writeText(text).then(done,fb); }catch(e){ fb(); }
+});
+$("againBtn").addEventListener("click",begin);
+
+
+const escT = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]));
+function keyHTML(t){
+  if(t.type==="mc") return `<p>${t.stem} …</p><p class="ans">→ ${t.opts[t.ok]}</p>`;
+  if(t.type==="ab") return `<p>${t.stem} … ponieważ …</p><p class="ans">→ ${L[t.okA]}${t.okR+1}: ${t.A[t.okA]} ${t.R[t.okR]}</p>`;
+  if(t.type==="pf") return t.items.map((it,k)=>`<p>${k+1}. ${it.s} <span class="ans">${it.v?"P":"F"}</span></p>`).join("");
+  if(t.type==="fill"){ let g=0; return "<p>"+t.parts.map(p=>typeof p==="string"?p:`<span class="ans">[(${++g}) ${p.o[0]}]</span>`).join("")+"</p>"; }
+}
+function renderKey(){
+  const box=$("key"); box.innerHTML="";
+  T.forEach((t,k)=>{
+    const d=el("div","keyitem");
+    d.append(el("div","zhead",`<span class="z">Zadanie ${k+1}. (0–${maxPts(t)})</span><span class="t">${escT(t.topic)}</span>`));
+    if(t.ctx) d.append(el("p","ctx",t.ctx));
+    d.append(el("div",null,keyHTML(t)));
+    if(t.steps) d.append(el("p","muted",t.steps.join(" → ")));
+    if(t.e) d.append(el("p","muted",t.e));
+    box.append(d);
+  });
+}
+const reEsc = s => s.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");
+function parseResults(text){
+  const re=new RegExp(reEsc(QUIZ)+"\\s*\\|\\s*([^|\\n]+?)\\s*\\|\\s*(\\d+)\\s*\\/\\s*(\\d+)\\s*pkt\\s*\\|\\s*do powtórki:\\s*([^\\n]*)","g");
+  const byName=new Map(); let m;
+  while((m=re.exec(text))){
+    const miss=[]; const zr=/zad\.\s*(\d+)(?:\s*\(([^)]*)\))?/g; let z;
+    while((z=zr.exec(m[4]))) miss.push({n:+z[1], parts:z[2]?z[2].split(",").map(s=>s.trim()).filter(Boolean):[]});
+    byName.set(m[1].trim(), {name:m[1].trim(), pts:+m[2], max:+m[3], miss, raw:m[4].trim()});
+  }
+  return [...byName.values()];
+}
+function renderStats(){
+  const S=parseResults($("paste").value), out=$("stats"); out.innerHTML="";
+  if(!S.length){ $("statInfo").textContent=`Nie znalazłam żadnego wyniku. Sprawdź, czy wklejone linijki zaczynają się od „${QUIZ} |”.`; return; }
+  const avg=(S.reduce((s,x)=>s+x.pts,0)/S.length).toFixed(1).replace(".",",");
+  $("statInfo").textContent=`Uczniów: ${S.length} · średnio ${avg} / ${TOTAL} pkt`;
+  let rows="";
+  T.forEach((t,k)=>{
+    const n=k+1, who=S.filter(s=>s.miss.some(x=>x.n===n));
+    const pct=Math.round(who.length/S.length*100);
+    const cnt={}; who.forEach(s=>s.miss.filter(x=>x.n===n).forEach(x=>x.parts.forEach(p=>cnt[p]=(cnt[p]||0)+1)));
+    const parts=Object.entries(cnt).sort((a,b)=>b[1]-a[1]).map(([p,c])=>`${p}: ${c}×`).join(", ");
+    rows+=`<tr><td><b>${n}.</b> ${escT(t.topic)}</td><td class="${pct>=50?"hot":""}"><span class="meter"><i style="width:${pct}%"></i></span>${who.length} z ${S.length}</td><td>${parts?escT(parts):(who.length?"całe zadanie":"–")}</td></tr>`;
+  });
+  const t1=el("div","tablewrap",`<table><thead><tr><th>Zadanie</th><th>Ilu straciło punkty</th><th>Gdzie najczęściej</th></tr></thead><tbody>${rows}</tbody></table>`);
+  const srows=S.sort((a,b)=>a.pts-b.pts).map(s=>`<tr><td>${escT(s.name)}</td><td>${s.pts}/${s.max}</td><td>${escT(s.raw)}</td></tr>`).join("");
+  const t2=el("div","tablewrap",`<table><thead><tr><th>Uczeń</th><th>Wynik</th><th>Do powtórki</th></tr></thead><tbody>${srows}</tbody></table>`);
+  out.append(el("p","muted","Na czerwono: zadania, w których punkty straciła co najmniej połowa uczniów. Od nich zacznij lekcję."), t1, el("h2",null,"Uczniowie"), t2);
+}
+$("statBtn").addEventListener("click",renderStats);
+$("teacherBtn").addEventListener("click",()=>{ renderKey(); show("teacher"); });
+$("backBtn").addEventListener("click",()=>show("start"));
+
+</script>
+</body>
+</html>
