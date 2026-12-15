@@ -183,99 +183,222 @@ th{font-size:13px;color:var(--muted);font-weight:600}
 <script>
 const QUIZ = "Termodynamika 1";
 const T = [
-  { type:"mc", topic:"Ciepło właściwe",
-    ctx:"Letnie popołudnie nad morzem. Słońce grzeje piasek i wodę tak samo mocno, a mimo to piasek parzy w stopy, a woda jest chłodna. Ciepło właściwe mówi, ile energii trzeba, żeby ogrzać 1 kg substancji o 1 °C.",
-    cmd:"Dokończ zdanie. Wybierz właściwą odpowiedź spośród podanych.",
-    stem:"Woda nagrzewa się wolniej od piasku, ponieważ ma",
-    opts:["większe ciepło właściwe niż piasek.","mniejsze ciepło właściwe niż piasek.","większe ciepło topnienia niż piasek.","wyższą temperaturę wrzenia niż piasek."], ok:0,
-    w:{ 1:"Odwrotnie. Małe ciepło właściwe oznacza, że do ogrzania wystarczy mało energii — taka substancja nagrzewa się SZYBKO. Tak zachowuje się piasek, nie woda.",
-        2:"Ciepło topnienia dotyczy zamiany ciała stałego w ciecz. Woda w morzu już jest cieczą i nic się w niej nie topi. Tu chodzi o zwykłe ogrzewanie, czyli o ciepło właściwe.",
-        3:"Temperatura wrzenia mówi tylko, kiedy woda zacznie wrzeć. Nie mówi, jak szybko rośnie temperatura przy ogrzewaniu — o tym decyduje ciepło właściwe." },
-    e:"<span class=\"formula\">Q = c·m·ΔT</span>: przy tym samym cieple duże c → mała zmiana temperatury.<br><b>Zapamiętaj:</b> woda ma bardzo duże ciepło właściwe. Dlatego wolno się nagrzewa i wolno stygnie — i dlatego nad morzem jest łagodniejszy klimat." },
-
-  { type:"pf", topic:"Ciepło, praca, energia wewnętrzna",
-    ctx:"Zimą jedna osoba rozgrzewa dłonie, pocierając je o siebie. Druga trzyma dłonie przy gorącym kaloryferze. Obie mają po chwili tak samo ciepłe dłonie.",
-    cmd:"Oceń prawdziwość poniższych zdań. Zaznacz P, jeśli zdanie jest prawdziwe, albo F – jeśli jest fałszywe.",
-    items:[
-      { s:"Ciepło to energia, którą ciało ma w sobie, gdy jest gorące.", v:false,
-        e:"To opis energii wewnętrznej. Ciepło to energia PRZEKAZANA z powodu różnicy temperatur.",
-        w:"Ciało nie „ma” ciepła, tak jak nie „ma” pracy. Ciało ma energię wewnętrzną (energię ruchu i oddziaływań cząsteczek). Ciepło i praca to dwa sposoby, którymi ta energia może się zmienić." },
-      { s:"Przy pocieraniu dłoni ich energia wewnętrzna rośnie dzięki pracy, a nie dzięki ciepłu.", v:true,
-        e:"Pocieranie = praca sił tarcia. Kaloryfer = ciepło (przepływ od cieplejszego do chłodniejszego).",
-        w:"Przy pocieraniu nic cieplejszego od dłoni ich nie dotyka, więc nie ma przepływu ciepła. Energię dostarcza praca: siła tarcia działa na drodze, po której przesuwają się dłonie." },
-      { s:"Ciepło zawsze płynie od ciała o większej energii wewnętrznej do ciała o mniejszej.", v:false,
-        e:"Ciepło płynie od ciała o wyższej <b>temperaturze</b>, a nie o większej energii wewnętrznej.",
-        w:"Wanna letniej wody ma dużo większą energię wewnętrzną niż rozgrzany gwóźdź (bo ma ogromnie więcej cząsteczek). A jednak po wrzuceniu gwoździa ciepło płynie z gwoździa do wody. Decyduje temperatura." }
-    ]},
-
-  { type:"mc", topic:"Rozszerzalność cieplna",
-    ctx:"Metalowa pokrywka słoika jest zakręcona tak mocno, że nie da się jej odkręcić. Ktoś radzi: polej pokrywkę gorącą wodą z kranu. To działa.",
-    cmd:"Dokończ zdanie. Wybierz właściwą odpowiedź spośród podanych.",
-    stem:"Pokrywkę łatwiej odkręcić, ponieważ",
-    opts:["metal rozszerza się bardziej niż szkło.","szkło rozszerza się bardziej niż metal.","gorąca woda zmniejsza tarcie pokrywki.","ciśnienie w słoiku spada po ogrzaniu."], ok:0,
-    w:{ 1:"Gdyby szkło rozszerzało się bardziej, gwint słoika „rósłby” szybciej niż pokrywka i ścisk byłby jeszcze mocniejszy. Pokrywka się luzuje, bo to metal rozszerza się bardziej.",
-        2:"Woda nie jest tu smarem — polewamy z zewnątrz, nie wlewamy jej w gwint. Działa ogrzanie: pokrywka robi się odrobinę większa i przestaje tak mocno ściskać szkło.",
-        3:"Ogrzane powietrze w słoiku miałoby raczej WIĘKSZE ciśnienie (gaz w stałej objętości: wyższa temperatura → wyższe ciśnienie). Ale główny powód to i tak rozszerzenie metalowej pokrywki." },
-    e:"<b>Zapamiętaj:</b> różne materiały przy ogrzaniu rozszerzają się w różnym stopniu. Metale zwykle bardziej niż szkło. Z tego samego powodu na mostach i torach zostawia się szczeliny dylatacyjne (małe przerwy na wydłużenie)." },
-
-  { type:"fill", topic:"Przemiana fazowa",
-    ctx:"Lód o temperaturze −10 °C ogrzewamy palnikiem o stałej mocy. Na wykresie temperatury od czasu widać: wzrost, potem poziomy odcinek przy 0 °C, potem znowu wzrost.",
-    cmd:"Uzupełnij zdania. Wybierz właściwą odpowiedź w każdej luce.",
-    parts:["Na poziomym odcinku temperatura mieszaniny lodu i wody ",
-      {o:["nie zmienia się","rośnie powoli"], w:"Odcinek jest poziomy, czyli temperatura stoi w miejscu. Dopóki jest choć trochę lodu, mieszanina ma 0 °C. Temperatura zaczyna rosnąć dopiero, gdy cały lód się stopi."},
-      ", a jej energia wewnętrzna ",
-      {o:["rośnie","nie zmienia się"], w:"Palnik cały czas dostarcza ciepło, więc energia wewnętrzna rośnie. Stała temperatura oznacza tylko, że nie rośnie energia RUCHU cząsteczek. Rośnie energia ich oddziaływań (wiązania są zrywane)."},
-      ". Ciepło idzie wtedy na ",
-      {o:["zrywanie wiązań między cząsteczkami","przyspieszanie ruchu cząsteczek"], w:"Przyspieszanie cząsteczek oznaczałoby wzrost temperatury (temperatura mierzy średnią energię ruchu cząsteczek). Na poziomym odcinku temperatura stoi, więc energia idzie na rozbijanie sieci krystalicznej lodu."},
-      "."],
-    e:"<b>Zapamiętaj:</b> podczas topnienia i wrzenia temperatura stoi, a energia wewnętrzna skokowo rośnie (o ciepło przemiany fazowej)." },
-
-  { type:"ab", topic:"Ciepło parowania",
-    ctx:"Para wodna nad garnkiem i wrząca woda mają tę samą temperaturę: 100 °C. Lekarze mówią, że oparzenie parą jest zwykle groźniejsze.",
-    cmd:"Dokończ zdanie. Wybierz odpowiedź A albo B oraz jej uzasadnienie 1., 2. albo 3.",
-    stem:"Oparzenie parą o temperaturze 100 °C w porównaniu z oparzeniem wrzątkiem o 100 °C",
-    A:["jest groźniejsze,","jest tak samo groźne,"], okA:0,
-    R:["skraplając się na skórze, para oddaje dodatkowo ciepło parowania.","obie substancje mają tę samą temperaturę, więc oddają tyle samo ciepła.","para ma większe ciepło właściwe niż woda w stanie ciekłym."], okR:0,
-    wA:[null,"Ta sama temperatura nie oznacza tej samej ilości oddanego ciepła. Para najpierw się skrapla (zamienia w wodę) i przy tym oddaje dużo energii. Dopiero potem stygnie jak zwykły wrzątek."],
-    wR:[null,"Temperatura mówi, w którą stronę płynie ciepło, ale nie ile go popłynie. Para ma większą energię wewnętrzną niż woda o tej samej temperaturze — o ciepło parowania.","Para ma MNIEJSZE ciepło właściwe niż ciekła woda (mniej więcej o połowę). Tu nie chodzi o stygnięcie, tylko o przemianę fazową: skraplanie oddaje ciepło parowania."],
-    e:"Poprawnie: <b>A1</b>.<br><b>Zapamiętaj:</b> przy skraplaniu i krzepnięciu ciało ODDAJE ciepło przemiany fazowej, przy parowaniu i topnieniu je POBIERA." },
-
-  { type:"fill", topic:"Bilans cieplny",
-    ctx:"Do gorącej herbaty w szczelnym termosie wkładamy zimną metalową łyżeczkę. Ciepło nie ucieka na zewnątrz.",
-    cmd:"Uzupełnij zdania. Wybierz właściwą odpowiedź w każdej luce.",
-    parts:["Ciepło płynie ",
-      {o:["od herbaty do łyżeczki","od łyżeczki do herbaty"], w:"Ciepło samo płynie zawsze od ciała o wyższej temperaturze do ciała o niższej. Herbata jest gorąca, łyżeczka zimna — więc ciepło płynie z herbaty do łyżeczki, a nie odwrotnie („zimno” nie przepływa)."},
-      " aż do chwili, gdy ",
-      {o:["wyrównają się temperatury","wyrównają się energie wewnętrzne"], w:"Herbata ma dużo więcej cząsteczek niż łyżeczka, więc jej energia wewnętrzna zawsze będzie większa. Przepływ kończy się, gdy obie mają tę samą TEMPERATURĘ (równowaga termiczna)."},
-      ". Ciepło oddane przez herbatę jest ",
-      {o:["równe pobranemu przez łyżeczkę","większe niż pobrane przez łyżeczkę"], w:"Gdy nie ma strat, energia nie znika ani nie powstaje (zasada zachowania energii). Ile ciepła oddała herbata, tyle pobrała łyżeczka. To jest właśnie bilans cieplny."},
-      "."],
-    e:"<span class=\"formula\">Q_oddane = Q_pobrane</span>.<br><b>Zapamiętaj:</b> przepływ ciepła trwa do wyrównania temperatur, a nie energii." },
-
-  { type:"pf", topic:"Równowaga faz",
-    ctx:"W zamkniętym termosie jest woda z kostkami lodu. Od godziny ani temperatura, ani ilość lodu się nie zmienia. Ciśnienie jest atmosferyczne.",
-    cmd:"Oceń prawdziwość poniższych zdań. Zaznacz P, jeśli zdanie jest prawdziwe, albo F – jeśli jest fałszywe.",
-    items:[
-      { s:"Temperatura w termosie wynosi 0 °C.", v:true,
-        e:"Lód i woda mogą trwać obok siebie (współistnieć) tylko w temperaturze topnienia: pod ciśnieniem atmosferycznym 0 °C.",
-        w:"Gdyby było cieplej niż 0 °C, lód by się topił. Gdyby było zimniej — woda by zamarzała. Skoro ilość lodu się nie zmienia, musi być dokładnie 0 °C." },
-      { s:"W tym stanie żadne cząsteczki nie przechodzą z lodu do wody ani odwrotnie.", v:false,
-        e:"Cząsteczki ciągle przechodzą w obie strony, ale w tym samym tempie. To równowaga dynamiczna (ruchoma).",
-        w:"„Nic się nie zmienia” dotyczy tylko całości: ile lodu się stopi, tyle wody zamarznie w tym samym czasie. Pojedyncze cząsteczki cały czas zmieniają fazę." },
-      { s:"1 kg wody o 0 °C ma większą energię wewnętrzną niż 1 kg lodu o 0 °C.", v:true,
-        e:"Większą o ciepło topnienia.",
-        w:"Temperatura jest ta sama, więc energia ruchu cząsteczek jest podobna. Ale żeby zamienić lód w wodę, trzeba dostarczyć ciepło topnienia na zerwanie wiązań. Ta energia zostaje w wodzie jako część energii wewnętrznej." }
-    ]},
-
-  { type:"ab", topic:"Wrzenie",
-    ctx:"Woda w otwartym garnku wrze (ciśnienie atmosferyczne). Ktoś podkręca gaz na największy płomień.",
-    cmd:"Dokończ zdanie. Wybierz odpowiedź A albo B oraz jej uzasadnienie 1., 2. albo 3.",
-    stem:"Po podkręceniu gazu temperatura wrzącej wody",
-    A:["nie zmieni się,","wzrośnie,"], okA:0,
-    R:["większa moc oznacza tylko szybsze zamienianie wody w parę.","większa moc daje cząsteczkom wody większą energię ruchu.","ciepło dostarczane podczas wrzenia nie jest pobierane przez wodę."], okR:0,
-    wA:[null,"Podczas wrzenia temperatura stoi (tak jak podczas topnienia). Dodatkowe ciepło nie podgrzewa wody, tylko szybciej zamienia ją w parę. Przy ciśnieniu atmosferycznym woda wrze w 100 °C, niezależnie od płomienia."],
-    wR:[null,"Gdyby cząsteczki dostawały większą energię ruchu, wzrosłaby temperatura. A podczas wrzenia temperatura się nie zmienia. Energia idzie na odrywanie cząsteczek od cieczy (parowanie).","Woda pobiera to ciepło — inaczej nie parowałaby. Ciepło idzie na zamianę cieczy w parę (ciepło parowania), a nie na podgrzanie."],
-    e:"Poprawnie: <b>A1</b>.<br><b>Zapamiętaj:</b> silny płomień nie ugotuje makaronu szybciej, tylko szybciej wygotuje wodę. Szybciej gotuje szybkowar, bo zwiększa ciśnienie, a z nim temperaturę wrzenia." }
+ {
+  "type": "mc",
+  "topic": "Ciepło właściwe",
+  "ctx": "Letnie popołudnie nad morzem. Słońce grzeje piasek i wodę tak samo mocno, a mimo to piasek parzy w stopy, a woda jest chłodna. Ciepło właściwe mówi, ile energii trzeba, żeby ogrzać 1 kg substancji o 1 °C.",
+  "cmd": "Dokończ zdanie. Wybierz właściwą odpowiedź spośród podanych.",
+  "stem": "Woda nagrzewa się wolniej od piasku, ponieważ ma",
+  "opts": [
+   "większe ciepło właściwe niż piasek.",
+   "mniejsze ciepło właściwe niż piasek.",
+   "większe ciepło topnienia niż piasek.",
+   "wyższą temperaturę wrzenia niż piasek."
+  ],
+  "ok": 0,
+  "w": {
+   "1": "Odwrotnie. Małe ciepło właściwe oznacza, że do ogrzania wystarczy mało energii — taka substancja nagrzewa się SZYBKO. Tak zachowuje się piasek, nie woda.",
+   "2": "Ciepło topnienia dotyczy zamiany ciała stałego w ciecz. Woda w morzu już jest cieczą i nic się w niej nie topi. Tu chodzi o zwykłe ogrzewanie, czyli o ciepło właściwe.",
+   "3": "Temperatura wrzenia mówi tylko, kiedy woda zacznie wrzeć. Nie mówi, jak szybko rośnie temperatura przy ogrzewaniu — o tym decyduje ciepło właściwe."
+  },
+  "e": "<span class=\"formula\">Q = c·m·ΔT</span>: przy tym samym cieple duże c → mała zmiana temperatury.<br><b>Zapamiętaj:</b> woda ma bardzo duże ciepło właściwe. Dlatego wolno się nagrzewa i wolno stygnie — i dlatego nad morzem jest łagodniejszy klimat."
+ },
+ {
+  "type": "pf",
+  "topic": "Ciepło, praca, energia wewnętrzna",
+  "ctx": "Zimą jedna osoba rozgrzewa dłonie, pocierając je o siebie. Druga trzyma dłonie przy gorącym kaloryferze. Obie mają po chwili tak samo ciepłe dłonie.",
+  "cmd": "Oceń prawdziwość poniższych zdań. Zaznacz P, jeśli zdanie jest prawdziwe, albo F – jeśli jest fałszywe.",
+  "items": [
+   {
+    "s": "Ciepło to energia, którą ciało ma w sobie, gdy jest gorące.",
+    "v": false,
+    "e": "To opis energii wewnętrznej. Ciepło to energia PRZEKAZANA z powodu różnicy temperatur.",
+    "w": "Ciało nie „ma” ciepła, tak jak nie „ma” pracy. Ciało ma energię wewnętrzną (energię ruchu i oddziaływań cząsteczek). Ciepło i praca to dwa sposoby, którymi ta energia może się zmienić."
+   },
+   {
+    "s": "Przy pocieraniu dłoni ich energia wewnętrzna rośnie dzięki pracy, a nie dzięki ciepłu.",
+    "v": true,
+    "e": "Pocieranie = praca sił tarcia. Kaloryfer = ciepło (przepływ od cieplejszego do chłodniejszego).",
+    "w": "Przy pocieraniu nic cieplejszego od dłoni ich nie dotyka, więc nie ma przepływu ciepła. Energię dostarcza praca: siła tarcia działa na drodze, po której przesuwają się dłonie."
+   },
+   {
+    "s": "Ciepło zawsze płynie od ciała o większej energii wewnętrznej do ciała o mniejszej.",
+    "v": false,
+    "e": "Ciepło płynie od ciała o wyższej <b>temperaturze</b>, a nie o większej energii wewnętrznej.",
+    "w": "Wanna letniej wody ma dużo większą energię wewnętrzną niż rozgrzany gwóźdź (bo ma ogromnie więcej cząsteczek). A jednak po wrzuceniu gwoździa ciepło płynie z gwoździa do wody. Decyduje temperatura."
+   }
+  ]
+ },
+ {
+  "type": "mc",
+  "topic": "Rozszerzalność cieplna",
+  "ctx": "Metalowa pokrywka słoika jest zakręcona tak mocno, że nie da się jej odkręcić. Ktoś radzi: polej pokrywkę gorącą wodą z kranu. To działa.",
+  "cmd": "Dokończ zdanie. Wybierz właściwą odpowiedź spośród podanych.",
+  "stem": "Pokrywkę łatwiej odkręcić, ponieważ",
+  "opts": [
+   "metal rozszerza się bardziej niż szkło.",
+   "szkło rozszerza się bardziej niż metal.",
+   "gorąca woda zmniejsza tarcie pokrywki.",
+   "ciśnienie w słoiku spada po ogrzaniu."
+  ],
+  "ok": 0,
+  "w": {
+   "1": "Gdyby szkło rozszerzało się bardziej, gwint słoika „rósłby” szybciej niż pokrywka i ścisk byłby jeszcze mocniejszy. Pokrywka się luzuje, bo to metal rozszerza się bardziej.",
+   "2": "Woda nie jest tu smarem — polewamy z zewnątrz, nie wlewamy jej w gwint. Działa ogrzanie: pokrywka robi się odrobinę większa i przestaje tak mocno ściskać szkło.",
+   "3": "Ogrzane powietrze w słoiku miałoby raczej WIĘKSZE ciśnienie (gaz w stałej objętości: wyższa temperatura → wyższe ciśnienie). Ale główny powód to i tak rozszerzenie metalowej pokrywki."
+  },
+  "e": "<b>Zapamiętaj:</b> różne materiały przy ogrzaniu rozszerzają się w różnym stopniu. Metale zwykle bardziej niż szkło. Z tego samego powodu na mostach i torach zostawia się szczeliny dylatacyjne (małe przerwy na wydłużenie)."
+ },
+ {
+  "type": "fill",
+  "topic": "Przemiana fazowa",
+  "ctx": "Lód o temperaturze −10 °C ogrzewamy palnikiem o stałej mocy. Na wykresie temperatury od czasu widać: wzrost, potem poziomy odcinek przy 0 °C, potem znowu wzrost.",
+  "cmd": "Uzupełnij zdania. Wybierz właściwą odpowiedź w każdej luce.",
+  "parts": [
+   "Na poziomym odcinku temperatura mieszaniny lodu i wody ",
+   {
+    "o": [
+     "nie zmienia się",
+     "rośnie powoli"
+    ],
+    "w": "Odcinek jest poziomy, czyli temperatura stoi w miejscu. Dopóki jest choć trochę lodu, mieszanina ma 0 °C. Temperatura zaczyna rosnąć dopiero, gdy cały lód się stopi."
+   },
+   ", a jej energia wewnętrzna ",
+   {
+    "o": [
+     "rośnie",
+     "nie zmienia się"
+    ],
+    "w": "Palnik cały czas dostarcza ciepło, więc energia wewnętrzna rośnie. Stała temperatura oznacza tylko, że nie rośnie energia RUCHU cząsteczek. Rośnie energia ich oddziaływań (wiązania są zrywane)."
+   },
+   ". Ciepło idzie wtedy na ",
+   {
+    "o": [
+     "zrywanie wiązań między cząsteczkami",
+     "przyspieszanie ruchu cząsteczek"
+    ],
+    "w": "Przyspieszanie cząsteczek oznaczałoby wzrost temperatury (temperatura mierzy średnią energię ruchu cząsteczek). Na poziomym odcinku temperatura stoi, więc energia idzie na rozbijanie sieci krystalicznej lodu."
+   },
+   "."
+  ],
+  "e": "<b>Zapamiętaj:</b> podczas topnienia i wrzenia temperatura stoi, a energia wewnętrzna skokowo rośnie (o ciepło przemiany fazowej)."
+ },
+ {
+  "type": "ab",
+  "topic": "Ciepło parowania",
+  "ctx": "Para wodna nad garnkiem i wrząca woda mają tę samą temperaturę: 100 °C. Lekarze mówią, że oparzenie parą jest zwykle groźniejsze.",
+  "cmd": "Dokończ zdanie. Wybierz odpowiedź A albo B oraz jej uzasadnienie 1., 2. albo 3.",
+  "stem": "Oparzenie parą o temperaturze 100 °C w porównaniu z oparzeniem wrzątkiem o 100 °C",
+  "A": [
+   "jest tak samo groźne,",
+   "jest groźniejsze,"
+  ],
+  "okA": 1,
+  "R": [
+   "obie substancje mają tę samą temperaturę, więc oddają tyle samo ciepła.",
+   "skraplając się na skórze, para oddaje dodatkowo ciepło parowania.",
+   "para ma większe ciepło właściwe niż woda w stanie ciekłym."
+  ],
+  "okR": 1,
+  "wA": [
+   "Ta sama temperatura nie oznacza tej samej ilości oddanego ciepła. Para najpierw się skrapla (zamienia w wodę) i przy tym oddaje dużo energii. Dopiero potem stygnie jak zwykły wrzątek.",
+   null
+  ],
+  "wR": [
+   "Temperatura mówi, w którą stronę płynie ciepło, ale nie ile go popłynie. Para ma większą energię wewnętrzną niż woda o tej samej temperaturze — o ciepło parowania.",
+   null,
+   "Para ma MNIEJSZE ciepło właściwe niż ciekła woda (mniej więcej o połowę). Tu nie chodzi o stygnięcie, tylko o przemianę fazową: skraplanie oddaje ciepło parowania."
+  ],
+  "e": "Poprawnie: <b>B2</b>.<br><b>Zapamiętaj:</b> przy skraplaniu i krzepnięciu ciało ODDAJE ciepło przemiany fazowej, przy parowaniu i topnieniu je POBIERA."
+ },
+ {
+  "type": "fill",
+  "topic": "Bilans cieplny",
+  "ctx": "Do gorącej herbaty w szczelnym termosie wkładamy zimną metalową łyżeczkę. Ciepło nie ucieka na zewnątrz.",
+  "cmd": "Uzupełnij zdania. Wybierz właściwą odpowiedź w każdej luce.",
+  "parts": [
+   "Ciepło płynie ",
+   {
+    "o": [
+     "od herbaty do łyżeczki",
+     "od łyżeczki do herbaty"
+    ],
+    "w": "Ciepło samo płynie zawsze od ciała o wyższej temperaturze do ciała o niższej. Herbata jest gorąca, łyżeczka zimna — więc ciepło płynie z herbaty do łyżeczki, a nie odwrotnie („zimno” nie przepływa)."
+   },
+   " aż do chwili, gdy ",
+   {
+    "o": [
+     "wyrównają się temperatury",
+     "wyrównają się energie wewnętrzne"
+    ],
+    "w": "Herbata ma dużo więcej cząsteczek niż łyżeczka, więc jej energia wewnętrzna zawsze będzie większa. Przepływ kończy się, gdy obie mają tę samą TEMPERATURĘ (równowaga termiczna)."
+   },
+   ". Ciepło oddane przez herbatę jest ",
+   {
+    "o": [
+     "równe pobranemu przez łyżeczkę",
+     "większe niż pobrane przez łyżeczkę"
+    ],
+    "w": "Gdy nie ma strat, energia nie znika ani nie powstaje (zasada zachowania energii). Ile ciepła oddała herbata, tyle pobrała łyżeczka. To jest właśnie bilans cieplny."
+   },
+   "."
+  ],
+  "e": "<span class=\"formula\">Q_oddane = Q_pobrane</span>.<br><b>Zapamiętaj:</b> przepływ ciepła trwa do wyrównania temperatur, a nie energii."
+ },
+ {
+  "type": "pf",
+  "topic": "Równowaga faz",
+  "ctx": "W zamkniętym termosie jest woda z kostkami lodu. Od godziny ani temperatura, ani ilość lodu się nie zmienia. Ciśnienie jest atmosferyczne.",
+  "cmd": "Oceń prawdziwość poniższych zdań. Zaznacz P, jeśli zdanie jest prawdziwe, albo F – jeśli jest fałszywe.",
+  "items": [
+   {
+    "s": "Temperatura w termosie wynosi 0 °C.",
+    "v": true,
+    "e": "Lód i woda mogą trwać obok siebie (współistnieć) tylko w temperaturze topnienia: pod ciśnieniem atmosferycznym 0 °C.",
+    "w": "Gdyby było cieplej niż 0 °C, lód by się topił. Gdyby było zimniej — woda by zamarzała. Skoro ilość lodu się nie zmienia, musi być dokładnie 0 °C."
+   },
+   {
+    "s": "W tym stanie żadne cząsteczki nie przechodzą z lodu do wody ani odwrotnie.",
+    "v": false,
+    "e": "Cząsteczki ciągle przechodzą w obie strony, ale w tym samym tempie. To równowaga dynamiczna (ruchoma).",
+    "w": "„Nic się nie zmienia” dotyczy tylko całości: ile lodu się stopi, tyle wody zamarznie w tym samym czasie. Pojedyncze cząsteczki cały czas zmieniają fazę."
+   },
+   {
+    "s": "1 kg wody o 0 °C ma większą energię wewnętrzną niż 1 kg lodu o 0 °C.",
+    "v": true,
+    "e": "Większą o ciepło topnienia.",
+    "w": "Temperatura jest ta sama, więc energia ruchu cząsteczek jest podobna. Ale żeby zamienić lód w wodę, trzeba dostarczyć ciepło topnienia na zerwanie wiązań. Ta energia zostaje w wodzie jako część energii wewnętrznej."
+   }
+  ]
+ },
+ {
+  "type": "ab",
+  "topic": "Wrzenie",
+  "ctx": "Woda w otwartym garnku wrze (ciśnienie atmosferyczne). Ktoś podkręca gaz na największy płomień.",
+  "cmd": "Dokończ zdanie. Wybierz odpowiedź A albo B oraz jej uzasadnienie 1., 2. albo 3.",
+  "stem": "Po podkręceniu gazu temperatura wrzącej wody",
+  "A": [
+   "nie zmieni się,",
+   "wzrośnie,"
+  ],
+  "okA": 0,
+  "R": [
+   "większa moc daje cząsteczkom wody większą energię ruchu.",
+   "ciepło dostarczane podczas wrzenia nie jest pobierane przez wodę.",
+   "większa moc oznacza tylko szybsze zamienianie wody w parę."
+  ],
+  "okR": 2,
+  "wA": [
+   null,
+   "Podczas wrzenia temperatura stoi (tak jak podczas topnienia). Dodatkowe ciepło nie podgrzewa wody, tylko szybciej zamienia ją w parę. Przy ciśnieniu atmosferycznym woda wrze w 100 °C, niezależnie od płomienia."
+  ],
+  "wR": [
+   "Gdyby cząsteczki dostawały większą energię ruchu, wzrosłaby temperatura. A podczas wrzenia temperatura się nie zmienia. Energia idzie na odrywanie cząsteczek od cieczy (parowanie).",
+   "Woda pobiera to ciepło — inaczej nie parowałaby. Ciepło idzie na zamianę cieczy w parę (ciepło parowania), a nie na podgrzanie.",
+   null
+  ],
+  "e": "Poprawnie: <b>A3</b>.<br><b>Zapamiętaj:</b> silny płomień nie ugotuje makaronu szybciej, tylko szybciej wygotuje wodę. Szybciej gotuje szybkowar, bo zwiększa ciśnienie, a z nim temperaturę wrzenia."
+ }
 ];
 
 

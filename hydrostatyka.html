@@ -1,17 +1,13 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="pl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<style>body{margin:0;font-size:14px}img{max-width:100%}[hidden]{display:none!important}</style>
-</head>
-<body>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Rozgrzewka: hydrostatyka</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gelasio:wght@500;600;700&family=Source+Sans+3:wght@400;600;700&display=swap">
 <style>
-/* Układ: jedna kolumna jak strona arkusza CKE; nagłówek „Zadanie n. (0–k)”, polecenie pogrubione, potem odpowiedzi i ramka wyjaśnienia */
 :root{
   --bg:#F5F7FA; --paper:#FFFFFF; --ink:#16233A; --muted:#55627A; --line:#D7DEE8;
   --navy:#1B3A6B; --azure:#2E6DA4; --berry:#C2185B; --emerald:#1B7A5A; --amber:#B8860B;
@@ -28,9 +24,11 @@
   --navy:#9DB8E6; --azure:#6FA6DC; --berry:#F06292; --emerald:#4DC497; --amber:#E2B34A;
   --ok-bg:#123629; --bad-bg:#3A1626; --note-bg:#17304F; --sel-bg:#1E3A5F; color-scheme:dark}
 *{box-sizing:border-box}
-body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.5;
-  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:20px 40px}
-.wrap{max-width:660px;margin:0 auto;display:flex;flex-direction:column;gap:18px}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.5;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
+  padding-top:max(20px,env(safe-area-inset-top,0px));padding-bottom:max(40px,env(safe-area-inset-bottom,0px))}
+.wrap{max-width:660px;margin:0 auto;display:flex;flex-direction:column;gap:18px;width:100%}
 .eyebrow{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--azure);font-weight:700}
 h1,h2{font-family:var(--display);color:var(--navy);text-wrap:balance;margin:0;line-height:1.2}
 h1{font-size:30px} h2{font-size:21px;font-weight:600}
@@ -69,7 +67,7 @@ button:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
 .pfbtns{display:flex;gap:6px}
 .pfb{font:inherit;font-weight:700;width:44px;height:40px;border:1.5px solid var(--line);border-radius:8px;background:var(--paper);color:var(--ink);cursor:pointer}
 .pfb.sel{border-color:var(--azure);background:var(--sel-bg)}
-.note{grid-column:2 / -1;font-size:15px}
+.note{grid-column:2 / -1;font-size:15px;display:flex;flex-direction:column;gap:6px}
 .fill{line-height:2.3}
 .gap{display:inline-flex;gap:4px;flex-wrap:wrap;vertical-align:middle}
 .pill{font:inherit;font-size:16px;line-height:1.3;padding:5px 10px;border:1.5px solid var(--line);border-radius:999px;background:var(--paper);color:var(--ink);cursor:pointer}
@@ -78,9 +76,14 @@ button:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
 .abgrid{display:flex;flex-direction:column;gap:12px}
 .abrow{display:flex;gap:10px;flex-wrap:wrap}
 .abrow .opt{flex:1 1 140px;width:auto}
-.why{border-left:4px solid var(--amber);background:var(--note-bg);padding:12px 14px;border-radius:0 8px 8px 0;display:flex;flex-direction:column;gap:8px}
+.why{border-left:4px solid var(--amber);background:var(--note-bg);padding:12px 14px;border-radius:0 8px 8px 0;display:flex;flex-direction:column;gap:10px}
 .verdict{font-weight:700}
 .verdict.good{color:var(--emerald)} .verdict.wrong{color:var(--berry)}
+.wrongbox{border-left:4px solid var(--berry);background:var(--bad-bg);padding:10px 12px;border-radius:0 8px 8px 0;display:flex;flex-direction:column;gap:6px;font-size:16px}
+.wrongbox .h{font-weight:700;color:var(--berry);font-size:14px;text-transform:uppercase;letter-spacing:.04em}
+.stepsbox{display:flex;flex-direction:column;gap:6px}
+.stepsbox .h{font-weight:700;color:var(--navy);font-size:14px;text-transform:uppercase;letter-spacing:.04em}
+.stepsbox ol{margin:0;padding-left:1.4em;display:flex;flex-direction:column;gap:4px}
 .formula{font-family:var(--display);font-style:italic;white-space:nowrap}
 .score{font-family:var(--display);font-size:56px;color:var(--navy);line-height:1;font-variant-numeric:tabular-nums}
 .score small{font-size:24px;color:var(--muted)}
@@ -104,7 +107,8 @@ th{font-size:13px;color:var(--muted);font-weight:600}
 .keyitem .ans{color:var(--emerald);font-weight:600}
 @media (prefers-reduced-motion: reduce){.bar>span{transition:none}}
 </style>
-
+</head>
+<body>
 <main class="wrap">
 
   <section id="start" class="wrap">
@@ -118,11 +122,11 @@ th{font-size:13px;color:var(--muted);font-weight:600}
     <div class="card">
       <label for="imie">Twoje imię i pierwsza litera nazwiska</label>
       <input type="text" id="imie" placeholder="np. Ola K." autocomplete="name" maxlength="40">
-      <p class="muted" style="font-size:15px">Zaznacz odpowiedź i kliknij „Sprawdź”. Zobaczysz, co jest dobrze, co źle i dlaczego. Na końcu skopiujesz wynik i wkleisz go na Discordzie.</p>
+      <p class="muted" style="font-size:15px">Zaznacz odpowiedź i kliknij „Sprawdź”. Zobaczysz, co jest dobrze, co źle i dlaczego. Gdy się pomylisz, dostaniesz też wyjaśnienie Twojego błędu i rozwiązanie krok po kroku. Na końcu skopiujesz wynik i wkleisz go na Discordzie.</p>
       <p id="nameMsg" role="alert" style="color:var(--berry);font-weight:600;font-size:15px" hidden>Wpisz imię i pierwszą literę nazwiska (co najmniej 2 znaki).</p>
       <button class="btn" id="startBtn">Zaczynam</button>
     </div>
-    <p class="muted" style="font-size:14px">Zakres: podstawa programowa, fizyka rozszerzona, dział II (Mechanika), pkt 24–25: ciśnienie hydrostatyczne i atmosferyczne, prawo Pascala, naczynia połączone, prawo Archimedesa, warunki pływania ciał. Przyjmij g ≈ 10 m/s², gęstość wody 1000 kg/m³.</p>
+    <p class="muted" style="font-size:14px">Zakres: podstawa programowa, fizyka rozszerzona, dział II (Mechanika), pkt 24–25: ciśnienie hydrostatyczne i atmosferyczne, prawo Pascala, naczynia połączone, prawo Archimedesa, warunki pływania ciał.</p>
   </section>
 
   <section id="quiz" class="wrap" hidden>
@@ -156,12 +160,12 @@ th{font-size:13px;color:var(--muted);font-weight:600}
   <section id="teacher" class="wrap" hidden>
     <div>
       <div class="eyebrow">Tylko dla Ciebie · panel nauczyciela</div>
-      <h1>Hydrostatyka: wyniki i klucz</h1>
+      <h1 id="tTitle"></h1>
     </div>
     <div class="card">
       <h2>Wyniki uczniów</h2>
       <label for="paste">Wklej wiadomości z kanału Discorda (może być cały kanał naraz)</label>
-      <textarea id="paste" rows="5" placeholder="Hydrostatyka | Ola K. | 12/16 pkt | do powtórki: zad. 2 (zd. 2), zad. 5"></textarea>
+      <textarea id="paste" rows="5"></textarea>
       <div class="row"><button class="btn" id="statBtn">Policz</button><span class="muted" id="statInfo"></span></div>
       <div id="stats"></div>
     </div>
@@ -178,82 +182,118 @@ th{font-size:13px;color:var(--muted);font-weight:600}
 
 <script>
 const QUIZ = "Hydrostatyka";
-/* Typy: mc = dokończ zdanie A–D (ok = indeks poprawnej), pf = prawda/fałsz (każde zdanie 1 pkt),
-   fill = uzupełnij zdania (każda luka 1 pkt, pierwsza opcja poprawna), ab = A albo B + uzasadnienie 1–3 (1 pkt za komplet). */
 const T = [
   { type:"mc", topic:"Ciśnienie hydrostatyczne",
-    ctx:"Basen ma głębokość 2 m. Ciśnienie hydrostatyczne to ciśnienie wywierane przez sam słup wody (bez powietrza nad nią).",
+    ctx:"Ciśnienie hydrostatyczne na głębokości h w cieczy o gęstości ρ wynosi <span class=\"formula\">p = ρ·g·h</span>.",
     cmd:"Dokończ zdanie. Wybierz właściwą odpowiedź spośród podanych.",
-    stem:"Ciśnienie hydrostatyczne wody na dnie basenu jest równe",
-    opts:["20 kPa.","2 kPa.","200 kPa.","120 kPa."], ok:0,
-    e:"<span class=\"formula\">p = ρ·g·h = 1000 · 10 · 2 = 20 000 Pa = 20 kPa</span>.<br><b>Pułapka:</b> 120 kPa to ciśnienie <i>całkowite</i> (20 kPa wody + ok. 100 kPa powietrza). Pytanie dotyczy tylko ciśnienia hydrostatycznego." },
+    stem:"Na dnie głębszego basenu ciśnienie wody jest większe, ponieważ",
+    opts:["nad dnem jest wyższy słup wody.","basen zawiera większą masę wody.","woda w głębszym basenie jest gęstsza.","głębszy basen ma większą powierzchnię dna."], ok:0,
+    w:{ 1:"Ciśnienie hydrostatyczne nie zależy od tego, ile wody jest w całym basenie, tylko od wysokości słupa wody nad danym punktem. Wąska, głęboka studnia ma na dnie większe ciśnienie niż płytkie, ogromne jezioro.",
+        2:"Woda jest praktycznie nieściśliwa — jej gęstość na dnie jest prawie taka sama jak przy powierzchni. Ciśnienie rośnie z głębokością h, a nie przez zmianę gęstości.",
+        3:"W p = ρgh nie ma pola powierzchni. Większe dno oznacza większe PARCIE (siłę F = p·S), ale ciśnienie zależy tylko od głębokości." },
+    steps:["p = ρgh.","ρ i g takie same w obu basenach.","Większe h → większe p."],
+    e:"<b>Zapamiętaj:</b> ciśnienie w cieczy zależy od głębokości i gęstości cieczy, a nie od jej ilości ani kształtu naczynia." },
 
   { type:"pf", topic:"Paradoks hydrostatyczny",
-    ctx:"Trzy naczynia mają różne kształty (wąskie, walcowe, rozszerzające się ku górze), ale takie samo pole dna. Każde napełniono wodą do tej samej wysokości.",
+    ctx:"Trzy naczynia o jednakowym polu dna mają różne kształty: walec, naczynie rozszerzające się ku górze i zwężające się ku górze. W każdym woda sięga tej samej wysokości.",
     cmd:"Oceń prawdziwość poniższych zdań. Zaznacz P, jeśli zdanie jest prawdziwe, albo F – jeśli jest fałszywe.",
     items:[
       { s:"Ciśnienie wody na dno jest we wszystkich naczyniach takie samo.", v:true,
-        e:"Ciśnienie <span class=\"formula\">p = ρgh</span> zależy tylko od gęstości cieczy i głębokości. Kształt naczynia i ilość wody nie mają znaczenia." },
-      { s:"Parcie (siła nacisku) wody na dno jest największe w naczyniu z największą ilością wody.", v:false,
-        e:"Parcie <span class=\"formula\">F = p·S</span>. Ciśnienie i pole dna są takie same, więc parcie też. Nadmiar wody w szerokim naczyniu naciska na ścianki, nie na dno. To właśnie paradoks hydrostatyczny." },
-      { s:"Po zastąpieniu wody olejem do tej samej wysokości ciśnienie na dno zmaleje.", v:true,
-        e:"Olej ma mniejszą gęstość niż woda, a <span class=\"formula\">p ~ ρ</span> przy tej samej wysokości." }
+        e:"Ta sama wysokość słupa → to samo ρgh.",
+        w:"Ciśnienie hydrostatyczne zależy tylko od głębokości. Woda sięga wszędzie tej samej wysokości, więc ciśnienie na dnie jest takie samo, choć ilość wody jest różna." },
+      { s:"Parcie wody na dno jest największe w naczyniu, w którym jest najwięcej wody.", v:false,
+        e:"Parcie F = p·S jest wszędzie takie samo: to samo p i to samo pole dna.",
+        w:"Parcie to ciśnienie razy pole dna. Oba są wszędzie takie same, więc parcie też. To właśnie „paradoks”: parcie na dno nie musi być równe ciężarowi wody (resztę przejmują skośne ścianki)." },
+      { s:"Ciśnienie w cieczy działa w każdym kierunku, także na boczne ścianki.", v:true,
+        e:"W danym punkcie cieczy ciśnienie jest jednakowe we wszystkich kierunkach.",
+        w:"Ciecz naciska na wszystko, z czym się styka — na dno, na ścianki i na zanurzone ciała. Dlatego tama jest grubsza u dołu: tam ciśnienie na ścianę jest największe." }
     ]},
 
   { type:"fill", topic:"Prawo Pascala, prasa hydrauliczna",
-    ctx:"W prasie hydraulicznej mały tłok ma pole 2 cm², a duży 200 cm². Na mały tłok działa siła 50 N. Pomiń tarcie i ciężar tłoków.",
+    ctx:"W prasie hydraulicznej dwa tłoki (mały i duży) zamykają olej. Na mały tłok naciskamy siłą F.",
     cmd:"Uzupełnij zdania. Wybierz właściwą odpowiedź w każdej luce.",
-    parts:["Ciśnienie pod dużym tłokiem jest w porównaniu z ciśnieniem pod małym ",{o:["takie samo","100 razy większe"]},". Duży tłok może więc utrzymać ciężar ",{o:["5000 N","50 N"]},". Gdy mały tłok przesunie się w dół o 10 cm, duży podniesie się o ",{o:["1 mm","10 m"]},"."],
-    e:"Prawo Pascala: ciśnienie przenosi się jednakowo w całej cieczy, więc <span class=\"formula\">F₁/S₁ = F₂/S₂</span>. Pole ×100 → siła ×100: 50 N · 100 = 5000 N. Objętość cieczy się nie zmienia: <span class=\"formula\">S₁·h₁ = S₂·h₂</span>, więc 10 cm ÷ 100 = 0,1 cm = 1 mm.<br><b>Zapamiętaj:</b> prasa zwiększa siłę, ale nie pracę. Co zyskujesz na sile, tracisz na drodze." },
+    parts:["Ciśnienie pod oboma tłokami jest ",
+      {o:["takie samo","różne"], w:"Prawo Pascala: ciśnienie wywierane z zewnątrz na ciecz w zamkniętym naczyniu rozchodzi się jednakowo we wszystkich kierunkach. Pod oboma tłokami jest więc to samo ciśnienie."},
+      ", więc na duży tłok działa siła ",
+      {o:["większa","mniejsza"], w:"F = p·S. Ciśnienie takie samo, a pole dużego tłoka większe, więc siła na nim jest większa — tyle razy, ile razy większe jest pole."},
+      ". Za to duży tłok przesuwa się na ",
+      {o:["mniejszą odległość","większą odległość"], w:"Prasa nie daje energii za darmo. Mały tłok wypycha pewną objętość oleju, która pod dużym tłokiem rozkłada się na większe pole — więc duży tłok podnosi się mniej. Praca po obu stronach jest taka sama."}, "."],
+    steps:["p₁ = p₂ (prawo Pascala).","F₁/S₁ = F₂/S₂ → F₂ = F₁·S₂/S₁.","Objętość ta sama: S₁·h₁ = S₂·h₂ → h₂ < h₁."],
+    e:"<b>Zapamiętaj:</b> prasa zwiększa siłę, ale nie pracę — „zyskujesz na sile, tracisz na drodze”. Tak działają hamulce samochodu i podnośniki." },
 
   { type:"mc", topic:"Prawo Archimedesa",
+    ctx:"Siła wyporu działająca na ciało zanurzone w cieczy: <span class=\"formula\">F_w = ρ_cieczy·g·V_zanurzone</span>.",
     cmd:"Dokończ zdanie. Wybierz właściwą odpowiedź spośród podanych.",
-    stem:"Siła wyporu działająca na ciało całkowicie zanurzone w cieczy zależy od",
-    opts:["objętości ciała i gęstości cieczy.","masy ciała i gęstości cieczy.","głębokości zanurzenia i objętości ciała.","gęstości ciała i jego objętości."], ok:0,
-    e:"<span class=\"formula\">F<sub>w</sub> = ρ<sub>cieczy</sub> · g · V<sub>zanurzona</sub></span>. Wypór to ciężar cieczy wypartej przez ciało.<br><b>Pułapka:</b> masa i gęstość <i>ciała</i> nie wchodzą do wzoru. Kulka z ołowiu i kulka z drewna o tej samej objętości, obie całkiem pod wodą, mają ten sam wypór. Głębokość też nie ma znaczenia." },
+    stem:"Na dwie kulki o tej samej objętości — żelazną i aluminiową — całkowicie zanurzone w wodzie, działa siła wyporu",
+    opts:["taka sama, bo wypierają tyle samo wody.","większa na żelazną, bo żelazo jest cięższe.","większa na aluminiową, bo aluminium jest lżejsze.","równa zeru na żelazną, bo żelazo tonie."], ok:0,
+    w:{ 1:"Wypór zależy od gęstości CIECZY i objętości zanurzonej, a nie od gęstości ciała. Żelazna kulka ma większy ciężar, ale wypór jest taki sam.",
+        2:"Gęstość ciała nie występuje we wzorze na wypór. Od gęstości ciała zależy tylko, czy ciało pływa, czy tonie (porównanie ciężaru z wyporem).",
+        3:"Tonące ciało też jest wypychane do góry — dlatego kamień w wodzie wydaje się lżejszy. Tonie, bo jego ciężar jest większy od wyporu, a nie dlatego, że wyporu nie ma." },
+    steps:["F_w = ρ_wody·g·V.","V takie samo, ciecz ta sama.","Wypór jednakowy; różne są ciężary."],
+    e:"<b>Zapamiętaj:</b> wypór = ciężar wypartej cieczy. Nie zależy od tego, z czego zrobione jest ciało." },
 
   { type:"ab", topic:"Pływanie: kostka lodu",
-    ctx:"Kostka lodu (gęstość 900 kg/m³) pływa w szklance wody (gęstość 1000 kg/m³).",
+    ctx:"Kostka lodu pływa w szklance wody. Gęstość lodu to ok. 0,9 gęstości wody.",
     cmd:"Dokończ zdanie. Wybierz odpowiedź A albo B oraz jej uzasadnienie 1., 2. albo 3.",
     stem:"Pod powierzchnią wody znajduje się",
-    A:["90% objętości kostki,","10% objętości kostki,"], okA:0,
-    R:["ciężar kostki jest równy sile wyporu działającej na kostkę.","siła wyporu jest większa od ciężaru pływającej kostki.","lód ma gęstość mniejszą od gęstości wody o 10%."], okR:0,
-    e:"Poprawnie: <b>A1</b>. Ciało pływa, gdy wypór równoważy ciężar: <span class=\"formula\">ρ<sub>l</sub>·V·g = ρ<sub>w</sub>·V<sub>zan</sub>·g</span>, więc <span class=\"formula\">V<sub>zan</sub>/V = 900/1000 = 0,9</span>.<br><b>Pułapka:</b> zdanie 3. jest prawdziwe, ale nie uzasadnia wyniku. Bez równowagi sił nie wiadomo, ile kostki jest pod wodą." },
+    A:["około 90% objętości kostki,","około 10% objętości kostki,"], okA:0,
+    R:["lód jest lżejszy od wody, więc prawie cały wystaje.","wypór równoważy ciężar, gdy wyparta woda waży tyle co lód.","stosunek zanurzonej części to gęstość lodu przez gęstość wody."], okR:2,
+    wA:[null,"10% to część wystająca NAD wodę. Kostka pływa, gdy wyparta woda waży tyle co cała kostka. Woda jest tylko trochę gęstsza od lodu, więc trzeba jej wyprzeć prawie tyle, ile ma kostka — ok. 90%."],
+    wR:["To prawda, że lód ma mniejszą gęstość niż woda, ale różnica jest mała (0,9 do 1). Dlatego zanurzona jest większość, a wystaje tylko mały kawałek — „wierzchołek góry lodowej”.","To prawdziwy warunek pływania, ale sam nie mówi, jaka część jest zanurzona. Pełne uzasadnienie wymaga porównania gęstości: V_zan/V = ρ_lodu/ρ_wody.",null],
+    steps:["Pływanie: wypór = ciężar.","ρ_wody·g·V_zan = ρ_lodu·g·V.","V_zan/V = ρ_lodu/ρ_wody ≈ 0,9."],
+    e:"Poprawnie: <b>A3</b>.<br><b>Zapamiętaj:</b> zanurzona część ciała pływającego = ρ_ciała / ρ_cieczy." },
 
   { type:"pf", topic:"Warunki pływania",
-    ctx:"Statek wypływa z rzeki (woda słodka) na morze (woda słona, o większej gęstości). Masa statku się nie zmienia.",
+    ctx:"Statek wpływa z rzeki (słodka woda) do morza (słona woda o większej gęstości).",
     cmd:"Oceń prawdziwość poniższych zdań. Zaznacz P, jeśli zdanie jest prawdziwe, albo F – jeśli jest fałszywe.",
     items:[
-      { s:"Na morzu na statek działa większa siła wyporu niż na rzece.", v:false,
-        e:"Statek pływa w obu miejscach, więc wypór zawsze równoważy jego ciężar. Ciężar się nie zmienia, więc wypór też nie." },
-      { s:"Na morzu statek zanurza się płycej niż na rzece.", v:true,
-        e:"Ten sam wypór <span class=\"formula\">ρgV<sub>zan</sub></span> przy większym ρ wymaga mniejszej zanurzonej objętości." },
-      { s:"Ciało tonie w cieczy, gdy jego średnia gęstość jest większa od gęstości cieczy.", v:true,
-        e:"Wtedy ciężar jest większy od największego możliwego wyporu. Stalowy statek pływa, bo w środku ma powietrze: jego <i>średnia</i> gęstość jest mniejsza niż wody." }
+      { s:"Na morzu siła wyporu działająca na statek jest większa niż na rzece.", v:false,
+        e:"Wypór jest taki sam — w obu przypadkach równy ciężarowi statku.",
+        w:"Statek pływa i na rzece, i na morzu, więc za każdym razem wypór równoważy jego ciężar. Ciężar się nie zmienił, więc wypór też nie." },
+      { s:"Na morzu statek jest zanurzony płycej niż na rzece.", v:true,
+        e:"Gęstsza woda → do tego samego wyporu wystarczy mniejsza objętość zanurzona.",
+        w:"F_w = ρ·g·V_zan. Wypór taki sam, ρ większe, więc V_zan musi być mniejsze. Statek „wynurza się” trochę w morzu." },
+      { s:"Ciało tonie, gdy jego średnia gęstość jest większa od gęstości cieczy.", v:true,
+        e:"Wtedy nawet przy całkowitym zanurzeniu wypór jest mniejszy od ciężaru.",
+        w:"Stalowy statek pływa, bo ma w środku dużo powietrza — jego średnia gęstość (stal + powietrze) jest mniejsza od gęstości wody. Ta sama stal w kawałku poszłaby na dno." }
     ]},
 
   { type:"mc", topic:"Naczynia połączone",
-    ctx:"W rurce w kształcie litery U jest woda. Do lewego ramienia dolano oleju (gęstość 800 kg/m³), który nie miesza się z wodą.",
+    ctx:"W U-rurce jest woda. Do lewego ramienia dolano olej, który nie miesza się z wodą i jest od niej mniej gęsty. Olej unosi się na wodzie.",
     cmd:"Dokończ zdanie. Wybierz właściwą odpowiedź spośród podanych.",
-    stem:"Po ustaleniu się równowagi górna powierzchnia oleju w lewym ramieniu jest",
-    opts:["wyżej niż woda w prawym ramieniu.","niżej niż woda w prawym ramieniu.","na równi z wodą w prawym ramieniu.","zależnie od szerokości ramion rurki."], ok:0,
-    e:"Na poziomie granicy olej–woda ciśnienia w obu ramionach są równe: <span class=\"formula\">ρ<sub>o</sub>·g·h<sub>o</sub> = ρ<sub>w</sub>·g·h<sub>w</sub></span>. Olej jest lżejszy, więc jego słup musi być wyższy.<br><b>Zapamiętaj:</b> równe poziomy w naczyniach połączonych są tylko dla jednej cieczy." },
+    stem:"Górna powierzchnia oleju w lewym ramieniu jest",
+    opts:["wyżej niż powierzchnia wody w prawym ramieniu.","na tej samej wysokości co woda w prawym ramieniu.","niżej niż powierzchnia wody w prawym ramieniu.","na wysokości zależnej od szerokości ramion rurki."], ok:0,
+    w:{ 1:"Równe poziomy są tylko dla JEDNEJ cieczy. Tu po lewej jest lżejszy olej. Żeby dać to samo ciśnienie co woda po prawej, słup oleju musi być wyższy.",
+        2:"Niżej byłby wtedy, gdyby po lewej była ciecz GĘSTSZA od wody (np. rtęć). Olej jest mniej gęsty, więc jego słup musi być wyższy.",
+        3:"Ciśnienie hydrostatyczne nie zależy od szerokości naczynia, tylko od wysokości słupa i gęstości. Szerokość ramion nie zmienia poziomów." },
+    steps:["Na poziomie granicy olej–woda ciśnienia w obu ramionach są równe.","ρ_oleju·h_oleju = ρ_wody·h_wody.","ρ_oleju < ρ_wody → h_oleju > h_wody."],
+    e:"<b>Zapamiętaj:</b> w naczyniach połączonych z różnymi cieczami słupy są odwrotnie proporcjonalne do gęstości." },
 
   { type:"fill", topic:"Ciśnienie atmosferyczne i głębokość",
-    ctx:"Nurek schodzi z powierzchni jeziora na głębokość 10 m. Ciśnienie atmosferyczne przyjmij równe ok. 100 kPa.",
+    ctx:"Nurek schodzi pod wodę. Ciśnienie atmosferyczne to ok. 1000 hPa, a każde 10 m wody dodaje mniej więcej tyle samo.",
     cmd:"Uzupełnij zdania. Wybierz właściwą odpowiedź w każdej luce.",
-    parts:["Słup wody o wysokości 10 m wywiera ciśnienie około ",{o:["100 kPa","10 kPa"]},". Na tej głębokości ciśnienie całkowite jest więc około ",{o:["2 razy","10 razy"]}," większe niż na powierzchni. Woda naciska na nurka ",{o:["ze wszystkich stron","tylko od góry"]},"."],
-    e:"<span class=\"formula\">p = ρgh = 1000 · 10 · 10 = 100 000 Pa = 100 kPa</span>. Całkowite: 100 kPa (powietrze) + 100 kPa (woda) = 200 kPa, czyli 2 razy więcej.<br><b>Zapamiętaj:</b> co 10 m wody ciśnienie rośnie o ok. 1 atmosferę. Ciśnienie w cieczy działa we wszystkich kierunkach, nie tylko w dół." }
+    parts:["Całkowite ciśnienie działające na nurka to ciśnienie hydrostatyczne ",
+      {o:["plus atmosferyczne","bez atmosferycznego"], w:"Na powierzchnię wody naciska powietrze, a ciecz przenosi ten nacisk w głąb (prawo Pascala). Na nurka działa więc ciśnienie atmosferyczne PLUS ciśnienie słupa wody."},
+      ". Na głębokości 10 m całkowite ciśnienie jest w przybliżeniu ",
+      {o:["2 razy większe","10 razy większe"], w:"10 m wody daje ok. 1 atmosferę. Do tego dochodzi 1 atmosfera powietrza nad wodą — razem ok. 2 atmosfery, czyli 2 razy więcej niż na powierzchni."},
+      " niż na powierzchni. Ciśnienie działa na nurka ",
+      {o:["ze wszystkich stron","tylko od góry"], w:"Ciecz naciska na każdą powierzchnię, z którą się styka — z góry, z boków i od dołu. Ciśnienie w danym punkcie cieczy jest jednakowe we wszystkich kierunkach."}, "."],
+    steps:["p_całk = p_atm + ρgh.","Na 10 m: ρgh ≈ p_atm.","p_całk ≈ 2·p_atm."],
+    e:"<b>Zapamiętaj:</b> co 10 m w głąb wody ciśnienie rośnie o ok. jedną atmosferę." }
 ];
+
 
 const $ = id => document.getElementById(id);
 const L = ["A","B","C","D"];
 const maxPts = t => t.type==="pf" ? t.items.length : t.type==="fill" ? t.parts.filter(p=>typeof p!=="string").length : 1;
 const TOTAL = T.reduce((s,t)=>s+maxPts(t),0);
 let name="", i=0, pts=0, log=[], ans={}, checked=false;
+let isTeacher = false;
+
+$("tTitle").textContent = QUIZ + ": wyniki i klucz";
+$("paste").placeholder = QUIZ + " | Ola K. | 12/16 pkt | do powtórki: zad. 2 (zd. 2), zad. 5";
 
 function shuffle(n){ const a=[...Array(n).keys()]; for(let k=n-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[a[k],a[j]]=[a[j],a[k]];} return a; }
-let isTeacher = false;
 function show(id){ for(const s of ["start","quiz","result","teacher"]) $(s).hidden = s!==id; $("teacherBtn").hidden = !(isTeacher && id==="start"); window.scrollTo(0,0); }
 function el(tag, cls, html){ const e=document.createElement(tag); if(cls) e.className=cls; if(html!=null) e.innerHTML=html; return e; }
 
@@ -261,10 +301,9 @@ try{ const v=localStorage.getItem("quiz-imie"); if(v) $("imie").value=v; }catch(
 for(const ev of ["input","change","keyup"]) $("imie").addEventListener(ev, () => { if($("imie").value.trim().length >= 2) $("nameMsg").hidden = true; });
 $("imie").addEventListener("keydown", e => { if(e.key==="Enter") { e.preventDefault(); $("startBtn").click(); } });
 $("startBtn").addEventListener("click", () => {
-  const v=$("imie").value.trim();
-  if(v.length < 2){ $("nameMsg").hidden=false; $("imie").focus(); return; }
+  if($("imie").value.trim().length < 2){ $("nameMsg").hidden=false; $("imie").focus(); return; }
   $("nameMsg").hidden=true;
-  name=v; try{ localStorage.setItem("quiz-imie",name); }catch(e){}
+  name=$("imie").value.trim(); try{ localStorage.setItem("quiz-imie",name); }catch(e){}
   begin();
 });
 function begin(){ i=0; pts=0; log=[]; show("quiz"); render(); }
@@ -297,8 +336,8 @@ function renderMC(t,body){
   body.append(el("p",null,t.stem+" …"));
   const box=el("div","opts"); body.append(box); const btns=[];
   shuffle(t.opts.length).forEach((src,pos)=>{
-    const b=el("button","opt"); b.id=`mc-${pos}`; b.dataset.src=src;
-    b.append(el("span","k",L[pos]+"."), Object.assign(el("span"),{textContent:t.opts[src]}));
+    const b=el("button","opt"); b.dataset.src=src;
+    b.append(el("span","k",L[pos]+"."), el("span",null,t.opts[src]));
     b.addEventListener("click",()=>pick(btns,b,"x",src,1)); btns.push(b); box.append(b);
   });
 }
@@ -306,7 +345,7 @@ function renderPF(t,body){
   const box=el("div","pf"); body.append(box);
   t.items.forEach((it,k)=>{
     const r=el("div","pfrow"); r.id=`pf-${k}`;
-    r.append(el("span","n",(k+1)+"."), Object.assign(el("span","s"),{textContent:it.s}));
+    r.append(el("span","n",(k+1)+"."), el("span","s",it.s));
     const bb=el("div","pfbtns"); const g=[];
     for(const [lab,val] of [["P",true],["F",false]]){
       const b=el("button","pfb",lab); b.dataset.v=val; b.setAttribute("aria-label",`Zdanie ${k+1}: ${lab==="P"?"prawda":"fałsz"}`);
@@ -319,11 +358,11 @@ function renderFill(t,body){
   const p=el("p","fill"); body.append(p); let g=0;
   const need=t.parts.filter(x=>typeof x!=="string").length;
   for(const part of t.parts){
-    if(typeof part==="string"){ p.append(document.createTextNode(part)); continue; }
+    if(typeof part==="string"){ p.append(el("span",null,part)); continue; }
     const k=g++; const span=el("span","gap"); span.id=`gap-${k}`; const grp=[];
     span.append(el("span","gaplab",`(${k+1})`));
     shuffle(part.o.length).forEach(src=>{
-      const b=el("button","pill"); b.textContent=part.o[src]; b.dataset.src=src;
+      const b=el("button","pill",part.o[src]); b.dataset.src=src;
       b.addEventListener("click",()=>pick(grp,b,k,src,need)); grp.push(b); span.append(b);
     });
     p.append(span);
@@ -334,17 +373,28 @@ function renderAB(t,body){
   const g=el("div","abgrid"); body.append(g);
   const r1=el("div","abrow"), ga=[];
   t.A.forEach((a,k)=>{ const b=el("button","opt"); b.id=`ab-a${k}`; b.dataset.src=k;
-    b.append(el("span","k",L[k]+"."), Object.assign(el("span"),{textContent:a}));
+    b.append(el("span","k",L[k]+"."), el("span",null,a));
     b.addEventListener("click",()=>pick(ga,b,"a",k,2)); ga.push(b); r1.append(b); });
   g.append(r1, el("p","muted","ponieważ"));
   const r2=el("div","opts"), gr=[];
   t.R.forEach((r,k)=>{ const b=el("button","opt"); b.id=`ab-r${k}`; b.dataset.src=k;
-    b.append(el("span","k",(k+1)+"."), Object.assign(el("span"),{textContent:r}));
+    b.append(el("span","k",(k+1)+"."), el("span",null,r));
     b.addEventListener("click",()=>pick(gr,b,"r",k,2)); gr.push(b); r2.append(b); });
   g.append(r2);
 }
 
+const stripT = s => String(s).replace(/<[^>]*>/g,"");
+function wrongBox(title, items){
+  const d=el("div","wrongbox"); d.append(el("span","h",title));
+  for(const it of items) d.append(el("span",null,(it.lead?`<b>${it.lead}</b> `:"")+it.text));
+  return d;
+}
+function stepsBox(steps){
+  const d=el("div","stepsbox"); d.append(el("span","h","Rozwiązanie krok po kroku"));
+  const ol=el("ol"); for(const s of steps) ol.append(el("li",null,s)); d.append(ol); return d;
+}
 function mark(btn, good){ btn.classList.add(good?"ok":"bad"); }
+
 function onCheck(){
   if(checked) return; checked=true;
   const t=T[i]; let got=0; const why=$("why"); why.innerHTML=""; const badp=[];
@@ -352,30 +402,50 @@ function onCheck(){
   if(t.type==="mc"){
     got = ans.x===t.ok ? 1 : 0;
     document.querySelectorAll("#qcard .opt").forEach(b=>{ const s=+b.dataset.src; if(s===t.ok) mark(b,true); else if(s===ans.x) mark(b,false); });
-    why.append(el("span","verdict "+(got?"good":"wrong"), got?"Dobrze. 1 pkt.":"Źle. 0 pkt. Poprawnie: „"+t.opts[t.ok]+"”"), el("span",null,t.e));
+    why.append(el("span","verdict "+(got?"good":"wrong"), got?"Dobrze. 1 pkt.":"Źle. 0 pkt. Poprawnie: „"+t.opts[t.ok]+"”"));
+    if(!got && t.w && t.w[ans.x]) why.append(wrongBox("Gdzie był błąd", [{lead:`Twoja odpowiedź „${t.opts[ans.x]}”:`, text:t.w[ans.x]}]));
+    if(!got && t.steps) why.append(stepsBox(t.steps));
+    why.append(el("span",null,t.e));
   }
   if(t.type==="pf"){
     t.items.forEach((it,k)=>{
       const good = ans[k]===it.v; if(good) got++; else badp.push("zd. "+(k+1));
       const row=$(`pf-${k}`);
       row.querySelectorAll(".pfb").forEach(b=>{ const v=b.dataset.v==="true"; if(v===it.v) mark(b,true); else if(b.classList.contains("sel")) mark(b,false); });
-      row.append(el("span","note",`<b>${it.v?"P":"F"}.</b> ${it.e}`));
+      const note=el("div","note"); note.append(el("span",null,`<b>${it.v?"P":"F"}.</b> ${it.e}`));
+      if(!good && it.w) note.append(wrongBox(`Zaznaczyłeś/aś ${it.v?"F":"P"} — gdzie był błąd`, [{text:it.w}]));
+      row.append(note);
     });
-    why.append(el("span","verdict "+(got===t.items.length?"good":"wrong"), `${got} z ${t.items.length} pkt. Wyjaśnienia są pod każdym zdaniem.`));
+    why.append(el("span","verdict "+(got===t.items.length?"good":"wrong"), `${got} z ${t.items.length} pkt. Wyjaśnienia są pod każdym zdaniem${got<t.items.length?", a przy błędnych dokładniej, na czerwono":""}.`));
   }
   if(t.type==="fill"){
-    let k=0; const right=[];
+    let k=0; const right=[], wr=[];
     for(const part of t.parts){ if(typeof part==="string") continue;
-      const good = ans[k]===0; if(good) got++; else badp.push("luka "+(k+1));
+      const good = ans[k]===0; if(good) got++; else { badp.push("luka "+(k+1)); if(part.w) wr.push({lead:`(${k+1}) Twój wybór „${part.o[ans[k]]}”:`, text:part.w}); }
       $(`gap-${k}`).querySelectorAll(".pill").forEach(b=>{ const s=+b.dataset.src; if(s===0) mark(b,true); else if(s===ans[k]) mark(b,false); });
       right.push(`(${k+1}) ${part.o[0]}`); k++; }
-    why.append(el("span","verdict "+(got===k?"good":"wrong"), `${got} z ${k} pkt. Poprawnie: ${right.join("; ")}.`), el("span",null,t.e));
+    why.append(el("span","verdict "+(got===k?"good":"wrong"), `${got} z ${k} pkt. Poprawnie: ${right.join("; ")}.`));
+    if(wr.length) why.append(wrongBox("Gdzie był błąd", wr));
+    if(got<k && t.steps) why.append(stepsBox(t.steps));
+    why.append(el("span",null,t.e));
   }
   if(t.type==="ab"){
     got = (ans.a===t.okA && ans.r===t.okR) ? 1 : 0;
     document.querySelectorAll("#qcard [id^=ab-a]").forEach(b=>{ const s=+b.dataset.src; if(s===t.okA) mark(b,true); else if(s===ans.a) mark(b,false); });
     document.querySelectorAll("#qcard [id^=ab-r]").forEach(b=>{ const s=+b.dataset.src; if(s===t.okR) mark(b,true); else if(s===ans.r) mark(b,false); });
-    why.append(el("span","verdict "+(got?"good":"wrong"), got?"Dobrze. 1 pkt.":"Źle. 0 pkt. Punkt jest tylko za dobrą odpowiedź i dobre uzasadnienie razem."), el("span",null,t.e));
+    let msg = "Dobrze. 1 pkt.";
+    if(!got){
+      if(ans.a===t.okA) msg="Źle. 0 pkt. Odpowiedź A/B dobra, ale uzasadnienie złe — punkt jest tylko za komplet.";
+      else if(ans.r===t.okR) msg="Źle. 0 pkt. Uzasadnienie dobre, ale odpowiedź A/B zła — punkt jest tylko za komplet.";
+      else msg="Źle. 0 pkt. Odpowiedź i uzasadnienie są złe.";
+    }
+    why.append(el("span","verdict "+(got?"good":"wrong"), msg));
+    const wr=[];
+    if(ans.a!==t.okA && t.wA && t.wA[ans.a]) wr.push({lead:`Twój wybór ${L[ans.a]} („${t.A[ans.a]}”):`, text:t.wA[ans.a]});
+    if(ans.r!==t.okR && t.wR && t.wR[ans.r]) wr.push({lead:`Twoje uzasadnienie ${ans.r+1}.:`, text:t.wR[ans.r]});
+    if(wr.length) why.append(wrongBox("Gdzie był błąd", wr));
+    if(!got && t.steps) why.append(stepsBox(t.steps));
+    why.append(el("span",null,t.e));
   }
   pts+=got; log.push({n:i+1, got, max:maxPts(t), parts:badp});
   $("qscore").textContent=`${pts} / ${TOTAL} pkt`;
@@ -394,7 +464,7 @@ function finish(){
   const ul=$("rmiss"); ul.innerHTML="";
   if(!miss.length) ul.append(el("li",null,"Wszystko dobrze. Nic do powtórki."));
   for(const l of miss){ const t=T[l.n-1]; const li=el("li");
-    li.append(el("span","n",`Zadanie ${l.n} · ${l.got} z ${l.max} pkt`), Object.assign(el("span"),{textContent:t.topic}));
+    li.append(el("span","n",`Zadanie ${l.n} · ${l.got} z ${l.max} pkt`), el("span",null,t.topic));
     ul.append(li); }
   $("copyMsg").hidden=true; show("result");
 }
@@ -409,25 +479,26 @@ $("copyBtn").addEventListener("click",()=>{
 $("againBtn").addEventListener("click",begin);
 
 
-const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]));
-const reEsc = s => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+const escT = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]));
 function keyHTML(t){
-  if(t.type==="mc") return `<p>${esc(t.stem)} …</p><p class="ans">→ ${esc(t.opts[t.ok])}</p>`;
-  if(t.type==="ab") return `<p>${esc(t.stem)} … ponieważ …</p><p class="ans">→ ${L[t.okA]}${t.okR+1}: ${esc(t.A[t.okA])} ${esc(t.R[t.okR])}</p>`;
-  if(t.type==="pf") return t.items.map((it,k)=>`<p>${k+1}. ${esc(it.s)} <span class="ans">${it.v?"P":"F"}</span></p>`).join("");
-  if(t.type==="fill"){ let g=0; return "<p>"+t.parts.map(p=>typeof p==="string"?esc(p):`<span class="ans">[(${++g}) ${esc(p.o[0])}]</span>`).join("")+"</p>"; }
+  if(t.type==="mc") return `<p>${t.stem} …</p><p class="ans">→ ${t.opts[t.ok]}</p>`;
+  if(t.type==="ab") return `<p>${t.stem} … ponieważ …</p><p class="ans">→ ${L[t.okA]}${t.okR+1}: ${t.A[t.okA]} ${t.R[t.okR]}</p>`;
+  if(t.type==="pf") return t.items.map((it,k)=>`<p>${k+1}. ${it.s} <span class="ans">${it.v?"P":"F"}</span></p>`).join("");
+  if(t.type==="fill"){ let g=0; return "<p>"+t.parts.map(p=>typeof p==="string"?p:`<span class="ans">[(${++g}) ${p.o[0]}]</span>`).join("")+"</p>"; }
 }
 function renderKey(){
   const box=$("key"); box.innerHTML="";
   T.forEach((t,k)=>{
     const d=el("div","keyitem");
-    d.append(el("div","zhead",`<span class="z">Zadanie ${k+1}. (0–${maxPts(t)})</span><span class="t">${esc(t.topic)}</span>`));
-    if(t.ctx) d.append(el("p","ctx",esc(t.ctx)));
+    d.append(el("div","zhead",`<span class="z">Zadanie ${k+1}. (0–${maxPts(t)})</span><span class="t">${escT(t.topic)}</span>`));
+    if(t.ctx) d.append(el("p","ctx",t.ctx));
     d.append(el("div",null,keyHTML(t)));
+    if(t.steps) d.append(el("p","muted",t.steps.join(" → ")));
     if(t.e) d.append(el("p","muted",t.e));
     box.append(d);
   });
 }
+const reEsc = s => s.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");
 function parseResults(text){
   const re=new RegExp(reEsc(QUIZ)+"\\s*\\|\\s*([^|\\n]+?)\\s*\\|\\s*(\\d+)\\s*\\/\\s*(\\d+)\\s*pkt\\s*\\|\\s*do powtórki:\\s*([^\\n]*)","g");
   const byName=new Map(); let m;
@@ -449,18 +520,17 @@ function renderStats(){
     const pct=Math.round(who.length/S.length*100);
     const cnt={}; who.forEach(s=>s.miss.filter(x=>x.n===n).forEach(x=>x.parts.forEach(p=>cnt[p]=(cnt[p]||0)+1)));
     const parts=Object.entries(cnt).sort((a,b)=>b[1]-a[1]).map(([p,c])=>`${p}: ${c}×`).join(", ");
-    rows+=`<tr><td><b>${n}.</b> ${esc(t.topic)}</td><td class="${pct>=50?"hot":""}"><span class="meter"><i style="width:${pct}%"></i></span>${who.length} z ${S.length}</td><td>${parts?esc(parts):(who.length?"całe zadanie":"–")}</td></tr>`;
+    rows+=`<tr><td><b>${n}.</b> ${escT(t.topic)}</td><td class="${pct>=50?"hot":""}"><span class="meter"><i style="width:${pct}%"></i></span>${who.length} z ${S.length}</td><td>${parts?escT(parts):(who.length?"całe zadanie":"–")}</td></tr>`;
   });
   const t1=el("div","tablewrap",`<table><thead><tr><th>Zadanie</th><th>Ilu straciło punkty</th><th>Gdzie najczęściej</th></tr></thead><tbody>${rows}</tbody></table>`);
-  const srows=S.sort((a,b)=>a.pts-b.pts).map(s=>`<tr><td>${esc(s.name)}</td><td>${s.pts}/${s.max}</td><td>${esc(s.raw)}</td></tr>`).join("");
+  const srows=S.sort((a,b)=>a.pts-b.pts).map(s=>`<tr><td>${escT(s.name)}</td><td>${s.pts}/${s.max}</td><td>${escT(s.raw)}</td></tr>`).join("");
   const t2=el("div","tablewrap",`<table><thead><tr><th>Uczeń</th><th>Wynik</th><th>Do powtórki</th></tr></thead><tbody>${srows}</tbody></table>`);
   out.append(el("p","muted","Na czerwono: zadania, w których punkty straciła co najmniej połowa uczniów. Od nich zacznij lekcję."), t1, el("h2",null,"Uczniowie"), t2);
 }
 $("statBtn").addEventListener("click",renderStats);
-$("teacherBtn").addEventListener("click",()=>{ if(!isTeacher) return; renderKey(); show("teacher"); });
+$("teacherBtn").addEventListener("click",()=>{ renderKey(); show("teacher"); });
 $("backBtn").addEventListener("click",()=>show("start"));
 
 </script>
-
 </body>
 </html>

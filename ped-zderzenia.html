@@ -24,6 +24,7 @@
   --navy:#9DB8E6; --azure:#6FA6DC; --berry:#F06292; --emerald:#4DC497; --amber:#E2B34A;
   --ok-bg:#123629; --bad-bg:#3A1626; --note-bg:#17304F; --sel-bg:#1E3A5F; color-scheme:dark}
 *{box-sizing:border-box}
+[hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.5;
   padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
   padding-top:max(20px,env(safe-area-inset-top,0px));padding-bottom:max(40px,env(safe-area-inset-bottom,0px))}
@@ -78,7 +79,6 @@ button:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
 .why{border-left:4px solid var(--amber);background:var(--note-bg);padding:12px 14px;border-radius:0 8px 8px 0;display:flex;flex-direction:column;gap:10px}
 .verdict{font-weight:700}
 .verdict.good{color:var(--emerald)} .verdict.wrong{color:var(--berry)}
-/* nowość: rozbudowane wyjaśnienie błędu */
 .wrongbox{border-left:4px solid var(--berry);background:var(--bad-bg);padding:10px 12px;border-radius:0 8px 8px 0;display:flex;flex-direction:column;gap:6px;font-size:16px}
 .wrongbox .h{font-weight:700;color:var(--berry);font-size:14px;text-transform:uppercase;letter-spacing:.04em}
 .stepsbox{display:flex;flex-direction:column;gap:6px}
@@ -182,110 +182,107 @@ th{font-size:13px;color:var(--muted);font-weight:600}
 
 <script>
 const QUIZ = "Pęd i zderzenia";
-/* Typy: mc = dokończ zdanie A–D (ok = indeks poprawnej), pf = prawda/fałsz (każde zdanie 1 pkt),
-   fill = uzupełnij zdania (każda luka 1 pkt, pierwsza opcja poprawna), ab = A albo B + uzasadnienie 1–3 (1 pkt za komplet).
-   Wyjaśnienia błędów (pokazywane tylko przy złej odpowiedzi):
-   mc: w = {indeks: tekst}; pf: item.w; fill: luka.w; ab: wA[], wR[]; steps = rozwiązanie krok po kroku. */
 const T = [
   { type:"mc", topic:"Pęd to wektor",
-    ctx:"Piłka tenisowa o masie 0,05 kg leci poziomo z prędkością 20 m/s, uderza prostopadle w ścianę i odbija się z prędkością 20 m/s. Pęd (<span class=\"formula\">p = m·v</span>) to wektor: ma wartość i zwrot.",
+    ctx:"Piłka tenisowa uderza prostopadle w ścianę i odbija się z taką samą szybkością. Pęd (<span class=\"formula\">p = m·v</span>) to wektor: ma wartość i zwrot.",
     cmd:"Dokończ zdanie. Wybierz właściwą odpowiedź spośród podanych.",
-    stem:"Wartość zmiany pędu piłki podczas odbicia jest równa",
-    opts:["2 kg·m/s.","0 kg·m/s.","1 kg·m/s.","4 kg·m/s."], ok:0,
-    w:{ 1:"Szybkość piłki się nie zmieniła, ale zmienił się zwrot jej ruchu. Pęd jest wektorem, więc zmiana zwrotu to też zmiana pędu. Pęd +1 kg·m/s (do ściany) zamienił się na −1 kg·m/s (od ściany) — to nie jest „bez zmian”.",
-        2:"1 kg·m/s to pęd piłki przed uderzeniem (0,05 · 20). Pytanie jest o ZMIANĘ pędu, czyli pęd końcowy minus pęd początkowy. Piłka najpierw traci cały pęd (−1), a potem dostaje taki sam w drugą stronę (jeszcze −1).",
-        3:"Zmiana pędu to 2·m·v = 2 kg·m/s. Wynik 4 wychodzi, gdy podwoisz go jeszcze raz, np. licząc 2 · 2 kg·m/s albo biorąc 2 · 20 m/s · 2. Dwójka pojawia się tylko raz: bo pęd zmienia się z +mv na −mv." },
-    steps:["Wybierz zwrot dodatni: „do ściany” = +, „od ściany” = −.","Pęd przed: p₁ = 0,05 · (+20) = +1 kg·m/s.","Pęd po: p₂ = 0,05 · (−20) = −1 kg·m/s.","Zmiana: Δp = p₂ − p₁ = −1 − (+1) = −2 kg·m/s. Wartość: 2 kg·m/s."],
-    e:"Pęd zmienił zwrot, więc <span class=\"formula\">Δp = 2mv</span>.<br><b>Pułapka:</b> ta sama szybkość nie oznacza tego samego pędu. Przy odbiciu z tą samą szybkością Δp = 2mv, a nie 0." },
+    stem:"Zmiana pędu piłki podczas odbicia ma wartość",
+    opts:["dwa razy większą niż pęd piłki przed uderzeniem.","równą zeru, bo szybkość piłki się nie zmieniła.","równą pędowi piłki przed uderzeniem w ścianę.","cztery razy większą niż pęd przed uderzeniem."], ok:0,
+    w:{ 1:"Szybkość się nie zmieniła, ale zwrot ruchu tak. Pęd jest wektorem, więc zmiana zwrotu to zmiana pędu: z +mv na −mv.",
+        2:"Piłka najpierw traci cały pęd (zatrzymuje się na ścianie), a potem dostaje taki sam pęd w drugą stronę. Zmiana to suma obu etapów: mv + mv = 2mv.",
+        3:"Dwójka pojawia się tylko raz: pęd zmienia się z +mv na −mv, więc Δp = 2mv. Wynik 4mv wychodzi, gdy podwoisz go jeszcze raz." },
+    steps:["Zwrot „do ściany” = +, „od ściany” = −.","Przed: p₁ = +mv. Po: p₂ = −mv.","Δp = p₂ − p₁ = −2mv → wartość 2mv."],
+    e:"<b>Pułapka:</b> ta sama szybkość nie oznacza tego samego pędu. Przy odbiciu z tą samą szybkością <span class=\"formula\">Δp = 2mv</span>." },
 
   { type:"pf", topic:"Popęd siły",
-    ctx:"Gimnastyk zeskakuje z drążka. Raz ląduje na twardej podłodze, raz na grubym materacu. W obu przypadkach tuż przed lądowaniem ma tę samą prędkość i w końcu się zatrzymuje. Popęd siły to iloczyn siły i czasu jej działania: <span class=\"formula\">F·Δt</span>.",
+    ctx:"Gimnastyk zeskakuje z drążka. Raz ląduje na twardej podłodze, raz na grubym materacu — za każdym razem z tą samą prędkością i w końcu się zatrzymuje. Popęd siły to <span class=\"formula\">F·Δt</span>.",
     cmd:"Oceń prawdziwość poniższych zdań. Zaznacz P, jeśli zdanie jest prawdziwe, albo F – jeśli jest fałszywe.",
     items:[
       { s:"Materac zmniejsza zmianę pędu gimnastyka.", v:false,
         e:"Zmiana pędu jest taka sama: od m·v do 0.",
-        w:"Zmiana pędu zależy tylko od pędu na początku i na końcu. Na podłodze i na materacu gimnastyk zaczyna z tym samym pędem m·v i kończy z pędem 0. Materac zmienia CZAS hamowania, a nie Δp." },
+        w:"Zmiana pędu zależy tylko od pędu na początku i na końcu. W obu przypadkach gimnastyk zaczyna z pędem m·v i kończy z pędem 0. Materac zmienia CZAS hamowania, a nie Δp." },
       { s:"Materac wydłuża czas hamowania, więc średnia siła działająca na gimnastyka jest mniejsza.", v:true,
-        e:"<span class=\"formula\">F = Δp / Δt</span>: to samo Δp, dłuższy Δt → mniejsza siła. Tak samo działają poduszki powietrzne w aucie.",
-        w:"Z II zasady dynamiki zapisanej przez pęd: F = Δp / Δt. Δp jest takie samo (patrz zdanie 1), a Δt na materacu jest np. 10 razy dłuższy, więc siła jest 10 razy mniejsza. Dlatego lądowanie na materacu nie boli." },
+        e:"<span class=\"formula\">F = Δp / Δt</span>: to samo Δp, dłuższy Δt → mniejsza siła. Tak samo działają poduszki powietrzne.",
+        w:"Z II zasady dynamiki zapisanej przez pęd: F = Δp/Δt. Δp jest takie samo, a Δt na materacu jest dużo dłuższy, więc siła jest dużo mniejsza." },
       { s:"Popęd siły wypadkowej działającej na gimnastyka jest równy zmianie jego pędu.", v:true,
         e:"To II zasada dynamiki zapisana inaczej: <span class=\"formula\">F·Δt = Δp</span>.",
-        w:"Z F = m·a i a = Δv / Δt dostajesz F = m·Δv / Δt. Mnożysz przez Δt: F·Δt = m·Δv = Δp. Popęd siły wypadkowej to zawsze zmiana pędu ciała." }
+        w:"Z F = m·a i a = Δv/Δt dostajesz F·Δt = m·Δv = Δp. Popęd siły wypadkowej to zawsze zmiana pędu ciała." }
     ]},
 
-  { type:"mc", topic:"Odrzut",
-    ctx:"Chłopiec o masie 50 kg stoi w nieruchomej łódce o masie 100 kg. Wyskakuje z niej poziomo na brzeg z prędkością 2 m/s. Opór wody pomijamy.",
-    cmd:"Dokończ zdanie. Wybierz właściwą odpowiedź spośród podanych.",
-    stem:"Tuż po wyskoku łódka porusza się z prędkością",
-    opts:["1 m/s w przeciwną stronę.","2 m/s w przeciwną stronę.","4 m/s w przeciwną stronę.","1 m/s w tę samą stronę."], ok:0,
-    w:{ 1:"Równe prędkości byłyby tylko przy równych masach. Równe są PĘDY (50 · 2 = 100 · 1), a nie prędkości. Łódka ma 2 razy większą masę, więc dostaje 2 razy mniejszą prędkość.",
-        2:"Masy zostały zamienione miejscami: 4 m/s wyszłoby, gdyby to łódka była 2 razy lżejsza od chłopca. Cięższe ciało dostaje mniejszą prędkość, nie większą.",
-        3:"Wartość jest dobra, ale zwrot zły. Na początku pęd układu był równy 0. Żeby po wyskoku nadal był 0, pęd chłopca i pęd łódki muszą mieć przeciwne zwroty — wtedy się znoszą. Dlatego łódka „ucieka” spod nóg, gdy z niej wyskakujesz." },
-    steps:["Układ chłopiec + łódka jest izolowany w poziomie (nic go nie pcha), więc jego pęd się nie zmienia.","Przed wyskokiem wszystko stoi: p = 0.","Po wyskoku: 50 · 2 + 100 · v = 0.","v = −100 / 100 = −1 m/s. Minus oznacza zwrot przeciwny do ruchu chłopca."],
-    e:"Zasada zachowania pędu: <span class=\"formula\">0 = m₁v₁ + m₂v₂</span>.<br><b>Zapamiętaj:</b> przy odrzucie pędy mają równe wartości i przeciwne zwroty, a prędkości są odwrotnie proporcjonalne do mas." },
-
-  { type:"fill", topic:"Zderzenie niesprężyste",
-    ctx:"Wagon o masie 20 t jedzie z prędkością 3 m/s i uderza w stojący wagon o masie 10 t. Wagony sczepiają się i jadą dalej razem. Tarcie pomijamy.",
+  { type:"fill", topic:"Odrzut",
+    ctx:"Chłopiec stoi w nieruchomej łódce, która jest 2 razy cięższa od niego. Wyskakuje z niej poziomo na brzeg. Opór wody pomijamy.",
     cmd:"Uzupełnij zdania. Wybierz właściwą odpowiedź w każdej luce.",
-    parts:["Po zderzeniu wagony jadą z prędkością ",
-      {o:["2 m/s","1,5 m/s"], w:"1,5 m/s to średnia z prędkości (3 + 0) / 2. Średnia zadziałałaby tylko dla równych mas. Liczysz z pędu: 20 t · 3 m/s = 30 t · v, więc v = 2 m/s."},
-      ". Całkowity pęd wagonów ",
-      {o:["nie zmienił się","zmalał"], w:"Pęd układu izolowanego jest zachowany w każdym zderzeniu. Pierwszy wagon stracił część pędu, ale drugi zyskał dokładnie tyle samo. Siły między wagonami są wewnętrzne i się znoszą (III zasada dynamiki)."},
-      ", a ich łączna energia kinetyczna ",
-      {o:["zmalała","nie zmieniła się"], w:"Energia kinetyczna jest zachowana tylko w zderzeniu sprężystym. Tu wagony się sczepiły, więc część energii poszła na odkształcenie sprzęgu, ciepło i hałas. Policz: 90 kJ przed, 60 kJ po."},
-      "."],
-    steps:["Pęd przed: 20 000 kg · 3 m/s + 0 = 60 000 kg·m/s.","Pęd po: (20 000 + 10 000) kg · v = 30 000 kg · v.","Zasada zachowania pędu: 30 000 · v = 60 000, więc v = 2 m/s.","Energia przed: ½ · 20 000 · 3² = 90 000 J. Po: ½ · 30 000 · 2² = 60 000 J. Ubyło 30 kJ."],
-    e:"<b>Zapamiętaj:</b> w zderzeniu niesprężystym pęd zostaje, a energia kinetyczna częściowo „ucieka” (na ciepło, odkształcenie, dźwięk)." },
+    parts:["Tuż po wyskoku łódka porusza się ",
+      {o:["w przeciwną stronę","w tę samą stronę"], w:"Przed wyskokiem pęd układu był równy zeru. Żeby po wyskoku nadal był zero, pędy chłopca i łódki muszą mieć przeciwne zwroty i się znosić. Dlatego łódka „ucieka” spod nóg."},
+      " niż chłopiec. Wartość pędu łódki jest ",
+      {o:["równa pędowi chłopca","2 razy mniejsza"], w:"Równe są PĘDY, a nie prędkości. Suma pędów ma być zero, więc ich wartości muszą być jednakowe."},
+      ", a jej prędkość jest ",
+      {o:["2 razy mniejsza","taka sama"], w:"Pęd ten sam, masa łódki 2 razy większa, więc prędkość 2 razy mniejsza (v = p/m). Równe prędkości byłyby tylko przy równych masach."},
+      " od prędkości chłopca."],
+    steps:["Układ chłopiec + łódka jest izolowany w poziomie → pęd stały.","Przed: p = 0. Po: m·v_ch + 2m·v_ł = 0.","v_ł = −v_ch/2: przeciwny zwrot, połowa prędkości."],
+    e:"<b>Zapamiętaj:</b> przy odrzucie pędy mają równe wartości i przeciwne zwroty, a prędkości są odwrotnie proporcjonalne do mas." },
+
+  { type:"mc", topic:"Zderzenie niesprężyste",
+    ctx:"Jadący wagon uderza w stojący, identyczny wagon. Wagony sczepiają się i jadą dalej razem. Tarcie pomijamy.",
+    cmd:"Dokończ zdanie. Wybierz właściwą odpowiedź spośród podanych.",
+    stem:"Po zderzeniu wagony jadą razem z prędkością",
+    opts:["2 razy mniejszą niż prędkość pierwszego wagonu.","taką samą jak prędkość pierwszego wagonu.","4 razy mniejszą niż prędkość pierwszego wagonu.","równą zeru, bo pędy obu wagonów się znoszą."], ok:0,
+    w:{ 1:"Pęd jest zachowany, ale teraz rozkłada się na 2 razy większą masę. Ten sam pęd przy podwójnej masie → połowa prędkości.",
+        2:"4 razy mniejszą energię (kinetyczną) — ale nie prędkość. Prędkość liczymy z pędu: mv = 2m·v', więc v' = v/2.",
+        3:"Drugi wagon stał, więc miał pęd zero — nic się nie znosi. Cały pęd pierwszego wagonu przechodzi na oba sczepione wagony." },
+    steps:["Pęd przed: m·v + 0 = m·v.","Pęd po: 2m·v'.","Zachowanie pędu: 2m·v' = m·v → v' = v/2."],
+    e:"<b>Zapamiętaj:</b> w zderzeniu doskonale niesprężystym pęd jest zachowany, a energia kinetyczna maleje (tu o połowę)." },
 
   { type:"ab", topic:"Zderzenie sprężyste",
-    ctx:"Bila (kula bilardowa) toczy się z prędkością v i uderza centralnie (prosto, nie z boku) w identyczną, stojącą bilę. Zderzenie jest sprężyste.",
+    ctx:"Bila toczy się i uderza centralnie (prosto, nie z boku) w identyczną, stojącą bilę. Zderzenie jest sprężyste.",
     cmd:"Dokończ zdanie. Wybierz odpowiedź A albo B oraz jej uzasadnienie 1., 2. albo 3.",
     stem:"Tuż po zderzeniu pierwsza bila",
-    A:["zatrzymuje się,","jedzie z prędkością v/2,"], okA:0,
-    R:["tylko wtedy zachowany jest pęd i energia kinetyczna.","pęd dzieli się po równo między obie bile.","w zderzeniu sprężystym zachowany jest tylko pęd."], okR:0,
-    wA:[null,"Sprawdź energię. Przed: ½mv². Po, gdy obie jadą z v/2: 2 · ½m(v/2)² = ¼mv². Połowa energii by zniknęła, a w zderzeniu sprężystym energia kinetyczna musi zostać cała. Ruch obu bil z v/2 to wynik zderzenia doskonale niesprężystego (gdyby się skleiły)."],
-    wR:[null,"Pęd rzeczywiście zostałby zachowany (m·v/2 + m·v/2 = m·v), ale energia kinetyczna spadłaby o połowę. W zderzeniu sprężystym oba warunki muszą być spełnione naraz, więc ten podział odpada.","Jest odwrotnie: zderzenie sprężyste to właśnie to, w którym zachowana jest TAKŻE energia kinetyczna. Sam pęd jest zachowany w każdym zderzeniu, więc nie odróżnia sprężystego od niesprężystego."],
-    steps:["Pęd: m·v = m·v₁ + m·v₂, czyli v = v₁ + v₂.","Energia: ½mv² = ½mv₁² + ½mv₂², czyli v² = v₁² + v₂².","Oba równania naraz spełnia tylko v₁ = 0 i v₂ = v.","Bile „wymieniają się” prędkościami. Tak samo działa wahadło Newtona."],
-    e:"Poprawnie: <b>A1</b>.<br><b>Zapamiętaj:</b> centralne zderzenie sprężyste dwóch jednakowych mas = wymiana prędkości." },
+    A:["jedzie z połową prędkości,","zatrzymuje się,"], okA:1,
+    R:["pęd dzieli się po równo między obie bile.","w zderzeniu sprężystym zachowany jest tylko pęd.","tylko wtedy zachowany jest i pęd, i energia kinetyczna."], okR:2,
+    wA:["Gdyby obie bile jechały z połową prędkości, pęd by się zgadzał, ale energia kinetyczna spadłaby o połowę. W zderzeniu sprężystym energia musi zostać cała — taki ruch to zderzenie niesprężyste (bile sklejone).",null],
+    wR:["Pęd rzeczywiście byłby zachowany, ale energia kinetyczna spadłaby o połowę. W zderzeniu sprężystym oba warunki muszą być spełnione naraz, więc ten podział odpada.","Jest odwrotnie: zderzenie sprężyste to to, w którym zachowana jest TAKŻE energia kinetyczna. Sam pęd jest zachowany w każdym zderzeniu.",null],
+    steps:["Pęd: v = v₁ + v₂.","Energia: v² = v₁² + v₂².","Oba warunki spełnia tylko v₁ = 0, v₂ = v — bile wymieniają się prędkościami."],
+    e:"Poprawnie: <b>B3</b>.<br><b>Zapamiętaj:</b> centralne zderzenie sprężyste dwóch jednakowych mas = wymiana prędkości (wahadło Newtona)." },
 
-  { type:"fill", topic:"Rodzaje zderzeń",
+  { type:"pf", topic:"Rodzaje zderzeń",
     ctx:"Kulka z plasteliny uderza w wózek i przykleja się do niego. Zderzenie trwa bardzo krótko, więc siły zewnętrzne (np. tarcie) można pominąć.",
-    cmd:"Uzupełnij zdania. Wybierz właściwą odpowiedź w każdej luce.",
-    parts:["To zderzenie jest ",
-      {o:["doskonale niesprężyste","sprężyste"], w:"Sprężyste są zderzenia, po których ciała odbijają się i wracają do swojego kształtu (np. stalowe kulki, bile). Ciała, które się sklejają i jadą dalej razem, zderzają się doskonale niesprężyście."},
-      ". Pęd układu kulka + wózek ",
-      {o:["jest zachowany","nie jest zachowany"], w:"Pęd jest zachowany w KAŻDYM zderzeniu układu izolowanego — i sprężystym, i niesprężystym. Siły, którymi kulka i wózek działają na siebie, są wewnętrzne (para sił z III zasady dynamiki), więc nie zmieniają pędu całego układu."},
-      ", a część energii kinetycznej zamienia się ",
-      {o:["na ciepło i odkształcenie","na pęd wózka"], w:"Pęd i energia to dwie różne wielkości, z innymi jednostkami (kg·m/s oraz J). Energia nie może „zamienić się” w pęd. Brakująca energia kinetyczna idzie na zgniecenie plasteliny i ogrzanie."},
-      "."],
-    e:"<b>Zapamiętaj:</b> pęd jest zachowany zawsze; energia kinetyczna tylko w zderzeniu sprężystym." },
-
-  { type:"pf", topic:"Pęd a siła i czas",
-    ctx:"Na wózek o masie 2 kg, który stoi na gładkim torze, działa pozioma siła 6 N przez 0,5 s.",
     cmd:"Oceń prawdziwość poniższych zdań. Zaznacz P, jeśli zdanie jest prawdziwe, albo F – jeśli jest fałszywe.",
     items:[
-      { s:"Popęd siły działającej na wózek wynosi 3 N·s.", v:true,
-        e:"<span class=\"formula\">F·Δt = 6 · 0,5 = 3 N·s</span> (1 N·s = 1 kg·m/s).",
-        w:"Popęd to siła razy czas jej działania: 6 N · 0,5 s = 3 N·s. Masy tu nie używasz — masa przyda się dopiero do policzenia prędkości." },
-      { s:"Po tym czasie wózek ma prędkość 3 m/s.", v:false,
-        e:"3 kg·m/s to pęd, a nie prędkość. <span class=\"formula\">v = p / m = 3 / 2 = 1,5 m/s</span>.",
-        w:"Popęd = zmiana pędu, więc wózek ma pęd 3 kg·m/s. Żeby dostać prędkość, dzielisz pęd przez masę: v = 3 / 2 = 1,5 m/s. Liczba 3 to pęd w kg·m/s, a nie prędkość w m/s — zawsze sprawdzaj jednostki." },
-      { s:"Gdyby ta sama siła działała przez 1 s, wózek uzyskałby 2 razy większy pęd.", v:true,
-        e:"<span class=\"formula\">Δp = F·Δt</span>: czas ×2 → pęd ×2.",
-        w:"Δp = F · Δt. Siła ta sama, czas 2 razy dłuższy, więc zmiana pędu jest 2 razy większa: 6 · 1 = 6 kg·m/s zamiast 3 kg·m/s." }
+      { s:"To zderzenie jest doskonale niesprężyste.", v:true,
+        e:"Ciała się sklejają i jadą dalej razem.",
+        w:"Sprężyste są zderzenia, po których ciała się odbijają i wracają do kształtu (stalowe kulki, bile). Ciała, które się sklejają, zderzają się doskonale niesprężyście." },
+      { s:"Pęd układu kulka + wózek nie jest zachowany, bo plastelina się odkształca.", v:false,
+        e:"Pęd jest zachowany w KAŻDYM zderzeniu układu izolowanego.",
+        w:"Odkształcenie zabiera energię kinetyczną, ale nie pęd. Siły między kulką a wózkiem są wewnętrzne (para z III zasady), więc nie zmieniają pędu całego układu." },
+      { s:"Część energii kinetycznej zamienia się na ciepło i odkształcenie plasteliny.", v:true,
+        e:"W zderzeniu niesprężystym energia kinetyczna nie jest zachowana.",
+        w:"Energia nie znika — zamienia się w energię wewnętrzną (ogrzanie) i pracę odkształcenia. Energia kinetyczna nie może zamienić się w pęd, bo to dwie różne wielkości." }
     ]},
 
-  { type:"ab", topic:"Pęd a energia kinetyczna",
-    ctx:"Piłeczka do tenisa stołowego i piłka do koszykówki mają pędy o jednakowych wartościach. Piłeczka ma dużo mniejszą masę.",
-    cmd:"Dokończ zdanie. Wybierz odpowiedź A albo B oraz jej uzasadnienie 1., 2. albo 3.",
-    stem:"Energia kinetyczna piłeczki do tenisa stołowego jest",
-    A:["większa,","mniejsza,"], okA:0,
-    R:["przy stałym pędzie Ek = p²/(2m) maleje ze wzrostem masy.","Ek = mv²/2 jest wprost proporcjonalna do masy ciała.","jednakowe pędy oznaczają jednakowe energie kinetyczne."], okR:0,
-    wA:[null,"Lżejsza piłeczka ma taki sam pęd tylko dlatego, że leci dużo szybciej. A prędkość jest we wzorze na energię do kwadratu, więc „wygrywa” z masą."],
-    wR:[null,"Wzór jest dobry, ale tu masa nie jest jedyną rzeczą, która się zmienia. Przy równych pędach mniejsza masa oznacza większą prędkość, a v jest w kwadracie. Ek jest proporcjonalna do m tylko przy tej samej prędkości.","Pęd zależy od prędkości jak v, a energia jak v². Dlatego przy różnych masach równe pędy dają różne energie."],
-    steps:["Z pędu: p = m·v, więc v = p / m.","Wstaw do Ek = mv²/2: Ek = m·(p/m)² / 2 = p² / (2m).","p jest takie samo, więc Ek jest odwrotnie proporcjonalna do m.","Piłeczka (ok. 2,7 g) jest ok. 220 razy lżejsza od piłki (ok. 600 g), więc ma ok. 220 razy większą Ek."],
-    e:"Poprawnie: <b>A1</b>.<br><b>Zapamiętaj:</b> <span class=\"formula\">Ek = p²/(2m)</span> — ten wzór często przydaje się na maturze." }
+  { type:"mc", topic:"Pęd a siła i czas",
+    ctx:"Na dwa jednakowe wózki stojące na gładkim torze działa ta sama stała siła: na pierwszy przez 1 s, na drugi przez 2 s.",
+    cmd:"Dokończ zdanie. Wybierz właściwą odpowiedź spośród podanych.",
+    stem:"Drugi wózek uzyska pęd",
+    opts:["2 razy większy, bo popęd siły jest 2 razy większy.","4 razy większy, bo pęd rośnie z kwadratem czasu.","taki sam, bo działała na niego ta sama siła.","2 razy mniejszy, bo siła działała dłużej."], ok:0,
+    w:{ 1:"Z kwadratem czasu rośnie DROGA w ruchu jednostajnie przyspieszonym (s = at²/2). Pęd rośnie liniowo: Δp = F·Δt.",
+        2:"Liczy się nie tylko siła, ale też czas jej działania. Ta sama siła działająca 2 razy dłużej daje 2 razy większy popęd, a więc 2 razy większą zmianę pędu.",
+        3:"Dłuższe działanie siły zgodnej z ruchem dłużej rozpędza wózek — pęd rośnie, a nie maleje." },
+    steps:["Popęd: F·Δt = Δp.","F takie samo, Δt 2 razy dłuższy.","Δp 2 razy większe."],
+    e:"<b>Zapamiętaj:</b> <span class=\"formula\">Δp = F·Δt</span>. 1 N·s = 1 kg·m/s." },
+
+  { type:"fill", topic:"Pęd a energia kinetyczna",
+    ctx:"Piłeczka do tenisa stołowego i piłka do koszykówki mają pędy o jednakowych wartościach. Piłeczka ma dużo mniejszą masę. Przydatny wzór: <span class=\"formula\">Ek = p² / (2m)</span>.",
+    cmd:"Uzupełnij zdania. Wybierz właściwą odpowiedź w każdej luce.",
+    parts:["Piłeczka porusza się ",
+      {o:["szybciej","wolniej"], w:"Pęd p = m·v jest taki sam. Mniejsza masa musi więc mieć większą prędkość, żeby iloczyn był ten sam."},
+      " niż piłka do koszykówki. Energia kinetyczna piłeczki jest ",
+      {o:["większa","mniejsza"], w:"Ek = p²/(2m): przy tym samym pędzie mniejsza masa daje WIĘKSZĄ energię. Prędkość jest w Ek w kwadracie, więc „wygrywa” z masą."},
+      ". Jednakowe pędy ",
+      {o:["nie oznaczają jednakowych energii","oznaczają jednakowe energie"], w:"Pęd zależy od prędkości jak v, a energia jak v². Przy różnych masach równe pędy dają różne energie."}, "."],
+    steps:["p = m·v → v = p/m.","Ek = mv²/2 = p²/(2m).","p stałe → Ek odwrotnie proporcjonalna do m."],
+    e:"<b>Zapamiętaj:</b> <span class=\"formula\">Ek = p²/(2m)</span> — ten wzór często przydaje się na maturze." }
 ];
+
 
 const $ = id => document.getElementById(id);
 const L = ["A","B","C","D"];
@@ -341,7 +338,7 @@ function renderMC(t,body){
   const box=el("div","opts"); body.append(box); const btns=[];
   shuffle(t.opts.length).forEach((src,pos)=>{
     const b=el("button","opt"); b.dataset.src=src;
-    b.append(el("span","k",L[pos]+"."), Object.assign(el("span"),{textContent:t.opts[src]}));
+    b.append(el("span","k",L[pos]+"."), el("span",null,t.opts[src]));
     b.addEventListener("click",()=>pick(btns,b,"x",src,1)); btns.push(b); box.append(b);
   });
 }
@@ -349,7 +346,7 @@ function renderPF(t,body){
   const box=el("div","pf"); body.append(box);
   t.items.forEach((it,k)=>{
     const r=el("div","pfrow"); r.id=`pf-${k}`;
-    r.append(el("span","n",(k+1)+"."), Object.assign(el("span","s"),{textContent:it.s}));
+    r.append(el("span","n",(k+1)+"."), el("span","s",it.s));
     const bb=el("div","pfbtns"); const g=[];
     for(const [lab,val] of [["P",true],["F",false]]){
       const b=el("button","pfb",lab); b.dataset.v=val; b.setAttribute("aria-label",`Zdanie ${k+1}: ${lab==="P"?"prawda":"fałsz"}`);
@@ -362,11 +359,11 @@ function renderFill(t,body){
   const p=el("p","fill"); body.append(p); let g=0;
   const need=t.parts.filter(x=>typeof x!=="string").length;
   for(const part of t.parts){
-    if(typeof part==="string"){ p.append(document.createTextNode(part)); continue; }
+    if(typeof part==="string"){ p.append(el("span",null,part)); continue; }
     const k=g++; const span=el("span","gap"); span.id=`gap-${k}`; const grp=[];
     span.append(el("span","gaplab",`(${k+1})`));
     shuffle(part.o.length).forEach(src=>{
-      const b=el("button","pill"); b.textContent=part.o[src]; b.dataset.src=src;
+      const b=el("button","pill",part.o[src]); b.dataset.src=src;
       b.addEventListener("click",()=>pick(grp,b,k,src,need)); grp.push(b); span.append(b);
     });
     p.append(span);
@@ -377,18 +374,18 @@ function renderAB(t,body){
   const g=el("div","abgrid"); body.append(g);
   const r1=el("div","abrow"), ga=[];
   t.A.forEach((a,k)=>{ const b=el("button","opt"); b.id=`ab-a${k}`; b.dataset.src=k;
-    b.append(el("span","k",L[k]+"."), Object.assign(el("span"),{textContent:a}));
+    b.append(el("span","k",L[k]+"."), el("span",null,a));
     b.addEventListener("click",()=>pick(ga,b,"a",k,2)); ga.push(b); r1.append(b); });
   g.append(r1, el("p","muted","ponieważ"));
   const r2=el("div","opts"), gr=[];
   t.R.forEach((r,k)=>{ const b=el("button","opt"); b.id=`ab-r${k}`; b.dataset.src=k;
-    b.append(el("span","k",(k+1)+"."), Object.assign(el("span"),{textContent:r}));
+    b.append(el("span","k",(k+1)+"."), el("span",null,r));
     b.addEventListener("click",()=>pick(gr,b,"r",k,2)); gr.push(b); r2.append(b); });
   g.append(r2);
 }
 
-const escT = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]));
-function wrongBox(title, items){ // items: [{lead, text}]
+const stripT = s => String(s).replace(/<[^>]*>/g,"");
+function wrongBox(title, items){
   const d=el("div","wrongbox"); d.append(el("span","h",title));
   for(const it of items) d.append(el("span",null,(it.lead?`<b>${it.lead}</b> `:"")+it.text));
   return d;
@@ -407,7 +404,7 @@ function onCheck(){
     got = ans.x===t.ok ? 1 : 0;
     document.querySelectorAll("#qcard .opt").forEach(b=>{ const s=+b.dataset.src; if(s===t.ok) mark(b,true); else if(s===ans.x) mark(b,false); });
     why.append(el("span","verdict "+(got?"good":"wrong"), got?"Dobrze. 1 pkt.":"Źle. 0 pkt. Poprawnie: „"+t.opts[t.ok]+"”"));
-    if(!got && t.w && t.w[ans.x]) why.append(wrongBox("Gdzie był błąd", [{lead:`Twoja odpowiedź „${escT(t.opts[ans.x])}”:`, text:t.w[ans.x]}]));
+    if(!got && t.w && t.w[ans.x]) why.append(wrongBox("Gdzie był błąd", [{lead:`Twoja odpowiedź „${t.opts[ans.x]}”:`, text:t.w[ans.x]}]));
     if(!got && t.steps) why.append(stepsBox(t.steps));
     why.append(el("span",null,t.e));
   }
@@ -425,7 +422,7 @@ function onCheck(){
   if(t.type==="fill"){
     let k=0; const right=[], wr=[];
     for(const part of t.parts){ if(typeof part==="string") continue;
-      const good = ans[k]===0; if(good) got++; else { badp.push("luka "+(k+1)); if(part.w) wr.push({lead:`(${k+1}) Twój wybór „${escT(part.o[ans[k]])}”:`, text:part.w}); }
+      const good = ans[k]===0; if(good) got++; else { badp.push("luka "+(k+1)); if(part.w) wr.push({lead:`(${k+1}) Twój wybór „${part.o[ans[k]]}”:`, text:part.w}); }
       $(`gap-${k}`).querySelectorAll(".pill").forEach(b=>{ const s=+b.dataset.src; if(s===0) mark(b,true); else if(s===ans[k]) mark(b,false); });
       right.push(`(${k+1}) ${part.o[0]}`); k++; }
     why.append(el("span","verdict "+(got===k?"good":"wrong"), `${got} z ${k} pkt. Poprawnie: ${right.join("; ")}.`));
@@ -445,7 +442,7 @@ function onCheck(){
     }
     why.append(el("span","verdict "+(got?"good":"wrong"), msg));
     const wr=[];
-    if(ans.a!==t.okA && t.wA && t.wA[ans.a]) wr.push({lead:`Twój wybór ${L[ans.a]} („${escT(t.A[ans.a])}”):`, text:t.wA[ans.a]});
+    if(ans.a!==t.okA && t.wA && t.wA[ans.a]) wr.push({lead:`Twój wybór ${L[ans.a]} („${t.A[ans.a]}”):`, text:t.wA[ans.a]});
     if(ans.r!==t.okR && t.wR && t.wR[ans.r]) wr.push({lead:`Twoje uzasadnienie ${ans.r+1}.:`, text:t.wR[ans.r]});
     if(wr.length) why.append(wrongBox("Gdzie był błąd", wr));
     if(!got && t.steps) why.append(stepsBox(t.steps));
@@ -468,7 +465,7 @@ function finish(){
   const ul=$("rmiss"); ul.innerHTML="";
   if(!miss.length) ul.append(el("li",null,"Wszystko dobrze. Nic do powtórki."));
   for(const l of miss){ const t=T[l.n-1]; const li=el("li");
-    li.append(el("span","n",`Zadanie ${l.n} · ${l.got} z ${l.max} pkt`), Object.assign(el("span"),{textContent:t.topic}));
+    li.append(el("span","n",`Zadanie ${l.n} · ${l.got} z ${l.max} pkt`), el("span",null,t.topic));
     ul.append(li); }
   $("copyMsg").hidden=true; show("result");
 }
@@ -483,11 +480,12 @@ $("copyBtn").addEventListener("click",()=>{
 $("againBtn").addEventListener("click",begin);
 
 
+const escT = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]));
 function keyHTML(t){
-  if(t.type==="mc") return `<p>${escT(t.stem)} …</p><p class="ans">→ ${escT(t.opts[t.ok])}</p>`;
-  if(t.type==="ab") return `<p>${escT(t.stem)} … ponieważ …</p><p class="ans">→ ${L[t.okA]}${t.okR+1}: ${escT(t.A[t.okA])} ${escT(t.R[t.okR])}</p>`;
-  if(t.type==="pf") return t.items.map((it,k)=>`<p>${k+1}. ${escT(it.s)} <span class="ans">${it.v?"P":"F"}</span></p>`).join("");
-  if(t.type==="fill"){ let g=0; return "<p>"+t.parts.map(p=>typeof p==="string"?escT(p):`<span class="ans">[(${++g}) ${escT(p.o[0])}]</span>`).join("")+"</p>"; }
+  if(t.type==="mc") return `<p>${t.stem} …</p><p class="ans">→ ${t.opts[t.ok]}</p>`;
+  if(t.type==="ab") return `<p>${t.stem} … ponieważ …</p><p class="ans">→ ${L[t.okA]}${t.okR+1}: ${t.A[t.okA]} ${t.R[t.okR]}</p>`;
+  if(t.type==="pf") return t.items.map((it,k)=>`<p>${k+1}. ${it.s} <span class="ans">${it.v?"P":"F"}</span></p>`).join("");
+  if(t.type==="fill"){ let g=0; return "<p>"+t.parts.map(p=>typeof p==="string"?p:`<span class="ans">[(${++g}) ${p.o[0]}]</span>`).join("")+"</p>"; }
 }
 function renderKey(){
   const box=$("key"); box.innerHTML="";
@@ -537,4 +535,3 @@ $("backBtn").addEventListener("click",()=>show("start"));
 </script>
 </body>
 </html>
-<style>[hidden]{display:none!important}</style>

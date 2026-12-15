@@ -183,100 +183,228 @@ th{font-size:13px;color:var(--muted);font-weight:600}
 <script>
 const QUIZ = "Termodynamika 2";
 const T = [
-  { type:"mc", topic:"Ciśnienie a temperatura",
-    ctx:"Samochód długo jedzie latem po rozgrzanym asfalcie. Opona jest szczelna, a jej objętość praktycznie się nie zmienia.",
-    cmd:"Dokończ zdanie. Wybierz właściwą odpowiedź spośród podanych.",
-    stem:"Po takiej jeździe ciśnienie powietrza w oponie",
-    opts:["rośnie, bo cząsteczki mocniej i częściej uderzają w ścianki.","maleje, bo ogrzane powietrze się rozszerza i rzednie.","nie zmienia się, bo opona jest szczelna.","rośnie, bo w oponie przybywa cząsteczek powietrza."], ok:0,
-    w:{ 1:"Powietrze mogłoby się rozszerzyć, gdyby miało gdzie. Opona ma praktycznie stałą objętość, więc powietrze nie rzednie. Ogrzane cząsteczki uderzają w ścianki szybciej i mocniej — ciśnienie rośnie.",
-        2:"Szczelność znaczy tylko, że liczba cząsteczek się nie zmienia. Ciśnienie zależy też od temperatury: przy stałej objętości p/T = const, więc wyższa temperatura daje wyższe ciśnienie.",
-        3:"Opona jest szczelna, więc liczba cząsteczek się nie zmienia. Ciśnienie rośnie, bo te same cząsteczki poruszają się szybciej." },
-    e:"Przemiana izochoryczna (stała objętość): <span class=\"formula\">p/T = const</span>.<br><b>Zapamiętaj:</b> ciśnienie w oponach mierzy się „na zimno” — po jeździe zawsze wyjdzie wyższe." },
-
-  { type:"pf", topic:"Model gazu doskonałego",
-    ctx:"Gaz doskonały to uproszczony model (wyobrażenie) gazu, którego używamy w zadaniach.",
-    cmd:"Oceń prawdziwość poniższych zdań. Zaznacz P, jeśli zdanie jest prawdziwe, albo F – jeśli jest fałszywe.",
-    items:[
-      { s:"Cząsteczki gazu doskonałego traktujemy jak punkty, które nie przyciągają się na odległość.", v:true,
-        e:"Pomijamy rozmiary cząsteczek i ich wzajemne przyciąganie. Działają na siebie tylko w chwili zderzenia.",
-        w:"To dwa główne założenia modelu: cząsteczki są bardzo małe w porównaniu z odległościami między nimi i nie oddziałują, dopóki się nie zderzą. Dlatego energia wewnętrzna gazu doskonałego to tylko energia ruchu cząsteczek." },
-      { s:"Zderzenia cząsteczek ze ściankami naczynia są niesprężyste.", v:false,
-        e:"W modelu zderzenia są <b>sprężyste</b>: cząsteczka odbija się bez straty energii.",
-        w:"Gdyby zderzenia były niesprężyste, cząsteczki traciłyby energię przy każdym uderzeniu w ściankę i gaz w zamkniętym naczyniu sam by się ochładzał. Uderzenia w ścianki są przyczyną ciśnienia, ale są sprężyste." },
-      { s:"Powietrze w pokoju dobrze opisuje model gazu doskonałego, a powietrze ściśnięte do ogromnego ciśnienia — gorzej.", v:true,
-        e:"Model działa, gdy gaz jest rzadki: cząsteczki są daleko od siebie.",
-        w:"Przy ogromnym ciśnieniu cząsteczki są blisko siebie. Wtedy ich rozmiary i przyciąganie zaczynają mieć znaczenie, a założenia modelu przestają być prawdziwe." }
-    ]},
-
-  { type:"mc", topic:"Równanie Clapeyrona",
-    ctx:"Mamy 1 mol wodoru (bardzo lekkie, małe cząsteczki) i 1 mol tlenu (cząsteczki 16 razy cięższe). Oba gazy mają tę samą temperaturę i to samo ciśnienie. Równanie gazu doskonałego: <span class=\"formula\">pV = nRT</span>.",
-    cmd:"Dokończ zdanie. Wybierz właściwą odpowiedź spośród podanych.",
-    stem:"Oba gazy zajmują",
-    opts:["taką samą objętość.","różne objętości: wodór większą, bo jest lżejszy.","różne objętości: tlen większą, bo ma większe cząsteczki.","różne objętości: wodór mniejszą, bo ma mniejsze cząsteczki."], ok:0,
-    w:{ 1:"W równaniu pV = nRT nie ma masy cząsteczki. Liczy się tylko liczba moli (n), ciśnienie i temperatura. Te są takie same, więc objętość też.",
-        2:"W modelu gazu doskonałego rozmiary cząsteczek pomijamy — są malutkie w porównaniu z odległościami między nimi. Objętość gazu to prawie sama „pusta przestrzeń”, więc wielkość cząsteczek nie ma znaczenia.",
-        3:"Rozmiar cząsteczek w gazie doskonałym się nie liczy. We wzorze pV = nRT nie ma ani masy, ani wielkości cząsteczki — przy tych samych n, p i T objętość jest taka sama." },
-    e:"<span class=\"formula\">V = nRT/p</span> — nie zależy od rodzaju gazu.<br><b>Zapamiętaj:</b> mol każdego gazu doskonałego w tych samych warunkach zajmuje tę samą objętość (prawo Avogadra)." },
-
-  { type:"fill", topic:"Rodzaje przemian",
-    ctx:"Rozpoznaj przemianę gazu w trzech sytuacjach.",
-    cmd:"Uzupełnij zdania. Wybierz właściwą odpowiedź w każdej luce.",
-    parts:["Powietrze w strzykawce z luźnym tłokiem ogrzewane w dłoni, gdy ciśnienie wewnątrz się nie zmienia, przechodzi przemianę ",
-      {o:["izobaryczną","izochoryczną"], w:"„Izo-” znaczy „stały”. Izochoryczna = stała objętość, a tu tłok się przesuwa, więc objętość rośnie. Stałe jest ciśnienie, czyli przemiana izobaryczna (baros = ciężar, ciśnienie)."},
-      ". Powietrze w szczelnie zakręconym słoiku wstawionym do lodówki przechodzi przemianę ",
-      {o:["izochoryczną","izotermiczną"], w:"Izotermiczna = stała temperatura, a w lodówce temperatura spada. Słoik jest sztywny i zakręcony, więc stała jest objętość — przemiana izochoryczna."},
-      ". Powietrze bardzo szybko sprężane w pompce, gdy ciepło nie zdąży uciec, przechodzi przemianę ",
-      {o:["adiabatyczną","izotermiczną"], w:"Przy szybkim sprężaniu gaz się nagrzewa (pompka robi się ciepła), więc temperatura nie jest stała. Brak wymiany ciepła z otoczeniem (Q = 0) to przemiana adiabatyczna."},
-      "."],
-    e:"<b>Zapamiętaj:</b> izobaryczna — stałe p, izochoryczna — stałe V, izotermiczna — stałe T, adiabatyczna — brak wymiany ciepła (Q = 0)." },
-
-  { type:"ab", topic:"Wykres izoterm",
-    ctx:"Na wykresie p(V) narysowano dwie izotermy (linie stałej temperatury, kształt hiperboli) dla tej samej porcji gazu. Izoterma T₂ leży wyżej, dalej od osi, niż izoterma T₁.",
-    cmd:"Dokończ zdanie. Wybierz odpowiedź A albo B oraz jej uzasadnienie 1., 2. albo 3.",
-    stem:"Temperatura T₂ jest",
-    A:["większa od T₁,","mniejsza od T₁,"], okA:0,
-    R:["przy tej samej objętości gaz ma większe ciśnienie, a pV = nRT.","izoterma leżąca wyżej jest bardziej stroma, więc gaz jest chłodniejszy.","na izotermie iloczyn pV maleje, gdy temperatura rośnie."], okR:0,
-    wA:[null,"Narysuj pionową linię (ta sama objętość). Przetnie izotermę T₂ wyżej, czyli przy większym ciśnieniu. Z pV = nRT: większe p przy tym samym V oznacza większe T."],
-    wR:[null,"Stromość nie mówi o temperaturze. Porównuj ciśnienia przy tej samej objętości (albo iloczyn pV). Wyższa izoterma = większe pV = wyższa temperatura.","Jest odwrotnie: pV = nRT, więc gdy T rośnie, iloczyn pV też rośnie. Dlatego izotermy dla wyższych temperatur leżą dalej od osi."],
-    steps:["Wybierz jedną objętość V i poprowadź pionową linię.","Odczytaj ciśnienia: na izotermie T₂ jest większe niż na T₁.","Z pV = nRT: przy tym samym V i n większe p oznacza większe T.","Więc T₂ > T₁."],
-    e:"Poprawnie: <b>A1</b>.<br><b>Zapamiętaj:</b> im dalej od osi leży izoterma, tym wyższa temperatura." },
-
-  { type:"fill", topic:"Temperatura a ruch cząsteczek",
-    ctx:"W naczyniu jest mieszanina wodoru i tlenu w jednej temperaturze. Cząsteczka tlenu jest 16 razy cięższa od cząsteczki wodoru.",
-    cmd:"Uzupełnij zdania. Wybierz właściwą odpowiedź w każdej luce.",
-    parts:["Temperatura gazu w kelwinach jest miarą ",
-      {o:["średniej energii ruchu cząsteczek","energii najszybszej cząsteczki"], w:"Cząsteczki w gazie mają bardzo różne prędkości — jedne szybkie, inne wolne. Temperatura mówi o ŚREDNIEJ energii ruchu wszystkich cząsteczek, a nie o jednej wybranej."},
-      ". Gdy podgrzejemy mieszaninę, cząsteczki ",
-      {o:["poruszają się średnio szybciej","stają się większe"], w:"Cząsteczki nie rosną od ogrzewania. Rośnie ich średnia energia ruchu, więc poruszają się szybciej. Gaz może się rozszerzać, bo rosną odległości między cząsteczkami, a nie same cząsteczki."},
-      ". Cząsteczki lekkiego wodoru poruszają się średnio ",
-      {o:["szybciej niż cząsteczki tlenu","tak samo szybko jak tlenu"], w:"W tej samej temperaturze takie same są średnie ENERGIE, a nie prędkości. Energia to mv²/2, więc lżejsza cząsteczka musi poruszać się szybciej, żeby mieć tę samą energię."},
-      "."],
-    e:"<span class=\"formula\">E_śr = (3/2)·k·T</span> — zależy tylko od temperatury.<br><b>Zapamiętaj:</b> ta sama temperatura = ta sama średnia energia ruchu postępowego, ale lżejsze cząsteczki są szybsze." },
-
-  { type:"pf", topic:"Stopnie swobody",
-    ctx:"1 mol helu (He, cząsteczka jednoatomowa) i 1 mol azotu (N₂, cząsteczka dwuatomowa) mają tę samą temperaturę. Energia wewnętrzna: <span class=\"formula\">U = (i/2)·nRT</span>, gdzie i to liczba stopni swobody (niezależnych sposobów ruchu cząsteczki).",
-    cmd:"Oceń prawdziwość poniższych zdań. Zaznacz P, jeśli zdanie jest prawdziwe, albo F – jeśli jest fałszywe.",
-    items:[
-      { s:"Średnia energia ruchu postępowego (przesuwania się) cząsteczki jest w obu gazach taka sama.", v:true,
-        e:"Na ruch postępowy przypadają 3 stopnie swobody, więc dla każdego gazu: (3/2)·kT.",
-        w:"Energia ruchu postępowego zależy tylko od temperatury: (3/2)·kT — bez względu na rodzaj gazu. Cząsteczki azotu są cięższe, ale za to wolniejsze, więc energia wychodzi ta sama." },
-      { s:"Energia wewnętrzna helu i azotu jest taka sama, bo temperatura jest ta sama.", v:false,
-        e:"Azot ma i = 5, hel i = 3, więc energia wewnętrzna azotu jest większa.",
-        w:"Ta sama temperatura daje tę samą energię NA KAŻDY stopień swobody. Cząsteczka azotu ma więcej sposobów ruchu (może się też obracać), więc przy tej samej temperaturze ma więcej energii." },
-      { s:"Cząsteczka azotu ma 5 stopni swobody: 3 ruchu postępowego i 2 obrotu.", v:true,
-        e:"Dla cząsteczek dwuatomowych i = 5; dla wieloatomowych i = 6 (3 + 3).",
-        w:"Cząsteczka dwuatomowa (jak hantel) przesuwa się w 3 kierunkach i może obracać się wokół 2 osi. Obrót wokół osi łączącej atomy się nie liczy. Razem 3 + 2 = 5." }
-    ]},
-
-  { type:"ab", topic:"Przemiana izotermiczna",
-    ctx:"Nurek głęboko pod wodą wypuszcza pęcherzyk powietrza. Pęcherzyk wypływa na powierzchnię. Temperatura wody wszędzie jest taka sama.",
-    cmd:"Dokończ zdanie. Wybierz odpowiedź A albo B oraz jej uzasadnienie 1., 2. albo 3.",
-    stem:"W czasie wypływania objętość pęcherzyka",
-    A:["zwiększa się,","zmniejsza się,"], okA:0,
-    R:["przy stałej temperaturze pV = const, a ciśnienie wody maleje ku górze.","ciśnienie wody rośnie, gdy pęcherzyk zbliża się do powierzchni.","objętość gazu zależy tylko od jego temperatury."], okR:0,
-    wA:[null,"Bliżej powierzchni ciśnienie jest MNIEJSZE (mniej wody nad pęcherzykiem). Mniejszy ucisk oznacza, że gaz się rozpręża — objętość rośnie."],
-    wR:[null,"Jest odwrotnie: ciśnienie w wodzie rośnie z głębokością (p = p₀ + ρgh). Im bliżej powierzchni, tym ciśnienie mniejsze.","Z pV = nRT objętość zależy też od ciśnienia. Tu temperatura jest stała, więc o objętości decyduje właśnie zmiana ciśnienia."],
-    e:"Poprawnie: <b>A1</b>.<br><b>Zapamiętaj:</b> prawo Boyle'a–Mariotte'a <span class=\"formula\">pV = const</span> (przy T = const). Dlatego nurek nie może wstrzymać oddechu przy wynurzaniu — powietrze w płucach się rozpręża." }
+ {
+  "type": "mc",
+  "topic": "Ciśnienie a temperatura",
+  "ctx": "Samochód długo jedzie latem po rozgrzanym asfalcie. Opona jest szczelna, a jej objętość praktycznie się nie zmienia.",
+  "cmd": "Dokończ zdanie. Wybierz właściwą odpowiedź spośród podanych.",
+  "stem": "Po takiej jeździe ciśnienie powietrza w oponie",
+  "opts": [
+   "rośnie, bo cząsteczki mocniej i częściej uderzają w ścianki.",
+   "maleje, bo ogrzane powietrze się rozszerza i rzednie.",
+   "nie zmienia się, bo opona jest szczelna.",
+   "rośnie, bo w oponie przybywa cząsteczek powietrza."
+  ],
+  "ok": 0,
+  "w": {
+   "1": "Powietrze mogłoby się rozszerzyć, gdyby miało gdzie. Opona ma praktycznie stałą objętość, więc powietrze nie rzednie. Ogrzane cząsteczki uderzają w ścianki szybciej i mocniej — ciśnienie rośnie.",
+   "2": "Szczelność znaczy tylko, że liczba cząsteczek się nie zmienia. Ciśnienie zależy też od temperatury: przy stałej objętości p/T = const, więc wyższa temperatura daje wyższe ciśnienie.",
+   "3": "Opona jest szczelna, więc liczba cząsteczek się nie zmienia. Ciśnienie rośnie, bo te same cząsteczki poruszają się szybciej."
+  },
+  "e": "Przemiana izochoryczna (stała objętość): <span class=\"formula\">p/T = const</span>.<br><b>Zapamiętaj:</b> ciśnienie w oponach mierzy się „na zimno” — po jeździe zawsze wyjdzie wyższe."
+ },
+ {
+  "type": "pf",
+  "topic": "Model gazu doskonałego",
+  "ctx": "Gaz doskonały to uproszczony model (wyobrażenie) gazu, którego używamy w zadaniach.",
+  "cmd": "Oceń prawdziwość poniższych zdań. Zaznacz P, jeśli zdanie jest prawdziwe, albo F – jeśli jest fałszywe.",
+  "items": [
+   {
+    "s": "Cząsteczki gazu doskonałego traktujemy jak punkty, które nie przyciągają się na odległość.",
+    "v": true,
+    "e": "Pomijamy rozmiary cząsteczek i ich wzajemne przyciąganie. Działają na siebie tylko w chwili zderzenia.",
+    "w": "To dwa główne założenia modelu: cząsteczki są bardzo małe w porównaniu z odległościami między nimi i nie oddziałują, dopóki się nie zderzą. Dlatego energia wewnętrzna gazu doskonałego to tylko energia ruchu cząsteczek."
+   },
+   {
+    "s": "Zderzenia cząsteczek ze ściankami naczynia są niesprężyste.",
+    "v": false,
+    "e": "W modelu zderzenia są <b>sprężyste</b>: cząsteczka odbija się bez straty energii.",
+    "w": "Gdyby zderzenia były niesprężyste, cząsteczki traciłyby energię przy każdym uderzeniu w ściankę i gaz w zamkniętym naczyniu sam by się ochładzał. Uderzenia w ścianki są przyczyną ciśnienia, ale są sprężyste."
+   },
+   {
+    "s": "Powietrze w pokoju dobrze opisuje model gazu doskonałego, a powietrze ściśnięte do ogromnego ciśnienia — gorzej.",
+    "v": true,
+    "e": "Model działa, gdy gaz jest rzadki: cząsteczki są daleko od siebie.",
+    "w": "Przy ogromnym ciśnieniu cząsteczki są blisko siebie. Wtedy ich rozmiary i przyciąganie zaczynają mieć znaczenie, a założenia modelu przestają być prawdziwe."
+   }
+  ]
+ },
+ {
+  "type": "mc",
+  "topic": "Równanie Clapeyrona",
+  "ctx": "Mamy 1 mol wodoru (bardzo lekkie, małe cząsteczki) i 1 mol tlenu (cząsteczki 16 razy cięższe). Oba gazy mają tę samą temperaturę i to samo ciśnienie. Równanie gazu doskonałego: <span class=\"formula\">pV = nRT</span>.",
+  "cmd": "Dokończ zdanie. Wybierz właściwą odpowiedź spośród podanych.",
+  "stem": "Oba gazy zajmują",
+  "opts": [
+   "taką samą objętość, bo mają tyle samo cząsteczek.",
+   "różne objętości: wodór większą, bo jest lżejszy.",
+   "różne objętości: tlen większą, bo ma większe cząsteczki.",
+   "różne objętości: wodór mniejszą, bo ma mniejsze cząsteczki."
+  ],
+  "ok": 0,
+  "w": {
+   "1": "W równaniu pV = nRT nie ma masy cząsteczki. Liczy się tylko liczba moli (n), ciśnienie i temperatura. Te są takie same, więc objętość też.",
+   "2": "W modelu gazu doskonałego rozmiary cząsteczek pomijamy — są malutkie w porównaniu z odległościami między nimi. Objętość gazu to prawie sama „pusta przestrzeń”, więc wielkość cząsteczek nie ma znaczenia.",
+   "3": "Rozmiar cząsteczek w gazie doskonałym się nie liczy. We wzorze pV = nRT nie ma ani masy, ani wielkości cząsteczki — przy tych samych n, p i T objętość jest taka sama."
+  },
+  "e": "<span class=\"formula\">V = nRT/p</span> — nie zależy od rodzaju gazu.<br><b>Zapamiętaj:</b> mol każdego gazu doskonałego w tych samych warunkach zajmuje tę samą objętość (prawo Avogadra)."
+ },
+ {
+  "type": "fill",
+  "topic": "Rodzaje przemian",
+  "ctx": "Rozpoznaj przemianę gazu w trzech sytuacjach.",
+  "cmd": "Uzupełnij zdania. Wybierz właściwą odpowiedź w każdej luce.",
+  "parts": [
+   "Powietrze w strzykawce z luźnym tłokiem ogrzewane w dłoni, gdy ciśnienie wewnątrz się nie zmienia, przechodzi przemianę ",
+   {
+    "o": [
+     "izobaryczną",
+     "izochoryczną"
+    ],
+    "w": "„Izo-” znaczy „stały”. Izochoryczna = stała objętość, a tu tłok się przesuwa, więc objętość rośnie. Stałe jest ciśnienie, czyli przemiana izobaryczna (baros = ciężar, ciśnienie)."
+   },
+   ". Powietrze w szczelnie zakręconym słoiku wstawionym do lodówki przechodzi przemianę ",
+   {
+    "o": [
+     "izochoryczną",
+     "izotermiczną"
+    ],
+    "w": "Izotermiczna = stała temperatura, a w lodówce temperatura spada. Słoik jest sztywny i zakręcony, więc stała jest objętość — przemiana izochoryczna."
+   },
+   ". Powietrze bardzo szybko sprężane w pompce, gdy ciepło nie zdąży uciec, przechodzi przemianę ",
+   {
+    "o": [
+     "adiabatyczną",
+     "izotermiczną"
+    ],
+    "w": "Przy szybkim sprężaniu gaz się nagrzewa (pompka robi się ciepła), więc temperatura nie jest stała. Brak wymiany ciepła z otoczeniem (Q = 0) to przemiana adiabatyczna."
+   },
+   "."
+  ],
+  "e": "<b>Zapamiętaj:</b> izobaryczna — stałe p, izochoryczna — stałe V, izotermiczna — stałe T, adiabatyczna — brak wymiany ciepła (Q = 0)."
+ },
+ {
+  "type": "ab",
+  "topic": "Wykres izoterm",
+  "ctx": "Na wykresie p(V) narysowano dwie izotermy (linie stałej temperatury, kształt hiperboli) dla tej samej porcji gazu. Izoterma T₂ leży wyżej, dalej od osi, niż izoterma T₁.",
+  "cmd": "Dokończ zdanie. Wybierz odpowiedź A albo B oraz jej uzasadnienie 1., 2. albo 3.",
+  "stem": "Temperatura T₂ jest",
+  "A": [
+   "mniejsza od T₁,",
+   "większa od T₁,"
+  ],
+  "okA": 1,
+  "R": [
+   "izoterma leżąca wyżej jest bardziej stroma, więc gaz jest chłodniejszy.",
+   "na izotermie iloczyn pV maleje, gdy temperatura rośnie.",
+   "przy tej samej objętości gaz ma większe ciśnienie, a pV = nRT."
+  ],
+  "okR": 2,
+  "wA": [
+   "Narysuj pionową linię (ta sama objętość). Przetnie izotermę T₂ wyżej, czyli przy większym ciśnieniu. Z pV = nRT: większe p przy tym samym V oznacza większe T.",
+   null
+  ],
+  "wR": [
+   "Stromość nie mówi o temperaturze. Porównuj ciśnienia przy tej samej objętości (albo iloczyn pV). Wyższa izoterma = większe pV = wyższa temperatura.",
+   "Jest odwrotnie: pV = nRT, więc gdy T rośnie, iloczyn pV też rośnie. Dlatego izotermy dla wyższych temperatur leżą dalej od osi.",
+   null
+  ],
+  "steps": [
+   "Wybierz jedną objętość V i poprowadź pionową linię.",
+   "Odczytaj ciśnienia: na izotermie T₂ jest większe niż na T₁.",
+   "Z pV = nRT: przy tym samym V i n większe p oznacza większe T.",
+   "Więc T₂ > T₁."
+  ],
+  "e": "Poprawnie: <b>B3</b>.<br><b>Zapamiętaj:</b> im dalej od osi leży izoterma, tym wyższa temperatura."
+ },
+ {
+  "type": "fill",
+  "topic": "Temperatura a ruch cząsteczek",
+  "ctx": "W naczyniu jest mieszanina wodoru i tlenu w jednej temperaturze. Cząsteczka tlenu jest 16 razy cięższa od cząsteczki wodoru.",
+  "cmd": "Uzupełnij zdania. Wybierz właściwą odpowiedź w każdej luce.",
+  "parts": [
+   "Temperatura gazu w kelwinach jest miarą ",
+   {
+    "o": [
+     "średniej energii ruchu cząsteczek",
+     "energii najszybszej cząsteczki"
+    ],
+    "w": "Cząsteczki w gazie mają bardzo różne prędkości — jedne szybkie, inne wolne. Temperatura mówi o ŚREDNIEJ energii ruchu wszystkich cząsteczek, a nie o jednej wybranej."
+   },
+   ". Gdy podgrzejemy mieszaninę, cząsteczki ",
+   {
+    "o": [
+     "poruszają się średnio szybciej",
+     "stają się większe"
+    ],
+    "w": "Cząsteczki nie rosną od ogrzewania. Rośnie ich średnia energia ruchu, więc poruszają się szybciej. Gaz może się rozszerzać, bo rosną odległości między cząsteczkami, a nie same cząsteczki."
+   },
+   ". Cząsteczki lekkiego wodoru poruszają się średnio ",
+   {
+    "o": [
+     "szybciej niż cząsteczki tlenu",
+     "tak samo szybko jak tlenu"
+    ],
+    "w": "W tej samej temperaturze takie same są średnie ENERGIE, a nie prędkości. Energia to mv²/2, więc lżejsza cząsteczka musi poruszać się szybciej, żeby mieć tę samą energię."
+   },
+   "."
+  ],
+  "e": "<span class=\"formula\">E_śr = (3/2)·k·T</span> — zależy tylko od temperatury.<br><b>Zapamiętaj:</b> ta sama temperatura = ta sama średnia energia ruchu postępowego, ale lżejsze cząsteczki są szybsze."
+ },
+ {
+  "type": "pf",
+  "topic": "Stopnie swobody",
+  "ctx": "1 mol helu (He, cząsteczka jednoatomowa) i 1 mol azotu (N₂, cząsteczka dwuatomowa) mają tę samą temperaturę. Energia wewnętrzna: <span class=\"formula\">U = (i/2)·nRT</span>, gdzie i to liczba stopni swobody (niezależnych sposobów ruchu cząsteczki).",
+  "cmd": "Oceń prawdziwość poniższych zdań. Zaznacz P, jeśli zdanie jest prawdziwe, albo F – jeśli jest fałszywe.",
+  "items": [
+   {
+    "s": "Średnia energia ruchu postępowego (przesuwania się) cząsteczki jest w obu gazach taka sama.",
+    "v": true,
+    "e": "Na ruch postępowy przypadają 3 stopnie swobody, więc dla każdego gazu: (3/2)·kT.",
+    "w": "Energia ruchu postępowego zależy tylko od temperatury: (3/2)·kT — bez względu na rodzaj gazu. Cząsteczki azotu są cięższe, ale za to wolniejsze, więc energia wychodzi ta sama."
+   },
+   {
+    "s": "Energia wewnętrzna helu i azotu jest taka sama, bo temperatura jest ta sama.",
+    "v": false,
+    "e": "Azot ma i = 5, hel i = 3, więc energia wewnętrzna azotu jest większa.",
+    "w": "Ta sama temperatura daje tę samą energię NA KAŻDY stopień swobody. Cząsteczka azotu ma więcej sposobów ruchu (może się też obracać), więc przy tej samej temperaturze ma więcej energii."
+   },
+   {
+    "s": "Cząsteczka azotu ma 5 stopni swobody: 3 ruchu postępowego i 2 obrotu.",
+    "v": true,
+    "e": "Dla cząsteczek dwuatomowych i = 5; dla wieloatomowych i = 6 (3 + 3).",
+    "w": "Cząsteczka dwuatomowa (jak hantel) przesuwa się w 3 kierunkach i może obracać się wokół 2 osi. Obrót wokół osi łączącej atomy się nie liczy. Razem 3 + 2 = 5."
+   }
+  ]
+ },
+ {
+  "type": "ab",
+  "topic": "Przemiana izotermiczna",
+  "ctx": "Nurek głęboko pod wodą wypuszcza pęcherzyk powietrza. Pęcherzyk wypływa na powierzchnię. Temperatura wody wszędzie jest taka sama.",
+  "cmd": "Dokończ zdanie. Wybierz odpowiedź A albo B oraz jej uzasadnienie 1., 2. albo 3.",
+  "stem": "W czasie wypływania objętość pęcherzyka",
+  "A": [
+   "zwiększa się,",
+   "zmniejsza się,"
+  ],
+  "okA": 0,
+  "R": [
+   "ciśnienie wody rośnie, gdy pęcherzyk zbliża się do powierzchni.",
+   "przy stałej temperaturze pV = const, a ciśnienie wody maleje ku górze.",
+   "objętość gazu zależy tylko od jego temperatury."
+  ],
+  "okR": 1,
+  "wA": [
+   null,
+   "Bliżej powierzchni ciśnienie jest MNIEJSZE (mniej wody nad pęcherzykiem). Mniejszy ucisk oznacza, że gaz się rozpręża — objętość rośnie."
+  ],
+  "wR": [
+   "Jest odwrotnie: ciśnienie w wodzie rośnie z głębokością (p = p₀ + ρgh). Im bliżej powierzchni, tym ciśnienie mniejsze.",
+   null,
+   "Z pV = nRT objętość zależy też od ciśnienia. Tu temperatura jest stała, więc o objętości decyduje właśnie zmiana ciśnienia."
+  ],
+  "e": "Poprawnie: <b>A2</b>.<br><b>Zapamiętaj:</b> prawo Boyle'a–Mariotte'a <span class=\"formula\">pV = const</span> (przy T = const). Dlatego nurek nie może wstrzymać oddechu przy wynurzaniu — powietrze w płucach się rozpręża."
+ }
 ];
 
 

@@ -183,101 +183,226 @@ th{font-size:13px;color:var(--muted);font-weight:600}
 <script>
 const QUIZ = "Bryła sztywna 2";
 const T = [
-  { type:"mc", topic:"Moment bezwładności",
-    ctx:"Moment bezwładności I mówi, jak trudno zmienić ruch obrotowy bryły (rozpędzić ją albo zahamować). Dla punktu materialnego o masie m w odległości r od osi: <span class='formula'>I = m·r²</span>.",
-    cmd:"Dokończ zdanie. Wybierz właściwą odpowiedź spośród podanych.",
-    stem:"Moment bezwładności bryły względem danej osi zależy od",
-    opts:["jej masy i tego, jak masa leży względem osi.","samej masy bryły, a nie od jej kształtu.","prędkości kątowej, z którą bryła się obraca.","siły, która wprawia bryłę w ruch obrotowy."], ok:0,
-    w:{ 1:"Sama masa nie wystarczy. Dwie bryły o tej samej masie mogą mieć różne momenty bezwładności, np. obręcz i krążek. W obręczy cała masa jest daleko od osi, więc jej I jest większy.",
-        2:"Moment bezwładności to cecha samej bryły i osi, tak jak masa jest cechą ciała. Nie zmienia się od tego, czy bryła kręci się szybko, wolno czy wcale.",
-        3:"Siła (a dokładniej moment siły) wpływa na przyspieszenie kątowe, a nie na moment bezwładności. I jest taki sam bez względu na to, jak mocno popchniesz bryłę." },
-    e:"<b>Zapamiętaj:</b> im dalej od osi leży masa, tym większy moment bezwładności. Masa daleko od osi „liczy się” bardziej, bo w <span class='formula'>I = m·r²</span> odległość jest w kwadracie." },
-
-  { type:"pf", topic:"Obręcz i krążek",
-    ctx:"Masz cienką obręcz (np. koło od roweru bez szprych) i pełny krążek. Mają tę samą masę i ten sam promień. Oba mogą się obracać wokół osi przechodzącej przez ich środek, prostopadłej do ich płaszczyzny.",
-    cmd:"Oceń prawdziwość poniższych zdań. Zaznacz P, jeśli zdanie jest prawdziwe, albo F – jeśli jest fałszywe.",
-    items:[
-      { s:"Obręcz ma większy moment bezwładności niż krążek.", v:true,
-        e:"W obręczy cała masa jest na brzegu, w odległości R od osi. W krążku część masy jest blisko osi. Dlatego <span class='formula'>I_obręczy = mR²</span>, a <span class='formula'>I_krążka = ½mR²</span>.",
-        w:"Masa i promień są takie same, ale różni się rozłożenie masy. W obręczy cała masa jest daleko od osi, a w krążku jest rozłożona także blisko środka. Masa daleko od osi daje większy moment bezwładności." },
-      { s:"Ten sam moment siły nada obręczy mniejsze przyspieszenie kątowe niż krążkowi.", v:true,
-        e:"<span class='formula'>ε = M / I</span>: ten sam M, większy I → mniejsze ε.",
-        w:"II zasada dynamiki dla ruchu obrotowego: ε = M / I. Obręcz ma większy moment bezwładności, więc przy tym samym momencie siły rozpędza się wolniej. Tak jak cięższy wózek przy tej samej sile ma mniejsze przyspieszenie." },
-      { s:"Moment bezwładności krążka jest taki sam względem każdej osi.", v:false,
-        e:"Moment bezwładności zależy od wyboru osi. Krążek obracany wokół osi przy brzegu ma większe I niż obracany wokół środka.",
-        w:"Mówimy zawsze „moment bezwładności względem osi”. Gdy przesuniesz oś, zmieniają się odległości poszczególnych kawałków masy od osi, więc zmienia się też I. Najmniejszy jest dla osi przez środek masy." }
-    ]},
-
-  { type:"fill", topic:"II zasada dynamiki ruchu obrotowego",
-    ctx:"Koło rowerowe jest zamocowane na osi. Rozkręcasz je, działając na oponę siłą styczną (wzdłuż obwodu koła). Tarcie w osi pomijamy.",
-    cmd:"Uzupełnij zdania. Wybierz właściwą odpowiedź w każdej luce.",
-    parts:["Gdy dwukrotnie zwiększysz moment siły, przyspieszenie kątowe koła ",
-      {o:["wzrośnie 2 razy","nie zmieni się"], w:"Z II zasady dynamiki ruchu obrotowego ε = M / I. Moment bezwładności koła się nie zmienia, więc przyspieszenie kątowe rośnie tyle razy, ile razy rośnie moment siły."},
-      ". W ruchu obrotowym moment bezwładności pełni taką rolę, jak w ruchu postępowym ",
-      {o:["masa","prędkość"], w:"Porównaj wzory: a = F / m oraz ε = M / I. Siła odpowiada momentowi siły, przyspieszenie przyspieszeniu kątowemu, a masa (miara bezwładności) momentowi bezwładności."},
-      ". Gdy przestaniesz działać na koło, będzie się ono obracać ",
-      {o:["ze stałą prędkością kątową","coraz wolniej, aż się zatrzyma"], w:"Bez tarcia wypadkowy moment sił jest zerem, więc ε = 0 i ω się nie zmienia. To I zasada dynamiki dla ruchu obrotowego. Prawdziwe koło zwalnia tylko dlatego, że działa na nie moment sił tarcia i oporu powietrza."},
-      "."],
-    e:"<b>Zapamiętaj:</b> <span class='formula'>ε = M / I</span> to odpowiednik <span class='formula'>a = F / m</span>. Moment siły zmienia prędkość kątową, a moment bezwładności „opiera się” tej zmianie." },
-
-  { type:"mc", topic:"Jednostki",
-    ctx:"Każda wielkość w ruchu obrotowym ma swoją jednostkę w układzie SI.",
-    cmd:"Dokończ zdanie. Wybierz właściwą odpowiedź spośród podanych.",
-    stem:"Jednostką momentu bezwładności w układzie SI jest",
-    opts:["kg·m²","kg·m/s","N·m","rad/s²"], ok:0,
-    w:{ 1:"kg·m/s to jednostka pędu (masa razy prędkość). Moment bezwładności to masa razy kwadrat odległości: I = m·r², więc kg·m².",
-        2:"N·m to jednostka momentu siły (siła razy ramię). Moment bezwładności nie zawiera siły: I = m·r², więc kg·m².",
-        3:"rad/s² to jednostka przyspieszenia kątowego ε. Moment bezwładności to masa razy kwadrat odległości: kg·m²." },
-    e:"Z <span class='formula'>I = m·r²</span>: kilogram razy metr do kwadratu.<br><b>Ściąga:</b> moment siły N·m, przyspieszenie kątowe rad/s², moment bezwładności kg·m², moment pędu kg·m²/s." },
-
-  { type:"ab", topic:"Wyścig brył na równi",
-    ctx:"Z tej samej wysokości puszczasz w tym samym momencie pełny walec i cienkościenną rurę. Mają tę samą masę i ten sam promień. Obie bryły toczą się bez poślizgu po tej samej równi.",
-    cmd:"Dokończ zdanie. Wybierz odpowiedź A albo B oraz jej uzasadnienie 1., 2. albo 3.",
-    stem:"Na dół równi pierwszy dotrze",
-    A:["pełny walec,","cienkościenna rura,"], okA:0,
-    R:["mniejsza część jego energii idzie na obracanie się.","ma większy moment bezwładności, więc szybciej się rozpędza.","ma więcej masy daleko od osi, więc mocniej się toczy."], okR:0,
-    wA:[null,"Rura ma całą masę daleko od osi, więc ma większy moment bezwładności. Przy toczeniu dużą część energii musi zużyć na obracanie się, a mniej zostaje na ruch w dół równi."],
-    wR:[null,"Duży moment bezwładności utrudnia rozpędzanie obrotu, a nie ułatwia. Zresztą większy I ma rura, a nie walec. Porównaj: cięższy wózek przy tej samej sile rozpędza się wolniej.","Masa daleko od osi oznacza większy moment bezwładności. To spowalnia rozpędzanie, a nie „wzmacnia” toczenie. Opis pasuje do rury, a ona przegrywa wyścig."],
-    steps:["Obie bryły zamieniają tę samą energię potencjalną m·g·h na energię kinetyczną.","Energia kinetyczna toczenia = energia ruchu postępowego + energia obrotu.","Rura (większe I) zużywa więcej energii na obrót, więc ma mniejszą prędkość środka masy.","Walec jest szybszy na każdym odcinku i wygrywa. Masa i promień nie mają tu znaczenia, liczy się tylko kształt."],
-    e:"Poprawnie: <b>A1</b>.<br><b>Zapamiętaj:</b> z równi najszybciej zjeżdża bryła o najmniejszym momencie bezwładności w stosunku do m·R² (kula, potem walec, potem rura)." },
-
-  { type:"pf", topic:"Energia kinetyczna bryły",
-    ctx:"Energia kinetyczna obrotu bryły to <span class='formula'>E = ½·I·ω²</span>. Koło samochodu toczy się po drodze bez poślizgu.",
-    cmd:"Oceń prawdziwość poniższych zdań. Zaznacz P, jeśli zdanie jest prawdziwe, albo F – jeśli jest fałszywe.",
-    items:[
-      { s:"Energia kinetyczna toczącego się koła to suma energii ruchu postępowego środka masy i energii obrotu wokół środka masy.", v:true,
-        e:"<span class='formula'>E = ½·m·v² + ½·I·ω²</span>. Toczenie to ruch postępowy i obrotowy naraz.",
-        w:"Toczące się koło jednocześnie przesuwa się do przodu i obraca. Każdy z tych ruchów ma swoją energię, więc całkowita energia kinetyczna jest ich sumą." },
-      { s:"Gdy prędkość kątowa koła wzrośnie 2 razy, jego energia obrotu wzrośnie 4 razy.", v:true,
-        e:"W <span class='formula'>½·I·ω²</span> prędkość kątowa jest w kwadracie: 2² = 4.",
-        w:"Tak samo jak w ½·m·v² prędkość jest w kwadracie, tak w ½·I·ω² w kwadracie jest prędkość kątowa. Dwa razy szybszy obrót to cztery razy więcej energii." },
-      { s:"Bryła, która obraca się w miejscu wokół nieruchomej osi, nie ma energii kinetycznej, bo jej środek masy stoi.", v:false,
-        e:"Stoi tylko środek masy. Pozostałe punkty bryły się poruszają, więc bryła ma energię kinetyczną obrotu ½·I·ω².",
-        w:"Kręcąca się w miejscu karuzela czy wiertło mają energię, choć ich środek masy się nie przesuwa. Spróbuj zatrzymać ręką rozpędzone koło: poczujesz tę energię. To energia ruchu obrotowego ½·I·ω²." }
-    ]},
-
-  { type:"mc", topic:"Koło zamachowe",
-    ctx:"Koło zamachowe to ciężkie, szybko obracające się koło. Magazynuje energię jako energię obrotu, np. w niektórych autobusach i elektrowniach.",
-    cmd:"Dokończ zdanie. Wybierz właściwą odpowiedź spośród podanych.",
-    stem:"Żeby koło zamachowe o danej masie i prędkości kątowej zmagazynowało jak najwięcej energii, jego masa powinna być",
-    opts:["skupiona na obrzeżu, daleko od osi.","skupiona przy osi, w środku koła.","rozłożona równo w całym kole.","rozmieszczona dowolnie, to bez znaczenia."], ok:0,
-    w:{ 1:"Masa przy osi daje mały moment bezwładności, a energia obrotu to ½·I·ω². Przy tej samej ω mniejsze I oznacza mniej energii.",
-        2:"Równe rozłożenie (pełny krążek) daje I = ½mR². Gdy przeniesiesz masę na obrzeże (obręcz), I rośnie do mR², czyli 2 razy. Energia też rośnie 2 razy.",
-        3:"Rozmieszczenie masy decyduje o momencie bezwładności, a od niego zależy energia ½·I·ω². Ta sama masa daleko od osi magazynuje więcej energii niż blisko osi." },
-    e:"<span class='formula'>E = ½·I·ω²</span>, a I rośnie, gdy masa jest dalej od osi.<br><b>Przykład:</b> dlatego koła zamachowe mają gruby, ciężki wieniec i cienkie szprychy." },
-
-  { type:"fill", topic:"Ciężarek na bloczku",
-    ctx:"Ciężarek wisi na nici nawiniętej na ciężki bloczek (krążek na osi). Puszczasz ciężarek, a nić rozwija się z bloczka bez poślizgu. Tarcie w osi pomijamy.",
-    cmd:"Uzupełnij zdania. Wybierz właściwą odpowiedź w każdej luce.",
-    parts:["Ciężarek spada z przyspieszeniem ",
-      {o:["mniejszym niż g","równym g"], w:"Spadek z przyspieszeniem g byłby tylko wtedy, gdyby działał sam ciężar. Tu nić ciągnie ciężarek w górę, bo musi rozkręcać bloczek. Wypadkowa siła jest mniejsza od ciężaru, więc i przyspieszenie jest mniejsze niż g."},
-      ". Siła napięcia nici jest ",
-      {o:["mniejsza od ciężaru ciężarka","równa ciężarowi ciężarka"], w:"Napięcie równe ciężarowi dałoby wypadkową zero i ciężarek wisiałby w miejscu albo spadał ze stałą prędkością. Skoro ciężarek przyspiesza w dół, ciężar musi być większy od napięcia nici."},
-      ". Im większy moment bezwładności bloczka, tym ciężarek spada ",
-      {o:["wolniej","szybciej"], w:"Bloczek o dużym I trudniej rozkręcić. Nić musi wtedy ciągnąć ciężarek mocniej w górę, więc wypadkowa siła na ciężarek jest mniejsza i jego przyspieszenie też."},
-      "."],
-    steps:["Na ciężarek działają: ciężar m·g w dół i napięcie nici N w górę.","Napięcie nici daje moment siły, który rozkręca bloczek: M = N·R.","Ciężarek przyspiesza w dół, więc m·g > N, a a < g.","Większe I bloczka → potrzeba większego N → mniejsze a."],
-    e:"<b>Zapamiętaj:</b> ciężki bloczek „zabiera” część siły ciężkości na swój obrót. Dlatego ciężarek spada wolniej niż swobodnie." }
+ {
+  "type": "mc",
+  "topic": "Moment bezwładności",
+  "ctx": "Moment bezwładności I mówi, jak trudno zmienić ruch obrotowy bryły (rozpędzić ją albo zahamować). Dla punktu materialnego o masie m w odległości r od osi: <span class='formula'>I = m·r²</span>.",
+  "cmd": "Dokończ zdanie. Wybierz właściwą odpowiedź spośród podanych.",
+  "stem": "Moment bezwładności bryły względem danej osi zależy od",
+  "opts": [
+   "jej masy i tego, jak masa leży względem osi.",
+   "samej masy bryły, a nie od jej kształtu.",
+   "prędkości kątowej, z którą bryła się obraca.",
+   "siły, która wprawia bryłę w ruch obrotowy."
+  ],
+  "ok": 0,
+  "w": {
+   "1": "Sama masa nie wystarczy. Dwie bryły o tej samej masie mogą mieć różne momenty bezwładności, np. obręcz i krążek. W obręczy cała masa jest daleko od osi, więc jej I jest większy.",
+   "2": "Moment bezwładności to cecha samej bryły i osi, tak jak masa jest cechą ciała. Nie zmienia się od tego, czy bryła kręci się szybko, wolno czy wcale.",
+   "3": "Siła (a dokładniej moment siły) wpływa na przyspieszenie kątowe, a nie na moment bezwładności. I jest taki sam bez względu na to, jak mocno popchniesz bryłę."
+  },
+  "e": "<b>Zapamiętaj:</b> im dalej od osi leży masa, tym większy moment bezwładności. Masa daleko od osi „liczy się” bardziej, bo w <span class='formula'>I = m·r²</span> odległość jest w kwadracie."
+ },
+ {
+  "type": "pf",
+  "topic": "Obręcz i krążek",
+  "ctx": "Masz cienką obręcz (np. koło od roweru bez szprych) i pełny krążek. Mają tę samą masę i ten sam promień. Oba mogą się obracać wokół osi przechodzącej przez ich środek, prostopadłej do ich płaszczyzny.",
+  "cmd": "Oceń prawdziwość poniższych zdań. Zaznacz P, jeśli zdanie jest prawdziwe, albo F – jeśli jest fałszywe.",
+  "items": [
+   {
+    "s": "Obręcz ma większy moment bezwładności niż krążek.",
+    "v": true,
+    "e": "W obręczy cała masa jest na brzegu, w odległości R od osi. W krążku część masy jest blisko osi. Dlatego <span class='formula'>I_obręczy = mR²</span>, a <span class='formula'>I_krążka = ½mR²</span>.",
+    "w": "Masa i promień są takie same, ale różni się rozłożenie masy. W obręczy cała masa jest daleko od osi, a w krążku jest rozłożona także blisko środka. Masa daleko od osi daje większy moment bezwładności."
+   },
+   {
+    "s": "Ten sam moment siły nada obręczy mniejsze przyspieszenie kątowe niż krążkowi.",
+    "v": true,
+    "e": "<span class='formula'>ε = M / I</span>: ten sam M, większy I → mniejsze ε.",
+    "w": "II zasada dynamiki dla ruchu obrotowego: ε = M / I. Obręcz ma większy moment bezwładności, więc przy tym samym momencie siły rozpędza się wolniej. Tak jak cięższy wózek przy tej samej sile ma mniejsze przyspieszenie."
+   },
+   {
+    "s": "Moment bezwładności krążka jest taki sam względem każdej osi.",
+    "v": false,
+    "e": "Moment bezwładności zależy od wyboru osi. Krążek obracany wokół osi przy brzegu ma większe I niż obracany wokół środka.",
+    "w": "Mówimy zawsze „moment bezwładności względem osi”. Gdy przesuniesz oś, zmieniają się odległości poszczególnych kawałków masy od osi, więc zmienia się też I. Najmniejszy jest dla osi przez środek masy."
+   }
+  ]
+ },
+ {
+  "type": "fill",
+  "topic": "II zasada dynamiki ruchu obrotowego",
+  "ctx": "Koło rowerowe jest zamocowane na osi. Rozkręcasz je, działając na oponę siłą styczną (wzdłuż obwodu koła). Tarcie w osi pomijamy.",
+  "cmd": "Uzupełnij zdania. Wybierz właściwą odpowiedź w każdej luce.",
+  "parts": [
+   "Gdy dwukrotnie zwiększysz moment siły, przyspieszenie kątowe koła ",
+   {
+    "o": [
+     "wzrośnie 2 razy",
+     "nie zmieni się"
+    ],
+    "w": "Z II zasady dynamiki ruchu obrotowego ε = M / I. Moment bezwładności koła się nie zmienia, więc przyspieszenie kątowe rośnie tyle razy, ile razy rośnie moment siły."
+   },
+   ". W ruchu obrotowym moment bezwładności pełni taką rolę, jak w ruchu postępowym ",
+   {
+    "o": [
+     "masa",
+     "prędkość"
+    ],
+    "w": "Porównaj wzory: a = F / m oraz ε = M / I. Siła odpowiada momentowi siły, przyspieszenie przyspieszeniu kątowemu, a masa (miara bezwładności) momentowi bezwładności."
+   },
+   ". Gdy przestaniesz działać na koło, będzie się ono obracać ",
+   {
+    "o": [
+     "ze stałą prędkością kątową",
+     "coraz wolniej, aż się zatrzyma"
+    ],
+    "w": "Bez tarcia wypadkowy moment sił jest zerem, więc ε = 0 i ω się nie zmienia. To I zasada dynamiki dla ruchu obrotowego. Prawdziwe koło zwalnia tylko dlatego, że działa na nie moment sił tarcia i oporu powietrza."
+   },
+   "."
+  ],
+  "e": "<b>Zapamiętaj:</b> <span class='formula'>ε = M / I</span> to odpowiednik <span class='formula'>a = F / m</span>. Moment siły zmienia prędkość kątową, a moment bezwładności „opiera się” tej zmianie."
+ },
+ {
+  "type": "mc",
+  "topic": "Jednostki",
+  "ctx": "Każda wielkość w ruchu obrotowym ma swoją jednostkę w układzie SI.",
+  "cmd": "Dokończ zdanie. Wybierz właściwą odpowiedź spośród podanych.",
+  "stem": "Jednostką momentu bezwładności w układzie SI jest",
+  "opts": [
+   "kg·m²",
+   "kg·m/s",
+   "N·m",
+   "rad/s²"
+  ],
+  "ok": 0,
+  "w": {
+   "1": "kg·m/s to jednostka pędu (masa razy prędkość). Moment bezwładności to masa razy kwadrat odległości: I = m·r², więc kg·m².",
+   "2": "N·m to jednostka momentu siły (siła razy ramię). Moment bezwładności nie zawiera siły: I = m·r², więc kg·m².",
+   "3": "rad/s² to jednostka przyspieszenia kątowego ε. Moment bezwładności to masa razy kwadrat odległości: kg·m²."
+  },
+  "e": "Z <span class='formula'>I = m·r²</span>: kilogram razy metr do kwadratu.<br><b>Ściąga:</b> moment siły N·m, przyspieszenie kątowe rad/s², moment bezwładności kg·m², moment pędu kg·m²/s."
+ },
+ {
+  "type": "ab",
+  "topic": "Wyścig brył na równi",
+  "ctx": "Z tej samej wysokości puszczasz w tym samym momencie pełny walec i cienkościenną rurę. Mają tę samą masę i ten sam promień. Obie bryły toczą się bez poślizgu po tej samej równi.",
+  "cmd": "Dokończ zdanie. Wybierz odpowiedź A albo B oraz jej uzasadnienie 1., 2. albo 3.",
+  "stem": "Na dół równi pierwszy dotrze",
+  "A": [
+   "pełny walec,",
+   "cienkościenna rura,"
+  ],
+  "okA": 0,
+  "R": [
+   "ma większy moment bezwładności, więc szybciej się rozpędza.",
+   "mniejsza część jego energii idzie na obracanie się.",
+   "ma więcej masy daleko od osi, więc mocniej się toczy."
+  ],
+  "okR": 1,
+  "wA": [
+   null,
+   "Rura ma całą masę daleko od osi, więc ma większy moment bezwładności. Przy toczeniu dużą część energii musi zużyć na obracanie się, a mniej zostaje na ruch w dół równi."
+  ],
+  "wR": [
+   "Duży moment bezwładności utrudnia rozpędzanie obrotu, a nie ułatwia. Zresztą większy I ma rura, a nie walec. Porównaj: cięższy wózek przy tej samej sile rozpędza się wolniej.",
+   null,
+   "Masa daleko od osi oznacza większy moment bezwładności. To spowalnia rozpędzanie, a nie „wzmacnia” toczenie. Opis pasuje do rury, a ona przegrywa wyścig."
+  ],
+  "steps": [
+   "Obie bryły zamieniają tę samą energię potencjalną m·g·h na energię kinetyczną.",
+   "Energia kinetyczna toczenia = energia ruchu postępowego + energia obrotu.",
+   "Rura (większe I) zużywa więcej energii na obrót, więc ma mniejszą prędkość środka masy.",
+   "Walec jest szybszy na każdym odcinku i wygrywa. Masa i promień nie mają tu znaczenia, liczy się tylko kształt."
+  ],
+  "e": "Poprawnie: <b>A2</b>.<br><b>Zapamiętaj:</b> z równi najszybciej zjeżdża bryła o najmniejszym momencie bezwładności w stosunku do m·R² (kula, potem walec, potem rura)."
+ },
+ {
+  "type": "pf",
+  "topic": "Energia kinetyczna bryły",
+  "ctx": "Energia kinetyczna obrotu bryły to <span class='formula'>E = ½·I·ω²</span>. Koło samochodu toczy się po drodze bez poślizgu.",
+  "cmd": "Oceń prawdziwość poniższych zdań. Zaznacz P, jeśli zdanie jest prawdziwe, albo F – jeśli jest fałszywe.",
+  "items": [
+   {
+    "s": "Energia kinetyczna toczącego się koła to suma energii ruchu postępowego środka masy i energii obrotu wokół środka masy.",
+    "v": true,
+    "e": "<span class='formula'>E = ½·m·v² + ½·I·ω²</span>. Toczenie to ruch postępowy i obrotowy naraz.",
+    "w": "Toczące się koło jednocześnie przesuwa się do przodu i obraca. Każdy z tych ruchów ma swoją energię, więc całkowita energia kinetyczna jest ich sumą."
+   },
+   {
+    "s": "Gdy prędkość kątowa koła wzrośnie 2 razy, jego energia obrotu wzrośnie 4 razy.",
+    "v": true,
+    "e": "W <span class='formula'>½·I·ω²</span> prędkość kątowa jest w kwadracie: 2² = 4.",
+    "w": "Tak samo jak w ½·m·v² prędkość jest w kwadracie, tak w ½·I·ω² w kwadracie jest prędkość kątowa. Dwa razy szybszy obrót to cztery razy więcej energii."
+   },
+   {
+    "s": "Bryła, która obraca się w miejscu wokół nieruchomej osi, nie ma energii kinetycznej, bo jej środek masy stoi.",
+    "v": false,
+    "e": "Stoi tylko środek masy. Pozostałe punkty bryły się poruszają, więc bryła ma energię kinetyczną obrotu ½·I·ω².",
+    "w": "Kręcąca się w miejscu karuzela czy wiertło mają energię, choć ich środek masy się nie przesuwa. Spróbuj zatrzymać ręką rozpędzone koło: poczujesz tę energię. To energia ruchu obrotowego ½·I·ω²."
+   }
+  ]
+ },
+ {
+  "type": "mc",
+  "topic": "Koło zamachowe",
+  "ctx": "Koło zamachowe to ciężkie, szybko obracające się koło. Magazynuje energię jako energię obrotu, np. w niektórych autobusach i elektrowniach.",
+  "cmd": "Dokończ zdanie. Wybierz właściwą odpowiedź spośród podanych.",
+  "stem": "Żeby koło zamachowe o danej masie i prędkości kątowej zmagazynowało jak najwięcej energii, jego masa powinna być",
+  "opts": [
+   "skupiona na obrzeżu, daleko od osi.",
+   "skupiona przy osi, w środku koła.",
+   "rozłożona równo w całym kole.",
+   "rozmieszczona dowolnie, to bez znaczenia."
+  ],
+  "ok": 0,
+  "w": {
+   "1": "Masa przy osi daje mały moment bezwładności, a energia obrotu to ½·I·ω². Przy tej samej ω mniejsze I oznacza mniej energii.",
+   "2": "Równe rozłożenie (pełny krążek) daje I = ½mR². Gdy przeniesiesz masę na obrzeże (obręcz), I rośnie do mR², czyli 2 razy. Energia też rośnie 2 razy.",
+   "3": "Rozmieszczenie masy decyduje o momencie bezwładności, a od niego zależy energia ½·I·ω². Ta sama masa daleko od osi magazynuje więcej energii niż blisko osi."
+  },
+  "e": "<span class='formula'>E = ½·I·ω²</span>, a I rośnie, gdy masa jest dalej od osi.<br><b>Przykład:</b> dlatego koła zamachowe mają gruby, ciężki wieniec i cienkie szprychy."
+ },
+ {
+  "type": "fill",
+  "topic": "Ciężarek na bloczku",
+  "ctx": "Ciężarek wisi na nici nawiniętej na ciężki bloczek (krążek na osi). Puszczasz ciężarek, a nić rozwija się z bloczka bez poślizgu. Tarcie w osi pomijamy.",
+  "cmd": "Uzupełnij zdania. Wybierz właściwą odpowiedź w każdej luce.",
+  "parts": [
+   "Ciężarek spada z przyspieszeniem ",
+   {
+    "o": [
+     "mniejszym niż g",
+     "równym g"
+    ],
+    "w": "Spadek z przyspieszeniem g byłby tylko wtedy, gdyby działał sam ciężar. Tu nić ciągnie ciężarek w górę, bo musi rozkręcać bloczek. Wypadkowa siła jest mniejsza od ciężaru, więc i przyspieszenie jest mniejsze niż g."
+   },
+   ". Siła napięcia nici jest ",
+   {
+    "o": [
+     "mniejsza od ciężaru ciężarka",
+     "równa ciężarowi ciężarka"
+    ],
+    "w": "Napięcie równe ciężarowi dałoby wypadkową zero i ciężarek wisiałby w miejscu albo spadał ze stałą prędkością. Skoro ciężarek przyspiesza w dół, ciężar musi być większy od napięcia nici."
+   },
+   ". Im większy moment bezwładności bloczka, tym ciężarek spada ",
+   {
+    "o": [
+     "wolniej",
+     "szybciej"
+    ],
+    "w": "Bloczek o dużym I trudniej rozkręcić. Nić musi wtedy ciągnąć ciężarek mocniej w górę, więc wypadkowa siła na ciężarek jest mniejsza i jego przyspieszenie też."
+   },
+   "."
+  ],
+  "steps": [
+   "Na ciężarek działają: ciężar m·g w dół i napięcie nici N w górę.",
+   "Napięcie nici daje moment siły, który rozkręca bloczek: M = N·R.",
+   "Ciężarek przyspiesza w dół, więc m·g > N, a a < g.",
+   "Większe I bloczka → potrzeba większego N → mniejsze a."
+  ],
+  "e": "<b>Zapamiętaj:</b> ciężki bloczek „zabiera” część siły ciężkości na swój obrót. Dlatego ciężarek spada wolniej niż swobodnie."
+ }
 ];
 
 

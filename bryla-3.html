@@ -183,100 +183,220 @@ th{font-size:13px;color:var(--muted);font-weight:600}
 <script>
 const QUIZ = "Bryła sztywna 3";
 const T = [
-  { type:"mc", topic:"Moment pędu bryły",
-    ctx:"Moment pędu L to „pęd ruchu obrotowego”. Mówi, jak trudno zatrzymać obracające się ciało.",
-    cmd:"Dokończ zdanie. Wybierz właściwą odpowiedź spośród podanych.",
-    stem:"Moment pędu bryły obracającej się wokół stałej osi jest równy",
-    opts:["iloczynowi momentu bezwładności i prędkości kątowej.","iloczynowi masy bryły i jej prędkości kątowej.","iloczynowi momentu siły i ramienia tej siły.","iloczynowi masy i prędkości środka masy bryły."], ok:0,
-    w:{ 1:"Masa nie wystarczy, liczy się też rozłożenie masy względem osi. Dlatego we wzorze jest moment bezwładności, a nie masa: L = I·ω.",
-        2:"Moment siły to już iloczyn siły i ramienia (M = r·F). Mnożenie go jeszcze raz przez ramię nie daje żadnej znanej wielkości. Moment pędu to L = I·ω.",
-        3:"Masa razy prędkość środka masy to zwykły pęd p = m·v. Opisuje ruch postępowy. Bryła obracająca się w miejscu ma pęd zero, ale moment pędu różny od zera: L = I·ω." },
-    e:"<span class='formula'>L = I·ω</span>, tak jak <span class='formula'>p = m·v</span>.<br><b>Ściąga:</b> masa ↔ moment bezwładności, prędkość ↔ prędkość kątowa, pęd ↔ moment pędu. Jednostka L: kg·m²/s." },
-
-  { type:"pf", topic:"Piruet łyżwiarki",
-    ctx:"Łyżwiarka kręci się w piruecie z rozłożonymi rękami. Potem przyciąga ręce do tułowia. Tarcie łyżew o lód pomijamy.",
-    cmd:"Oceń prawdziwość poniższych zdań. Zaznacz P, jeśli zdanie jest prawdziwe, albo F – jeśli jest fałszywe.",
-    items:[
-      { s:"Po przyciągnięciu rąk moment bezwładności łyżwiarki maleje.", v:true,
-        e:"Ręce są teraz bliżej osi obrotu, a masa bliżej osi daje mniejszy moment bezwładności.",
-        w:"Moment bezwładności zależy od tego, jak daleko od osi leży masa. Przyciągając ręce, łyżwiarka przenosi ich masę bliżej osi, więc jej I maleje." },
-      { s:"Po przyciągnięciu rąk łyżwiarka kręci się szybciej.", v:true,
-        e:"<span class='formula'>L = I·ω = const</span>: gdy I maleje, ω musi wzrosnąć.",
-        w:"Nic z zewnątrz nie działa na łyżwiarkę momentem siły, więc jej moment pędu L = I·ω się nie zmienia. Skoro I zmalało, prędkość kątowa ω musi wzrosnąć, żeby iloczyn został taki sam." },
-      { s:"Po przyciągnięciu rąk moment pędu łyżwiarki rośnie, bo kręci się ona szybciej.", v:false,
-        e:"Moment pędu jest stały. Rośnie ω, ale maleje I, a iloczyn I·ω się nie zmienia.",
-        w:"Szybszy obrót to nie to samo co większy moment pędu. L = I·ω: ω rośnie, ale I maleje dokładnie tyle samo razy. Moment pędu mógłby się zmienić tylko pod działaniem zewnętrznego momentu siły." }
-    ]},
-
-  { type:"fill", topic:"Zasada zachowania momentu pędu",
-    ctx:"Zasada zachowania momentu pędu dotyczy układu ciał, np. łyżwiarki, koła rowerowego czy planety krążącej wokół Słońca.",
-    cmd:"Uzupełnij zdania. Wybierz właściwą odpowiedź w każdej luce.",
-    parts:["Moment pędu układu jest stały, gdy wypadkowy moment sił zewnętrznych jest ",
-      {o:["równy zeru","stały, ale różny od zera"], w:"Stały moment siły różny od zera zmienia moment pędu w równym tempie: ΔL = M·Δt. Tak jak stała siła zmienia pęd. Moment pędu jest zachowany tylko wtedy, gdy wypadkowy moment sił zewnętrznych wynosi zero."},
-      ". Siły, którymi części układu działają na siebie nawzajem, moment pędu całego układu ",
-      {o:["nie zmieniają","zwiększają"], w:"To siły wewnętrzne. Z III zasady dynamiki występują parami, więc ich momenty się znoszą. Mogą przenosić moment pędu między częściami układu, ale nie zmieniają sumy."},
-      ". Moment pędu jest wielkością ",
-      {o:["wektorową","skalarną"], w:"Moment pędu ma kierunek, który wskazuje oś obrotu, i zwrot, który mówi, w którą stronę ciało się kręci. Dlatego obracające się koło „trzyma” swoją oś, np. w żyroskopie albo w jadącym rowerze."},
-      "."],
-    e:"<b>Zapamiętaj:</b> zasada zachowania momentu pędu działa tak jak zasada zachowania pędu. Siła ↔ moment siły, pęd ↔ moment pędu." },
-
-  { type:"mc", topic:"Krzesło obrotowe i koło",
-    ctx:"Siedzisz na nieruchomym krześle obrotowym (tarcie w krześle pomijamy). Trzymasz koło rowerowe z osią pionową. Koło kręci się zgodnie z ruchem wskazówek zegara, gdy patrzysz z góry. Hamujesz koło ręką aż do zatrzymania.",
-    cmd:"Dokończ zdanie. Wybierz właściwą odpowiedź spośród podanych.",
-    stem:"Gdy koło się zatrzyma, krzesło razem z Tobą",
-    opts:["obraca się zgodnie z ruchem wskazówek zegara.","obraca się przeciwnie do ruchu wskazówek zegara.","stoi, bo nie odpychasz się od podłogi.","obraca się, tylko jeśli koło kręciło się szybko."], ok:0,
-    w:{ 1:"Ręka działa na koło, a koło na rękę (III zasada dynamiki). Hamując koło, sam dostajesz moment siły w tę stronę, w którą koło się kręciło. Moment pędu przechodzi z koła na Ciebie i ma ten sam zwrot.",
-        2:"Na układ Ty + krzesło + koło nie działa żaden zewnętrzny moment siły. Jego moment pędu musi zostać taki sam jak na początku. Na początku miało go koło, więc po zatrzymaniu koła ten moment pędu ma krzesło z Tobą.",
-        3:"Zasada zachowania obowiązuje bez względu na szybkość koła. Przy wolnym kole krzesło też ruszy, tylko wolniej. Prędkość krzesła zależy od tego, ile momentu pędu miało koło." },
-    steps:["Układ: Ty + krzesło + koło. Brak zewnętrznego momentu siły, więc L układu jest stałe.","Na początku: L ma tylko koło, zgodnie z ruchem wskazówek zegara.","Na końcu koło stoi, więc cały moment pędu muszą mieć Ty i krzesło, z tym samym zwrotem.","Ty masz duży moment bezwładności, więc obracasz się wolniej niż kręciło się koło."],
-    e:"<b>Zapamiętaj:</b> moment pędu nie znika, tylko przechodzi z jednej części układu do drugiej. To klasyczne doświadczenie z podstawy programowej." },
-
-  { type:"ab", topic:"Zapadająca się gwiazda",
-    ctx:"Na końcu życia rdzeń masywnej gwiazdy zapada się. Jego promień maleje z tysięcy kilometrów do ok. 10 km, a masa zostaje prawie taka sama. Powstaje gwiazda neutronowa.",
-    cmd:"Dokończ zdanie. Wybierz odpowiedź A albo B oraz jej uzasadnienie 1., 2. albo 3.",
-    stem:"Podczas zapadania się rdzeń obraca się",
-    A:["coraz szybciej,","coraz wolniej,"], okA:0,
-    R:["jego moment pędu jest zachowany, a moment bezwładności maleje.","rośnie jego masa, a więc rośnie też jego moment pędu.","jego moment bezwładności rośnie, bo materia staje się gęstsza."], okR:0,
-    wA:[null,"Wolniejszy obrót oznaczałby, że moment pędu ginie. Nic z zewnątrz nie hamuje rdzenia, więc L = I·ω zostaje stałe. Masa przesuwa się bliżej osi, I maleje, więc ω musi rosnąć."],
-    wR:[null,"Masa rdzenia prawie się nie zmienia, a moment pędu i tak nie może rosnąć bez zewnętrznego momentu siły. Szybszy obrót to skutek mniejszego momentu bezwładności, a nie większego L.","Gęstość nie decyduje o momencie bezwładności, liczy się odległość masy od osi. Gdy promień maleje, masa jest bliżej osi, więc I maleje, a nie rośnie."],
-    e:"Poprawnie: <b>A1</b>. To ten sam efekt co w piruecie łyżwiarki, tylko ogromny: gwiazdy neutronowe obracają się nawet setki razy na sekundę.<br><b>Zapamiętaj:</b> I maleje → ω rośnie, bo <span class='formula'>I·ω = const</span>." },
-
-  { type:"pf", topic:"Moment pędu punktu materialnego",
-    ctx:"Kulka na nitce krąży po okręgu na gładkim stole. Nitka przechodzi przez mały otworek w środku stołu. Powoli ciągniesz nitkę w dół, więc promień okręgu maleje. Moment pędu punktu materialnego: <span class='formula'>L = m·v·r</span> (gdy prędkość jest prostopadła do promienia).",
-    cmd:"Oceń prawdziwość poniższych zdań. Zaznacz P, jeśli zdanie jest prawdziwe, albo F – jeśli jest fałszywe.",
-    items:[
-      { s:"Moment pędu kulki względem otworka się nie zmienia.", v:true,
-        e:"Jedyna siła w poziomie (napięcie nitki) jest skierowana do otworka, więc ma względem niego moment równy zeru.",
-        w:"Moment pędu zmienia się tylko pod działaniem momentu siły. Nitka ciągnie kulkę dokładnie w stronę otworka, więc jej ramię względem otworka jest zerem. Moment siły = 0, więc L = const." },
-      { s:"Po skróceniu nitki kulka porusza się szybciej.", v:true,
-        e:"<span class='formula'>m·v·r = const</span>: gdy r maleje, v rośnie.",
-        w:"Moment pędu m·v·r jest stały. Masa się nie zmienia, promień maleje, więc prędkość musi wzrosnąć. To samo widać u łyżwiarki, która przyciąga ręce." },
-      { s:"Siła napięcia nitki ma względem otworka moment siły różny od zera.", v:false,
-        e:"Kierunek siły przechodzi przez otworek, więc jej ramię i moment są równe zeru.",
-        w:"Ramię siły to odległość od osi do linii działania siły. Nitka ciągnie kulkę prosto do otworka, więc linia działania siły przechodzi przez oś. Ramię = 0, więc moment siły = 0." }
-    ]},
-
-  { type:"mc", topic:"Śmigłowiec",
-    ctx:"Silnik śmigłowca obraca duży wirnik nad kabiną. Na ogonie śmigłowiec ma małe, pionowe śmigło.",
-    cmd:"Dokończ zdanie. Wybierz właściwą odpowiedź spośród podanych.",
-    stem:"Bez śmigła ogonowego kadłub śmigłowca",
-    opts:["obracałby się w stronę przeciwną niż wirnik.","obracałby się w tę samą stronę co wirnik.","nie mógłby wcale wznieść się w powietrze.","stałby w miejscu, nie obracałby się wcale."], ok:0,
-    w:{ 1:"Silnik obraca wirnik, a wirnik działa na silnik (i kadłub) momentem siły o przeciwnym zwrocie. To III zasada dynamiki w ruchu obrotowym. Dlatego kadłub kręciłby się w przeciwną stronę.",
-        2:"Siłę nośną daje wirnik główny i działa ona także bez śmigła ogonowego. Problem nie jest w unoszeniu się, ale w tym, że kadłub zacząłby się kręcić.",
-        3:"Na początku śmigłowiec się nie obraca, więc jego moment pędu to zero. Gdy wirnik się rozkręca, ta suma musi zostać zerem, więc kadłub nie może stać. Musi obracać się w przeciwną stronę niż wirnik." },
-    e:"Na początku moment pędu śmigłowca to zero. Gdy wirnik kręci się w jedną stronę, kadłub „chce” kręcić się w drugą, żeby suma została zerem. Śmigło ogonowe daje moment siły, który to równoważy.<br><b>Przykład:</b> śmigłowce z dwoma wirnikami kręcącymi się w przeciwne strony nie potrzebują śmigła ogonowego." },
-
-  { type:"fill", topic:"Salto skoczka do wody",
-    ctx:"Skoczek do wody odbija się od trampoliny i obraca się w powietrzu. W czasie lotu podciąga kolana do klatki piersiowej (pozycja skulona). Opór powietrza pomijamy.",
-    cmd:"Uzupełnij zdania. Wybierz właściwą odpowiedź w każdej luce.",
-    parts:["W pozycji skulonej skoczek obraca się ",
-      {o:["szybciej","wolniej"], w:"Skulenie przenosi masę bliżej osi obrotu, więc moment bezwładności maleje. Moment pędu I·ω jest stały, więc ω musi wzrosnąć. To ten sam efekt co u łyżwiarki."},
-      ". Jego moment pędu w czasie lotu ",
-      {o:["nie zmienia się","rośnie"], w:"Szybszy obrót wynika z mniejszego momentu bezwładności, a nie z większego momentu pędu. W powietrzu nic nie działa na skoczka momentem siły względem jego środka masy, więc L jest stałe."},
-      ". Siła ciężkości nie zmienia jego momentu pędu względem środka masy, bo jest przyłożona ",
-      {o:["w środku masy","na końcach ciała"], w:"Siła ciężkości działa na całe ciało, ale jej wypadkowa jest przyłożona w środku masy. Względem środka masy ma więc ramię zero i moment siły zero. Gdyby była przyłożona na końcach ciała, mogłaby skoczka obracać."},
-      "."],
-    e:"<b>Zapamiętaj:</b> moment pędu skoczek dostaje przy odbiciu od trampoliny. W powietrzu może tylko zmieniać prędkość obrotu, zmieniając kształt ciała (I), ale nie może zmienić L." }
+ {
+  "type": "mc",
+  "topic": "Moment pędu bryły",
+  "ctx": "Moment pędu L to „pęd ruchu obrotowego”. Mówi, jak trudno zatrzymać obracające się ciało.",
+  "cmd": "Dokończ zdanie. Wybierz właściwą odpowiedź spośród podanych.",
+  "stem": "Moment pędu bryły obracającej się wokół stałej osi jest równy",
+  "opts": [
+   "iloczynowi momentu bezwładności i prędkości kątowej.",
+   "iloczynowi masy bryły i jej prędkości kątowej.",
+   "iloczynowi momentu siły i ramienia tej siły.",
+   "iloczynowi masy i prędkości środka masy bryły."
+  ],
+  "ok": 0,
+  "w": {
+   "1": "Masa nie wystarczy, liczy się też rozłożenie masy względem osi. Dlatego we wzorze jest moment bezwładności, a nie masa: L = I·ω.",
+   "2": "Moment siły to już iloczyn siły i ramienia (M = r·F). Mnożenie go jeszcze raz przez ramię nie daje żadnej znanej wielkości. Moment pędu to L = I·ω.",
+   "3": "Masa razy prędkość środka masy to zwykły pęd p = m·v. Opisuje ruch postępowy. Bryła obracająca się w miejscu ma pęd zero, ale moment pędu różny od zera: L = I·ω."
+  },
+  "e": "<span class='formula'>L = I·ω</span>, tak jak <span class='formula'>p = m·v</span>.<br><b>Ściąga:</b> masa ↔ moment bezwładności, prędkość ↔ prędkość kątowa, pęd ↔ moment pędu. Jednostka L: kg·m²/s."
+ },
+ {
+  "type": "pf",
+  "topic": "Piruet łyżwiarki",
+  "ctx": "Łyżwiarka kręci się w piruecie z rozłożonymi rękami. Potem przyciąga ręce do tułowia. Tarcie łyżew o lód pomijamy.",
+  "cmd": "Oceń prawdziwość poniższych zdań. Zaznacz P, jeśli zdanie jest prawdziwe, albo F – jeśli jest fałszywe.",
+  "items": [
+   {
+    "s": "Po przyciągnięciu rąk moment bezwładności łyżwiarki maleje.",
+    "v": true,
+    "e": "Ręce są teraz bliżej osi obrotu, a masa bliżej osi daje mniejszy moment bezwładności.",
+    "w": "Moment bezwładności zależy od tego, jak daleko od osi leży masa. Przyciągając ręce, łyżwiarka przenosi ich masę bliżej osi, więc jej I maleje."
+   },
+   {
+    "s": "Po przyciągnięciu rąk łyżwiarka kręci się szybciej.",
+    "v": true,
+    "e": "<span class='formula'>L = I·ω = const</span>: gdy I maleje, ω musi wzrosnąć.",
+    "w": "Nic z zewnątrz nie działa na łyżwiarkę momentem siły, więc jej moment pędu L = I·ω się nie zmienia. Skoro I zmalało, prędkość kątowa ω musi wzrosnąć, żeby iloczyn został taki sam."
+   },
+   {
+    "s": "Po przyciągnięciu rąk moment pędu łyżwiarki rośnie, bo kręci się ona szybciej.",
+    "v": false,
+    "e": "Moment pędu jest stały. Rośnie ω, ale maleje I, a iloczyn I·ω się nie zmienia.",
+    "w": "Szybszy obrót to nie to samo co większy moment pędu. L = I·ω: ω rośnie, ale I maleje dokładnie tyle samo razy. Moment pędu mógłby się zmienić tylko pod działaniem zewnętrznego momentu siły."
+   }
+  ]
+ },
+ {
+  "type": "fill",
+  "topic": "Zasada zachowania momentu pędu",
+  "ctx": "Zasada zachowania momentu pędu dotyczy układu ciał, np. łyżwiarki, koła rowerowego czy planety krążącej wokół Słońca.",
+  "cmd": "Uzupełnij zdania. Wybierz właściwą odpowiedź w każdej luce.",
+  "parts": [
+   "Moment pędu układu jest stały, gdy wypadkowy moment sił zewnętrznych jest ",
+   {
+    "o": [
+     "równy zeru",
+     "stały, ale niezerowy"
+    ],
+    "w": "Stały moment siły różny od zera zmienia moment pędu w równym tempie: ΔL = M·Δt. Tak jak stała siła zmienia pęd. Moment pędu jest zachowany tylko wtedy, gdy wypadkowy moment sił zewnętrznych wynosi zero."
+   },
+   ". Siły, którymi części układu działają na siebie nawzajem, moment pędu całego układu ",
+   {
+    "o": [
+     "nie zmieniają",
+     "zwiększają"
+    ],
+    "w": "To siły wewnętrzne. Z III zasady dynamiki występują parami, więc ich momenty się znoszą. Mogą przenosić moment pędu między częściami układu, ale nie zmieniają sumy."
+   },
+   ". Moment pędu jest wielkością ",
+   {
+    "o": [
+     "wektorową",
+     "skalarną"
+    ],
+    "w": "Moment pędu ma kierunek, który wskazuje oś obrotu, i zwrot, który mówi, w którą stronę ciało się kręci. Dlatego obracające się koło „trzyma” swoją oś, np. w żyroskopie albo w jadącym rowerze."
+   },
+   "."
+  ],
+  "e": "<b>Zapamiętaj:</b> zasada zachowania momentu pędu działa tak jak zasada zachowania pędu. Siła ↔ moment siły, pęd ↔ moment pędu."
+ },
+ {
+  "type": "mc",
+  "topic": "Krzesło obrotowe i koło",
+  "ctx": "Siedzisz na nieruchomym krześle obrotowym (tarcie w krześle pomijamy). Trzymasz koło rowerowe z osią pionową. Koło kręci się zgodnie z ruchem wskazówek zegara, gdy patrzysz z góry. Hamujesz koło ręką aż do zatrzymania.",
+  "cmd": "Dokończ zdanie. Wybierz właściwą odpowiedź spośród podanych.",
+  "stem": "Gdy koło się zatrzyma, krzesło razem z Tobą",
+  "opts": [
+   "obraca się zgodnie z ruchem wskazówek zegara.",
+   "obraca się przeciwnie do ruchu wskazówek zegara.",
+   "stoi, bo nie odpychasz się od podłogi.",
+   "obraca się, tylko jeśli koło kręciło się szybko."
+  ],
+  "ok": 0,
+  "w": {
+   "1": "Ręka działa na koło, a koło na rękę (III zasada dynamiki). Hamując koło, sam dostajesz moment siły w tę stronę, w którą koło się kręciło. Moment pędu przechodzi z koła na Ciebie i ma ten sam zwrot.",
+   "2": "Na układ Ty + krzesło + koło nie działa żaden zewnętrzny moment siły. Jego moment pędu musi zostać taki sam jak na początku. Na początku miało go koło, więc po zatrzymaniu koła ten moment pędu ma krzesło z Tobą.",
+   "3": "Zasada zachowania obowiązuje bez względu na szybkość koła. Przy wolnym kole krzesło też ruszy, tylko wolniej. Prędkość krzesła zależy od tego, ile momentu pędu miało koło."
+  },
+  "steps": [
+   "Układ: Ty + krzesło + koło. Brak zewnętrznego momentu siły, więc L układu jest stałe.",
+   "Na początku: L ma tylko koło, zgodnie z ruchem wskazówek zegara.",
+   "Na końcu koło stoi, więc cały moment pędu muszą mieć Ty i krzesło, z tym samym zwrotem.",
+   "Ty masz duży moment bezwładności, więc obracasz się wolniej niż kręciło się koło."
+  ],
+  "e": "<b>Zapamiętaj:</b> moment pędu nie znika, tylko przechodzi z jednej części układu do drugiej. To klasyczne doświadczenie z podstawy programowej."
+ },
+ {
+  "type": "ab",
+  "topic": "Zapadająca się gwiazda",
+  "ctx": "Na końcu życia rdzeń masywnej gwiazdy zapada się. Jego promień maleje z tysięcy kilometrów do ok. 10 km, a masa zostaje prawie taka sama. Powstaje gwiazda neutronowa.",
+  "cmd": "Dokończ zdanie. Wybierz odpowiedź A albo B oraz jej uzasadnienie 1., 2. albo 3.",
+  "stem": "Podczas zapadania się rdzeń obraca się",
+  "A": [
+   "coraz wolniej,",
+   "coraz szybciej,"
+  ],
+  "okA": 1,
+  "R": [
+   "jego moment pędu jest zachowany, a moment bezwładności maleje.",
+   "rośnie jego masa, a więc rośnie też jego moment pędu.",
+   "jego moment bezwładności rośnie, bo materia staje się gęstsza."
+  ],
+  "okR": 0,
+  "wA": [
+   "Wolniejszy obrót oznaczałby, że moment pędu ginie. Nic z zewnątrz nie hamuje rdzenia, więc L = I·ω zostaje stałe. Masa przesuwa się bliżej osi, I maleje, więc ω musi rosnąć.",
+   null
+  ],
+  "wR": [
+   null,
+   "Masa rdzenia prawie się nie zmienia, a moment pędu i tak nie może rosnąć bez zewnętrznego momentu siły. Szybszy obrót to skutek mniejszego momentu bezwładności, a nie większego L.",
+   "Gęstość nie decyduje o momencie bezwładności, liczy się odległość masy od osi. Gdy promień maleje, masa jest bliżej osi, więc I maleje, a nie rośnie."
+  ],
+  "e": "Poprawnie: <b>B1</b>. To ten sam efekt co w piruecie łyżwiarki, tylko ogromny: gwiazdy neutronowe obracają się nawet setki razy na sekundę.<br><b>Zapamiętaj:</b> I maleje → ω rośnie, bo <span class='formula'>I·ω = const</span>."
+ },
+ {
+  "type": "pf",
+  "topic": "Moment pędu punktu materialnego",
+  "ctx": "Kulka na nitce krąży po okręgu na gładkim stole. Nitka przechodzi przez mały otworek w środku stołu. Powoli ciągniesz nitkę w dół, więc promień okręgu maleje. Moment pędu punktu materialnego: <span class='formula'>L = m·v·r</span> (gdy prędkość jest prostopadła do promienia).",
+  "cmd": "Oceń prawdziwość poniższych zdań. Zaznacz P, jeśli zdanie jest prawdziwe, albo F – jeśli jest fałszywe.",
+  "items": [
+   {
+    "s": "Moment pędu kulki względem otworka się nie zmienia.",
+    "v": true,
+    "e": "Jedyna siła w poziomie (napięcie nitki) jest skierowana do otworka, więc ma względem niego moment równy zeru.",
+    "w": "Moment pędu zmienia się tylko pod działaniem momentu siły. Nitka ciągnie kulkę dokładnie w stronę otworka, więc jej ramię względem otworka jest zerem. Moment siły = 0, więc L = const."
+   },
+   {
+    "s": "Po skróceniu nitki kulka porusza się szybciej.",
+    "v": true,
+    "e": "<span class='formula'>m·v·r = const</span>: gdy r maleje, v rośnie.",
+    "w": "Moment pędu m·v·r jest stały. Masa się nie zmienia, promień maleje, więc prędkość musi wzrosnąć. To samo widać u łyżwiarki, która przyciąga ręce."
+   },
+   {
+    "s": "Siła napięcia nitki ma względem otworka moment siły różny od zera.",
+    "v": false,
+    "e": "Kierunek siły przechodzi przez otworek, więc jej ramię i moment są równe zeru.",
+    "w": "Ramię siły to odległość od osi do linii działania siły. Nitka ciągnie kulkę prosto do otworka, więc linia działania siły przechodzi przez oś. Ramię = 0, więc moment siły = 0."
+   }
+  ]
+ },
+ {
+  "type": "mc",
+  "topic": "Śmigłowiec",
+  "ctx": "Silnik śmigłowca obraca duży wirnik nad kabiną. Na ogonie śmigłowiec ma małe, pionowe śmigło.",
+  "cmd": "Dokończ zdanie. Wybierz właściwą odpowiedź spośród podanych.",
+  "stem": "Bez śmigła ogonowego kadłub śmigłowca",
+  "opts": [
+   "obracałby się w stronę przeciwną niż wirnik.",
+   "obracałby się w tę samą stronę co wirnik.",
+   "nie mógłby wcale wznieść się w powietrze.",
+   "stałby w miejscu, nie obracałby się wcale."
+  ],
+  "ok": 0,
+  "w": {
+   "1": "Silnik obraca wirnik, a wirnik działa na silnik (i kadłub) momentem siły o przeciwnym zwrocie. To III zasada dynamiki w ruchu obrotowym. Dlatego kadłub kręciłby się w przeciwną stronę.",
+   "2": "Siłę nośną daje wirnik główny i działa ona także bez śmigła ogonowego. Problem nie jest w unoszeniu się, ale w tym, że kadłub zacząłby się kręcić.",
+   "3": "Na początku śmigłowiec się nie obraca, więc jego moment pędu to zero. Gdy wirnik się rozkręca, ta suma musi zostać zerem, więc kadłub nie może stać. Musi obracać się w przeciwną stronę niż wirnik."
+  },
+  "e": "Na początku moment pędu śmigłowca to zero. Gdy wirnik kręci się w jedną stronę, kadłub „chce” kręcić się w drugą, żeby suma została zerem. Śmigło ogonowe daje moment siły, który to równoważy.<br><b>Przykład:</b> śmigłowce z dwoma wirnikami kręcącymi się w przeciwne strony nie potrzebują śmigła ogonowego."
+ },
+ {
+  "type": "fill",
+  "topic": "Salto skoczka do wody",
+  "ctx": "Skoczek do wody odbija się od trampoliny i obraca się w powietrzu. W czasie lotu podciąga kolana do klatki piersiowej (pozycja skulona). Opór powietrza pomijamy.",
+  "cmd": "Uzupełnij zdania. Wybierz właściwą odpowiedź w każdej luce.",
+  "parts": [
+   "W pozycji skulonej skoczek obraca się ",
+   {
+    "o": [
+     "szybciej",
+     "wolniej"
+    ],
+    "w": "Skulenie przenosi masę bliżej osi obrotu, więc moment bezwładności maleje. Moment pędu I·ω jest stały, więc ω musi wzrosnąć. To ten sam efekt co u łyżwiarki."
+   },
+   ". Jego moment pędu w czasie lotu ",
+   {
+    "o": [
+     "nie zmienia się",
+     "rośnie"
+    ],
+    "w": "Szybszy obrót wynika z mniejszego momentu bezwładności, a nie z większego momentu pędu. W powietrzu nic nie działa na skoczka momentem siły względem jego środka masy, więc L jest stałe."
+   },
+   ". Siła ciężkości nie zmienia jego momentu pędu względem środka masy, bo jest przyłożona ",
+   {
+    "o": [
+     "w środku masy",
+     "na końcach ciała"
+    ],
+    "w": "Siła ciężkości działa na całe ciało, ale jej wypadkowa jest przyłożona w środku masy. Względem środka masy ma więc ramię zero i moment siły zero. Gdyby była przyłożona na końcach ciała, mogłaby skoczka obracać."
+   },
+   "."
+  ],
+  "e": "<b>Zapamiętaj:</b> moment pędu skoczek dostaje przy odbiciu od trampoliny. W powietrzu może tylko zmieniać prędkość obrotu, zmieniając kształt ciała (I), ale nie może zmienić L."
+ }
 ];
 
 

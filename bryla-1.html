@@ -183,101 +183,224 @@ th{font-size:13px;color:var(--muted);font-weight:600}
 <script>
 const QUIZ = "Bryła sztywna 1";
 const T = [
-  { type:"mc", topic:"Środek masy",
-    ctx:"Młotek ma drewniany trzonek i ciężką, metalową głowicę. Środek masy to punkt, w którym można myśleć, że skupiona jest cała masa ciała.",
-    cmd:"Dokończ zdanie. Wybierz właściwą odpowiedź spośród podanych.",
-    stem:"Środek masy młotka leży",
-    opts:["bliżej ciężkiej, metalowej głowicy.","dokładnie w połowie długości trzonka.","bliżej lekkiego końca trzonka.","tam, gdzie młotek jest najszerszy."], ok:0,
-    w:{ 1:"Połowa długości to środek geometryczny. Środek masy pokrywa się z nim tylko wtedy, gdy masa jest rozłożona równo. W młotku większość masy jest w głowicy, więc środek masy „przesuwa się” w jej stronę.",
-        2:"Jest odwrotnie. Środek masy przesuwa się w stronę większej masy, a nie mniejszej. Gdybyś podparł młotek bliżej lekkiego końca, głowica przeważyłaby i młotek by spadł.",
-        3:"Szerokość nie decyduje o położeniu środka masy, liczy się rozłożenie masy. Głowica jest szeroka i ciężka, ale środek masy leży zwykle na trzonku tuż przy niej, a nie w najszerszym miejscu." },
-    e:"Środek masy leży bliżej tej części ciała, w której jest więcej masy.<br><b>Sprawdź sam:</b> połóż młotek na palcu. Równowaga będzie tuż przy głowicy, a nie w połowie trzonka." },
-
-  { type:"pf", topic:"Moment siły",
-    ctx:"Otwierasz drzwi, pchając je prostopadle do ich powierzchni. Moment siły to iloczyn siły i jej ramienia (odległości od osi obrotu, mierzonej prostopadle do kierunku siły): <span class='formula'>M = r·F</span>.",
-    cmd:"Oceń prawdziwość poniższych zdań. Zaznacz P, jeśli zdanie jest prawdziwe, albo F – jeśli jest fałszywe.",
-    items:[
-      { s:"Gdy pchasz drzwi blisko zawiasów, potrzebujesz większej siły niż przy klamce, żeby uzyskać ten sam moment siły.", v:true,
-        e:"Przy zawiasach ramię r jest małe, więc żeby iloczyn r·F był taki sam, F musi być większa.",
-        w:"Moment siły M = r·F. Przy zawiasach ramię jest krótkie. Żeby dostać ten sam moment, musisz pchać mocniej. Dlatego klamkę montuje się jak najdalej od zawiasów." },
-      { s:"Siła skierowana dokładnie w stronę zawiasów, wzdłuż skrzydła drzwi, nie obraca drzwi.", v:true,
-        e:"Kierunek takiej siły przechodzi przez oś obrotu, więc jej ramię jest równe zeru i M = 0.",
-        w:"Ramię siły to odległość od osi do linii, wzdłuż której działa siła. Gdy pchasz w stronę zawiasów, ta linia przechodzi przez oś. Ramię = 0, więc moment = 0 i drzwi się nie ruszą, choćbyś pchał bardzo mocno." },
-      { s:"Moment siły ma taką samą jednostkę jak praca, więc podajemy go w dżulach.", v:false,
-        e:"Jednostką momentu siły jest niuton razy metr: N·m. Nie zapisujemy jej jako J.",
-        w:"Moment siły i praca mają ten sam iloczyn jednostek (N·m), ale to różne wielkości. Moment siły to wektor i podajemy go w N·m. Dżul jest zarezerwowany dla pracy i energii." }
-    ]},
-
-  { type:"fill", topic:"Równowaga na huśtawce",
-    ctx:"Tata i jego mała córka siedzą na huśtawce-ważce (desce podpartej w środku). Tata jest dużo cięższy od córki. Huśtawka jest w równowadze, deska jest pozioma i się nie rusza.",
-    cmd:"Uzupełnij zdania. Wybierz właściwą odpowiedź w każdej luce.",
-    parts:["Córka siedzi ",
-      {o:["dalej od osi","bliżej osi"], w:"Lżejsza osoba ma mniejszy ciężar, więc żeby dać taki sam moment siły (M = r·F), potrzebuje dłuższego ramienia. Gdyby córka usiadła bliżej osi niż tata, jego strona by opadła."},
-      " niż tata. Momenty sił ciężkości obu osób względem osi mają ",
-      {o:["równe wartości i przeciwne zwroty","równe wartości i te same zwroty"], w:"Gdyby oba momenty obracały deskę w tę samą stronę, dodawałyby się i huśtawka zaczęłaby się obracać. Równowaga jest wtedy, gdy moment taty (obraca w jedną stronę) jest zrównoważony przez moment córki (obraca w drugą stronę)."},
-      ". Podpora w środku działa na deskę siłą ",
-      {o:["równą sumie ciężarów osób i deski","równą zeru, bo deska się nie rusza"], w:"„Deska się nie rusza” oznacza, że WYPADKOWA sił jest zerem, a nie że każda siła jest zerem. Ciężary taty, córki i deski ciągną w dół, więc podpora musi pchać w górę siłą równą ich sumie. Inaczej deska spadłaby razem z nimi."},
-      "."],
-    steps:["Warunek 1 (siły): suma sił = 0, więc podpora pcha w górę tak mocno, jak razem ciągną w dół wszystkie ciężary.","Warunek 2 (momenty): moment taty = moment córki, czyli r_taty · F_taty = r_córki · F_córki.","Mniejszy ciężar córki trzeba „nadrobić” dłuższym ramieniem."],
-    e:"<b>Zapamiętaj:</b> bryła jest w równowadze, gdy spełnione są OBA warunki: wypadkowa sił = 0 i wypadkowy moment sił = 0." },
-
-  { type:"mc", topic:"Warunki równowagi",
-    ctx:"Kierowca obraca kierownicę, ciągnąc ją jedną ręką w górę, a drugą w dół, z siłami o tej samej wartości. Taki układ dwóch sił to para sił.",
-    cmd:"Dokończ zdanie. Wybierz właściwą odpowiedź spośród podanych.",
-    stem:"Bryła sztywna, która stoi w miejscu, pozostanie w spoczynku, gdy",
-    opts:["wypadkowa sił i wypadkowy moment sił są równe zeru.","wypadkowa wszystkich sił działających na nią jest równa zeru.","wypadkowy moment sił względem jej osi jest równy zeru.","wszystkie siły są przyłożone w tym samym punkcie bryły."], ok:0,
-    w:{ 1:"Spójrz na kierownicę: dwie siły o równych wartościach i przeciwnych zwrotach dają wypadkową 0, a kierownica i tak się obraca. Zerowa wypadkowa sił chroni tylko przed ruchem postępowym, a nie przed obrotem.",
-        2:"Zerowy moment sił chroni przed obrotem, ale nie przed przesunięciem. Jeśli wypadkowa sił nie jest zerem, bryła ruszy z miejsca, choć się nie obróci. Potrzebne są oba warunki naraz.",
-        3:"Siły przyłożone w jednym punkcie to sytuacja punktu materialnego, a nie bryły. Bryła może być w równowadze także przy siłach w różnych punktach, np. huśtawka z dwiema osobami. Liczą się wypadkowa sił i wypadkowy moment." },
-    e:"<b>Pułapka:</b> para sił ma wypadkową równą zeru, ale moment różny od zera. Dlatego dla bryły sam warunek „suma sił = 0” nie wystarcza." },
-
-  { type:"ab", topic:"Stabilność i środek masy",
-    ctx:"Ta sama ciężarówka przewozi ten sam ładunek. Raz ładunek leży nisko na podłodze naczepy, raz jest ułożony w wysoki stos. Ciężarówka wjeżdża w ten sam zakręt z tą samą prędkością.",
-    cmd:"Dokończ zdanie. Wybierz odpowiedź A albo B oraz jej uzasadnienie 1., 2. albo 3.",
-    stem:"Z ładunkiem ułożonym wysoko ciężarówka przewraca się",
-    A:["łatwiej,","tak samo łatwo,"], okA:0,
-    R:["im wyżej leży środek masy, tym mniejszy przechył wystarcza, żeby pojazd się przewrócił.","wysoko ułożony ładunek ma większy ciężar niż ładunek leżący na podłodze.","położenie środka masy nie zależy od tego, jak ułożony jest ładunek."], okR:0,
-    wA:[null,"Masa i prędkość są takie same, ale zmienia się położenie środka masy. Wysoki środek masy daje dłuższe ramię dla siły, która przechyla pojazd na zakręcie, więc wywrotka jest łatwiejsza."],
-    wR:[null,"Ciężar zależy od masy (Q = m·g), a nie od wysokości, na której leży ładunek. Ten sam ładunek waży tyle samo na podłodze i na górze stosu. Zmienia się tylko położenie środka masy.","Położenie środka masy zależy właśnie od rozłożenia masy. Gdy przeniesiesz ładunek wyżej, środek masy całej ciężarówki też idzie w górę."],
-    steps:["Pojazd się przewraca, gdy pion opuszczony ze środka masy (albo wypadkowa sił) wyjdzie poza krawędź kół.","Im wyżej jest środek masy, tym mniejszy przechył potrzebny, żeby ten pion wyszedł poza koła.","Dlatego ciężkie rzeczy pakuje się na dół, a samochody wyścigowe są bardzo niskie."],
-    e:"Poprawnie: <b>A1</b>.<br><b>Zapamiętaj:</b> niski środek masy i szeroka podstawa = większa stabilność." },
-
-  { type:"pf", topic:"Ruch obrotowy bryły",
-    ctx:"Karuzela na placu zabaw obraca się wokół pionowej osi. Jedno dziecko siedzi przy samym brzegu, drugie blisko środka. Prędkość kątowa ω mówi, o jaki kąt obraca się ciało w jednostce czasu.",
-    cmd:"Oceń prawdziwość poniższych zdań. Zaznacz P, jeśli zdanie jest prawdziwe, albo F – jeśli jest fałszywe.",
-    items:[
-      { s:"Oba dzieci mają tę samą prędkość kątową.", v:true,
-        e:"Karuzela jest bryłą sztywną: w tym samym czasie każdy jej punkt obraca się o ten sam kąt.",
-        w:"W bryle sztywnej odległości między punktami się nie zmieniają, więc cała karuzela obraca się „jak jedno”. Oba dzieci robią pełny obrót w tym samym czasie, więc mają to samo ω." },
-      { s:"Dziecko przy brzegu ma większą prędkość liniową niż dziecko blisko środka.", v:true,
-        e:"<span class='formula'>v = ω·r</span>: to samo ω, większy promień → większa prędkość liniowa.",
-        w:"W czasie jednego obrotu dziecko przy brzegu pokonuje dłuższy okrąg niż dziecko przy środku. Ten sam czas, dłuższa droga, więc większa prędkość: v = ω·r." },
-      { s:"Gdy karuzela obraca się równomiernie, jej przyspieszenie kątowe jest różne od zera.", v:false,
-        e:"Ruch jednostajny obrotowy = stała prędkość kątowa, więc przyspieszenie kątowe ε = 0.",
-        w:"Przyspieszenie kątowe mówi, jak szybko zmienia się prędkość kątowa. Przy równomiernym obrocie ω się nie zmienia, więc ε = 0. Nie myl tego z przyspieszeniem dośrodkowym poszczególnych punktów, które jest różne od zera." }
-    ]},
-
-  { type:"mc", topic:"Ramię siły",
-    ctx:"Chcesz odkręcić mocno zapieczoną śrubę kluczem płaskim. Masz do wyboru krótki i długi klucz.",
-    cmd:"Dokończ zdanie. Wybierz właściwą odpowiedź spośród podanych.",
-    stem:"Najłatwiej odkręcisz śrubę, gdy",
-    opts:["pchasz koniec długiego klucza prostopadle do niego.","pchasz koniec długiego klucza wzdłuż jego długości.","pchasz krótki klucz blisko śruby, prostopadle.","ciągniesz długi klucz pod kątem 45° do niego."], ok:0,
-    w:{ 1:"Siła skierowana wzdłuż klucza przechodzi przez oś śruby. Jej ramię jest równe zeru, więc moment siły też jest zerem i śruba się nie ruszy.",
-        2:"Blisko śruby ramię siły jest krótkie, więc przy tej samej sile moment jest mały. Do zapieczonej śruby potrzebujesz jak największego momentu.",
-        3:"Pod kątem 45° tylko część siły obraca klucz, druga część ciągnie go wzdłuż (i nic nie daje). Ramię jest wtedy krótsze niż przy sile prostopadłej, więc moment jest mniejszy." },
-    e:"Moment siły jest największy, gdy siła jest prostopadła do klucza i przyłożona jak najdalej od osi.<br><b>Zapamiętaj:</b> <span class='formula'>M = r·F·sin α</span>, a sin α jest największy (= 1) dla α = 90°." },
-
-  { type:"fill", topic:"Środek masy układu ciał",
-    ctx:"Dwie kulki są zamocowane na końcach lekkiego pręta (masę pręta pomijamy). Jedna kulka ma masę 2 razy większą niż druga.",
-    cmd:"Uzupełnij zdania. Wybierz właściwą odpowiedź w każdej luce.",
-    parts:["Środek masy układu leży ",
-      {o:["bliżej cięższej kulki","bliżej lżejszej kulki"], w:"Środek masy przesuwa się zawsze w stronę większej masy. To tak jak na huśtawce: cięższa osoba musi siedzieć bliżej punktu podparcia."},
-      ". Gdy podeprzesz pręt dokładnie w środku masy, pręt ",
-      {o:["pozostanie w równowadze","przechyli się w stronę cięższej kulki"], w:"W środku masy momenty sił ciężkości obu kulek równoważą się. Cięższa kulka ma większy ciężar, ale krótsze ramię, więc oba momenty są równe i pręt się nie przechyla."},
-      ". Środek masy układu Ziemia–Księżyc leży ",
-      {o:["wewnątrz Ziemi","w połowie drogi do Księżyca"], w:"Połowa drogi byłaby poprawna tylko dla równych mas. Ziemia ma ok. 81 razy większą masę niż Księżyc, więc środek masy leży bardzo blisko środka Ziemi, jeszcze pod jej powierzchnią."},
-      "."],
-    e:"<b>Zapamiętaj:</b> środek masy dwóch ciał leży na odcinku między nimi, bliżej ciała o większej masie. Odległości od kulek są odwrotnie proporcjonalne do ich mas." }
+ {
+  "type": "mc",
+  "topic": "Środek masy",
+  "ctx": "Młotek ma drewniany trzonek i ciężką, metalową głowicę. Środek masy to punkt, w którym można myśleć, że skupiona jest cała masa ciała.",
+  "cmd": "Dokończ zdanie. Wybierz właściwą odpowiedź spośród podanych.",
+  "stem": "Środek masy młotka leży",
+  "opts": [
+   "bliżej ciężkiej, metalowej głowicy.",
+   "dokładnie w połowie długości trzonka.",
+   "bliżej lekkiego końca trzonka.",
+   "tam, gdzie młotek jest najszerszy."
+  ],
+  "ok": 0,
+  "w": {
+   "1": "Połowa długości to środek geometryczny. Środek masy pokrywa się z nim tylko wtedy, gdy masa jest rozłożona równo. W młotku większość masy jest w głowicy, więc środek masy „przesuwa się” w jej stronę.",
+   "2": "Jest odwrotnie. Środek masy przesuwa się w stronę większej masy, a nie mniejszej. Gdybyś podparł młotek bliżej lekkiego końca, głowica przeważyłaby i młotek by spadł.",
+   "3": "Szerokość nie decyduje o położeniu środka masy, liczy się rozłożenie masy. Głowica jest szeroka i ciężka, ale środek masy leży zwykle na trzonku tuż przy niej, a nie w najszerszym miejscu."
+  },
+  "e": "Środek masy leży bliżej tej części ciała, w której jest więcej masy.<br><b>Sprawdź sam:</b> połóż młotek na palcu. Równowaga będzie tuż przy głowicy, a nie w połowie trzonka."
+ },
+ {
+  "type": "pf",
+  "topic": "Moment siły",
+  "ctx": "Otwierasz drzwi, pchając je prostopadle do ich powierzchni. Moment siły to iloczyn siły i jej ramienia (odległości od osi obrotu, mierzonej prostopadle do kierunku siły): <span class='formula'>M = r·F</span>.",
+  "cmd": "Oceń prawdziwość poniższych zdań. Zaznacz P, jeśli zdanie jest prawdziwe, albo F – jeśli jest fałszywe.",
+  "items": [
+   {
+    "s": "Gdy pchasz drzwi blisko zawiasów, potrzebujesz większej siły niż przy klamce, żeby uzyskać ten sam moment siły.",
+    "v": true,
+    "e": "Przy zawiasach ramię r jest małe, więc żeby iloczyn r·F był taki sam, F musi być większa.",
+    "w": "Moment siły M = r·F. Przy zawiasach ramię jest krótkie. Żeby dostać ten sam moment, musisz pchać mocniej. Dlatego klamkę montuje się jak najdalej od zawiasów."
+   },
+   {
+    "s": "Siła skierowana dokładnie w stronę zawiasów, wzdłuż skrzydła drzwi, nie obraca drzwi.",
+    "v": true,
+    "e": "Kierunek takiej siły przechodzi przez oś obrotu, więc jej ramię jest równe zeru i M = 0.",
+    "w": "Ramię siły to odległość od osi do linii, wzdłuż której działa siła. Gdy pchasz w stronę zawiasów, ta linia przechodzi przez oś. Ramię = 0, więc moment = 0 i drzwi się nie ruszą, choćbyś pchał bardzo mocno."
+   },
+   {
+    "s": "Moment siły ma taką samą jednostkę jak praca, więc podajemy go w dżulach.",
+    "v": false,
+    "e": "Jednostką momentu siły jest niuton razy metr: N·m. Nie zapisujemy jej jako J.",
+    "w": "Moment siły i praca mają ten sam iloczyn jednostek (N·m), ale to różne wielkości. Moment siły to wektor i podajemy go w N·m. Dżul jest zarezerwowany dla pracy i energii."
+   }
+  ]
+ },
+ {
+  "type": "fill",
+  "topic": "Równowaga na huśtawce",
+  "ctx": "Tata i jego mała córka siedzą na huśtawce-ważce (desce podpartej w środku). Tata jest dużo cięższy od córki. Huśtawka jest w równowadze, deska jest pozioma i się nie rusza.",
+  "cmd": "Uzupełnij zdania. Wybierz właściwą odpowiedź w każdej luce.",
+  "parts": [
+   "Córka siedzi ",
+   {
+    "o": [
+     "dalej od osi",
+     "bliżej osi"
+    ],
+    "w": "Lżejsza osoba ma mniejszy ciężar, więc żeby dać taki sam moment siły (M = r·F), potrzebuje dłuższego ramienia. Gdyby córka usiadła bliżej osi niż tata, jego strona by opadła."
+   },
+   " niż tata. Momenty sił ciężkości obu osób względem osi mają ",
+   {
+    "o": [
+     "równe wartości i przeciwne zwroty",
+     "równe wartości i te same zwroty"
+    ],
+    "w": "Gdyby oba momenty obracały deskę w tę samą stronę, dodawałyby się i huśtawka zaczęłaby się obracać. Równowaga jest wtedy, gdy moment taty (obraca w jedną stronę) jest zrównoważony przez moment córki (obraca w drugą stronę)."
+   },
+   ". Podpora w środku działa na deskę siłą ",
+   {
+    "o": [
+     "równą sumie ciężarów osób i deski",
+     "równą zeru, bo deska się nie rusza"
+    ],
+    "w": "„Deska się nie rusza” oznacza, że WYPADKOWA sił jest zerem, a nie że każda siła jest zerem. Ciężary taty, córki i deski ciągną w dół, więc podpora musi pchać w górę siłą równą ich sumie. Inaczej deska spadłaby razem z nimi."
+   },
+   "."
+  ],
+  "steps": [
+   "Warunek 1 (siły): suma sił = 0, więc podpora pcha w górę tak mocno, jak razem ciągną w dół wszystkie ciężary.",
+   "Warunek 2 (momenty): moment taty = moment córki, czyli r_taty · F_taty = r_córki · F_córki.",
+   "Mniejszy ciężar córki trzeba „nadrobić” dłuższym ramieniem."
+  ],
+  "e": "<b>Zapamiętaj:</b> bryła jest w równowadze, gdy spełnione są OBA warunki: wypadkowa sił = 0 i wypadkowy moment sił = 0."
+ },
+ {
+  "type": "mc",
+  "topic": "Warunki równowagi",
+  "ctx": "Kierowca obraca kierownicę, ciągnąc ją jedną ręką w górę, a drugą w dół, z siłami o tej samej wartości. Taki układ dwóch sił to para sił.",
+  "cmd": "Dokończ zdanie. Wybierz właściwą odpowiedź spośród podanych.",
+  "stem": "Bryła sztywna, która stoi w miejscu, pozostanie w spoczynku, gdy",
+  "opts": [
+   "wypadkowa sił i wypadkowy moment sił są równe zeru.",
+   "wypadkowa wszystkich sił działających na nią jest równa zeru.",
+   "wypadkowy moment sił względem jej osi jest równy zeru.",
+   "wszystkie siły są przyłożone w tym samym punkcie bryły."
+  ],
+  "ok": 0,
+  "w": {
+   "1": "Spójrz na kierownicę: dwie siły o równych wartościach i przeciwnych zwrotach dają wypadkową 0, a kierownica i tak się obraca. Zerowa wypadkowa sił chroni tylko przed ruchem postępowym, a nie przed obrotem.",
+   "2": "Zerowy moment sił chroni przed obrotem, ale nie przed przesunięciem. Jeśli wypadkowa sił nie jest zerem, bryła ruszy z miejsca, choć się nie obróci. Potrzebne są oba warunki naraz.",
+   "3": "Siły przyłożone w jednym punkcie to sytuacja punktu materialnego, a nie bryły. Bryła może być w równowadze także przy siłach w różnych punktach, np. huśtawka z dwiema osobami. Liczą się wypadkowa sił i wypadkowy moment."
+  },
+  "e": "<b>Pułapka:</b> para sił ma wypadkową równą zeru, ale moment różny od zera. Dlatego dla bryły sam warunek „suma sił = 0” nie wystarcza."
+ },
+ {
+  "type": "ab",
+  "topic": "Stabilność i środek masy",
+  "ctx": "Ta sama ciężarówka przewozi ten sam ładunek. Raz ładunek leży nisko na podłodze naczepy, raz jest ułożony w wysoki stos. Ciężarówka wjeżdża w ten sam zakręt z tą samą prędkością.",
+  "cmd": "Dokończ zdanie. Wybierz odpowiedź A albo B oraz jej uzasadnienie 1., 2. albo 3.",
+  "stem": "Z ładunkiem ułożonym wysoko ciężarówka przewraca się",
+  "A": [
+   "tak samo łatwo,",
+   "łatwiej,"
+  ],
+  "okA": 1,
+  "R": [
+   "wysoko ułożony ładunek ma większy ciężar niż ładunek leżący na podłodze.",
+   "położenie środka masy nie zależy od tego, jak ułożony jest ładunek.",
+   "im wyżej leży środek masy, tym mniejszy przechył wystarcza, żeby pojazd się przewrócił."
+  ],
+  "okR": 2,
+  "wA": [
+   "Masa i prędkość są takie same, ale zmienia się położenie środka masy. Wysoki środek masy daje dłuższe ramię dla siły, która przechyla pojazd na zakręcie, więc wywrotka jest łatwiejsza.",
+   null
+  ],
+  "wR": [
+   "Ciężar zależy od masy (Q = m·g), a nie od wysokości, na której leży ładunek. Ten sam ładunek waży tyle samo na podłodze i na górze stosu. Zmienia się tylko położenie środka masy.",
+   "Położenie środka masy zależy właśnie od rozłożenia masy. Gdy przeniesiesz ładunek wyżej, środek masy całej ciężarówki też idzie w górę.",
+   null
+  ],
+  "steps": [
+   "Pojazd się przewraca, gdy pion opuszczony ze środka masy (albo wypadkowa sił) wyjdzie poza krawędź kół.",
+   "Im wyżej jest środek masy, tym mniejszy przechył potrzebny, żeby ten pion wyszedł poza koła.",
+   "Dlatego ciężkie rzeczy pakuje się na dół, a samochody wyścigowe są bardzo niskie."
+  ],
+  "e": "Poprawnie: <b>B3</b>.<br><b>Zapamiętaj:</b> niski środek masy i szeroka podstawa = większa stabilność."
+ },
+ {
+  "type": "pf",
+  "topic": "Ruch obrotowy bryły",
+  "ctx": "Karuzela na placu zabaw obraca się wokół pionowej osi. Jedno dziecko siedzi przy samym brzegu, drugie blisko środka. Prędkość kątowa ω mówi, o jaki kąt obraca się ciało w jednostce czasu.",
+  "cmd": "Oceń prawdziwość poniższych zdań. Zaznacz P, jeśli zdanie jest prawdziwe, albo F – jeśli jest fałszywe.",
+  "items": [
+   {
+    "s": "Oba dzieci mają tę samą prędkość kątową.",
+    "v": true,
+    "e": "Karuzela jest bryłą sztywną: w tym samym czasie każdy jej punkt obraca się o ten sam kąt.",
+    "w": "W bryle sztywnej odległości między punktami się nie zmieniają, więc cała karuzela obraca się „jak jedno”. Oba dzieci robią pełny obrót w tym samym czasie, więc mają to samo ω."
+   },
+   {
+    "s": "Dziecko przy brzegu ma większą prędkość liniową niż dziecko blisko środka.",
+    "v": true,
+    "e": "<span class='formula'>v = ω·r</span>: to samo ω, większy promień → większa prędkość liniowa.",
+    "w": "W czasie jednego obrotu dziecko przy brzegu pokonuje dłuższy okrąg niż dziecko przy środku. Ten sam czas, dłuższa droga, więc większa prędkość: v = ω·r."
+   },
+   {
+    "s": "Gdy karuzela obraca się równomiernie, jej przyspieszenie kątowe jest różne od zera.",
+    "v": false,
+    "e": "Ruch jednostajny obrotowy = stała prędkość kątowa, więc przyspieszenie kątowe ε = 0.",
+    "w": "Przyspieszenie kątowe mówi, jak szybko zmienia się prędkość kątowa. Przy równomiernym obrocie ω się nie zmienia, więc ε = 0. Nie myl tego z przyspieszeniem dośrodkowym poszczególnych punktów, które jest różne od zera."
+   }
+  ]
+ },
+ {
+  "type": "mc",
+  "topic": "Ramię siły",
+  "ctx": "Chcesz odkręcić mocno zapieczoną śrubę kluczem płaskim. Masz do wyboru krótki i długi klucz.",
+  "cmd": "Dokończ zdanie. Wybierz właściwą odpowiedź spośród podanych.",
+  "stem": "Najłatwiej odkręcisz śrubę, gdy",
+  "opts": [
+   "pchasz koniec długiego klucza prostopadle do niego.",
+   "pchasz koniec długiego klucza wzdłuż jego długości.",
+   "pchasz krótki klucz blisko śruby, prostopadle.",
+   "ciągniesz długi klucz pod kątem 45° do niego."
+  ],
+  "ok": 0,
+  "w": {
+   "1": "Siła skierowana wzdłuż klucza przechodzi przez oś śruby. Jej ramię jest równe zeru, więc moment siły też jest zerem i śruba się nie ruszy.",
+   "2": "Blisko śruby ramię siły jest krótkie, więc przy tej samej sile moment jest mały. Do zapieczonej śruby potrzebujesz jak największego momentu.",
+   "3": "Pod kątem 45° tylko część siły obraca klucz, druga część ciągnie go wzdłuż (i nic nie daje). Ramię jest wtedy krótsze niż przy sile prostopadłej, więc moment jest mniejszy."
+  },
+  "e": "Moment siły jest największy, gdy siła jest prostopadła do klucza i przyłożona jak najdalej od osi.<br><b>Zapamiętaj:</b> <span class='formula'>M = r·F·sin α</span>, a sin α jest największy (= 1) dla α = 90°."
+ },
+ {
+  "type": "fill",
+  "topic": "Środek masy układu ciał",
+  "ctx": "Dwie kulki są zamocowane na końcach lekkiego pręta (masę pręta pomijamy). Jedna kulka ma masę 2 razy większą niż druga.",
+  "cmd": "Uzupełnij zdania. Wybierz właściwą odpowiedź w każdej luce.",
+  "parts": [
+   "Środek masy układu leży ",
+   {
+    "o": [
+     "bliżej cięższej kulki",
+     "bliżej lżejszej kulki"
+    ],
+    "w": "Środek masy przesuwa się zawsze w stronę większej masy. To tak jak na huśtawce: cięższa osoba musi siedzieć bliżej punktu podparcia."
+   },
+   ". Gdy podeprzesz pręt dokładnie w środku masy, pręt ",
+   {
+    "o": [
+     "pozostanie w równowadze",
+     "przechyli się ku cięższej"
+    ],
+    "w": "W środku masy momenty sił ciężkości obu kulek równoważą się. Cięższa kulka ma większy ciężar, ale krótsze ramię, więc oba momenty są równe i pręt się nie przechyla."
+   },
+   ". Środek masy układu Ziemia–Księżyc leży ",
+   {
+    "o": [
+     "wewnątrz Ziemi",
+     "w połowie drogi"
+    ],
+    "w": "Połowa drogi byłaby poprawna tylko dla równych mas. Ziemia ma ok. 81 razy większą masę niż Księżyc, więc środek masy leży bardzo blisko środka Ziemi, jeszcze pod jej powierzchnią."
+   },
+   "."
+  ],
+  "e": "<b>Zapamiętaj:</b> środek masy dwóch ciał leży na odcinku między nimi, bliżej ciała o większej masie. Odległości od kulek są odwrotnie proporcjonalne do ich mas."
+ }
 ];
 
 

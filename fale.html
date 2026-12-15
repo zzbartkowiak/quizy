@@ -1,10 +1,13 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Rozgrzewka: fale mechaniczne</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gelasio:wght@500;600;700&family=Source+Sans+3:wght@400;600;700&display=swap">
 <style>
-/* Układ: jedna kolumna jak strona arkusza CKE; nagłówek „Zadanie n. (0–k)”, polecenie pogrubione, potem odpowiedzi i ramka wyjaśnienia */
 :root{
   --bg:#F5F7FA; --paper:#FFFFFF; --ink:#16233A; --muted:#55627A; --line:#D7DEE8;
   --navy:#1B3A6B; --azure:#2E6DA4; --berry:#C2185B; --emerald:#1B7A5A; --amber:#B8860B;
@@ -21,9 +24,11 @@
   --navy:#9DB8E6; --azure:#6FA6DC; --berry:#F06292; --emerald:#4DC497; --amber:#E2B34A;
   --ok-bg:#123629; --bad-bg:#3A1626; --note-bg:#17304F; --sel-bg:#1E3A5F; color-scheme:dark}
 *{box-sizing:border-box}
-body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.5;
-  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:20px 40px}
-.wrap{max-width:660px;margin:0 auto;display:flex;flex-direction:column;gap:18px}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.5;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
+  padding-top:max(20px,env(safe-area-inset-top,0px));padding-bottom:max(40px,env(safe-area-inset-bottom,0px))}
+.wrap{max-width:660px;margin:0 auto;display:flex;flex-direction:column;gap:18px;width:100%}
 .eyebrow{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--azure);font-weight:700}
 h1,h2{font-family:var(--display);color:var(--navy);text-wrap:balance;margin:0;line-height:1.2}
 h1{font-size:30px} h2{font-size:21px;font-weight:600}
@@ -55,7 +60,6 @@ button:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
 .opt:disabled,.pill:disabled,.pfb:disabled{cursor:default}
 .ok{border-color:var(--emerald)!important;background:var(--ok-bg)!important}
 .bad{border-color:var(--berry)!important;background:var(--bad-bg)!important}
-/* P/F tabela */
 .pf{display:flex;flex-direction:column;gap:10px}
 .pfrow{display:grid;grid-template-columns:1.6em 1fr auto;gap:10px;align-items:start;border-top:1px solid var(--line);padding-top:10px}
 .pfrow .n{font-weight:700;color:var(--azure)}
@@ -63,20 +67,23 @@ button:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
 .pfbtns{display:flex;gap:6px}
 .pfb{font:inherit;font-weight:700;width:44px;height:40px;border:1.5px solid var(--line);border-radius:8px;background:var(--paper);color:var(--ink);cursor:pointer}
 .pfb.sel{border-color:var(--azure);background:var(--sel-bg)}
-.note{grid-column:2 / -1;font-size:15px}
-/* uzupełnianie */
+.note{grid-column:2 / -1;font-size:15px;display:flex;flex-direction:column;gap:6px}
 .fill{line-height:2.3}
 .gap{display:inline-flex;gap:4px;flex-wrap:wrap;vertical-align:middle}
 .pill{font:inherit;font-size:16px;line-height:1.3;padding:5px 10px;border:1.5px solid var(--line);border-radius:999px;background:var(--paper);color:var(--ink);cursor:pointer}
 .pill.sel{border-color:var(--azure);background:var(--sel-bg);font-weight:600}
 .gaplab{font-size:12px;font-weight:700;color:var(--azure);margin-right:2px}
-/* A/B + uzasadnienie */
 .abgrid{display:flex;flex-direction:column;gap:12px}
 .abrow{display:flex;gap:10px;flex-wrap:wrap}
 .abrow .opt{flex:1 1 140px;width:auto}
-.why{border-left:4px solid var(--amber);background:var(--note-bg);padding:12px 14px;border-radius:0 8px 8px 0;display:flex;flex-direction:column;gap:8px}
+.why{border-left:4px solid var(--amber);background:var(--note-bg);padding:12px 14px;border-radius:0 8px 8px 0;display:flex;flex-direction:column;gap:10px}
 .verdict{font-weight:700}
 .verdict.good{color:var(--emerald)} .verdict.wrong{color:var(--berry)}
+.wrongbox{border-left:4px solid var(--berry);background:var(--bad-bg);padding:10px 12px;border-radius:0 8px 8px 0;display:flex;flex-direction:column;gap:6px;font-size:16px}
+.wrongbox .h{font-weight:700;color:var(--berry);font-size:14px;text-transform:uppercase;letter-spacing:.04em}
+.stepsbox{display:flex;flex-direction:column;gap:6px}
+.stepsbox .h{font-weight:700;color:var(--navy);font-size:14px;text-transform:uppercase;letter-spacing:.04em}
+.stepsbox ol{margin:0;padding-left:1.4em;display:flex;flex-direction:column;gap:4px}
 .formula{font-family:var(--display);font-style:italic;white-space:nowrap}
 .score{font-family:var(--display);font-size:56px;color:var(--navy);line-height:1;font-variant-numeric:tabular-nums}
 .score small{font-size:24px;color:var(--muted)}
@@ -100,7 +107,8 @@ th{font-size:13px;color:var(--muted);font-weight:600}
 .keyitem .ans{color:var(--emerald);font-weight:600}
 @media (prefers-reduced-motion: reduce){.bar>span{transition:none}}
 </style>
-
+</head>
+<body>
 <main class="wrap">
 
   <section id="start" class="wrap">
@@ -114,11 +122,11 @@ th{font-size:13px;color:var(--muted);font-weight:600}
     <div class="card">
       <label for="imie">Twoje imię i pierwsza litera nazwiska</label>
       <input type="text" id="imie" placeholder="np. Ola K." autocomplete="name" maxlength="40">
-      <p class="muted" style="font-size:15px">Zaznacz odpowiedź i kliknij „Sprawdź”. Zobaczysz, co jest dobrze, co źle i dlaczego. Na końcu skopiujesz wynik i wkleisz go na Discordzie.</p>
+      <p class="muted" style="font-size:15px">Zaznacz odpowiedź i kliknij „Sprawdź”. Zobaczysz, co jest dobrze, co źle i dlaczego. Gdy się pomylisz, dostaniesz też wyjaśnienie Twojego błędu i rozwiązanie krok po kroku. Na końcu skopiujesz wynik i wkleisz go na Discordzie.</p>
       <p id="nameMsg" role="alert" style="color:var(--berry);font-weight:600;font-size:15px" hidden>Wpisz imię i pierwszą literę nazwiska (co najmniej 2 znaki).</p>
       <button class="btn" id="startBtn">Zaczynam</button>
     </div>
-    <p class="muted" style="font-size:14px">Zakres: podstawa programowa, fizyka rozszerzona, dział X: rodzaje fal, przejście fali do innego ośrodka, załamanie, natężenie, dyfrakcja, interferencja.</p>
+    <p class="muted" style="font-size:14px">Zakres: podstawa programowa, fizyka rozszerzona, dział X: rodzaje fal, opis fali (długość, okres, częstotliwość, prędkość), przejście fali do innego ośrodka, załamanie, natężenie fali, dyfrakcja, interferencja.</p>
   </section>
 
   <section id="quiz" class="wrap" hidden>
@@ -152,12 +160,12 @@ th{font-size:13px;color:var(--muted);font-weight:600}
   <section id="teacher" class="wrap" hidden>
     <div>
       <div class="eyebrow">Tylko dla Ciebie · panel nauczyciela</div>
-      <h1>Fale mechaniczne: wyniki i klucz</h1>
+      <h1 id="tTitle"></h1>
     </div>
     <div class="card">
       <h2>Wyniki uczniów</h2>
       <label for="paste">Wklej wiadomości z kanału Discorda (może być cały kanał naraz)</label>
-      <textarea id="paste" rows="5" placeholder="Fale mechaniczne | Ola K. | 12/16 pkt | do powtórki: zad. 2 (zd. 2), zad. 5"></textarea>
+      <textarea id="paste" rows="5"></textarea>
       <div class="row"><button class="btn" id="statBtn">Policz</button><span class="muted" id="statInfo"></span></div>
       <div id="stats"></div>
     </div>
@@ -174,81 +182,119 @@ th{font-size:13px;color:var(--muted);font-weight:600}
 
 <script>
 const QUIZ = "Fale mechaniczne";
-/* Typy: mc = dokończ zdanie A–D (ok = indeks poprawnej), pf = prawda/fałsz (każde zdanie 1 pkt),
-   fill = uzupełnij zdania (każda luka 1 pkt, pierwsza opcja poprawna), ab = A albo B + uzasadnienie 1–3 (1 pkt za komplet). */
 const T = [
   { type:"mc", topic:"Rodzaje fal",
+    ctx:"Dźwięk rozchodzi się w powietrzu, a po wrzuceniu kamienia do stawu po wodzie rozchodzą się kręgi. W fali poprzecznej cząsteczki drgają w poprzek kierunku ruchu fali, a w podłużnej — wzdłuż niego.",
     cmd:"Dokończ zdanie. Wybierz właściwą odpowiedź spośród podanych.",
-    stem:"Dźwięk w powietrzu jest falą podłużną. Oznacza to, że cząsteczki powietrza drgają",
-    opts:["wzdłuż kierunku rozchodzenia się fali.","w poprzek kierunku rozchodzenia fali.","po okręgach wokół położenia równowagi.","i wędrują razem z falą."], ok:0,
-    e:"W fali podłużnej cząsteczki drgają tam i z powrotem w tym samym kierunku, w którym biegnie fala. Tworzą się zagęszczenia i rozrzedzenia powietrza.<br><b>Zapamiętaj:</b> cząsteczki drgają w miejscu, a nie lecą z falą. Fala przenosi energię, nie materię." },
+    stem:"Fala dźwiękowa w powietrzu jest falą",
+    opts:["podłużną: cząsteczki drgają wzdłuż kierunku ruchu fali.","poprzeczną: cząsteczki drgają w górę i w dół.","podłużną: cząsteczki powietrza płyną razem z falą.","poprzeczną, bo może się odbijać od ścian."], ok:0,
+    w:{ 1:"W powietrzu (gazie) nie ma sił, które „ciągnęłyby” sąsiednie cząsteczki w bok. Fala może się w nim rozchodzić tylko jako zagęszczenia i rozrzedzenia, czyli drgania wzdłuż kierunku ruchu — fala podłużna.",
+        2:"Typ jest dobry, ale opis zły. Fala przenosi energię, a nie materię. Cząsteczki powietrza drgają wokół swoich położeń i zostają na miejscu — tak jak kaczka na stawie podskakuje, ale nie odpływa z falą.",
+        3:"Odbijać się mogą wszystkie fale, i poprzeczne, i podłużne (echo to odbity dźwięk). Odbicie nie mówi nic o kierunku drgań." },
+    steps:["Gaz: cząsteczki nie są ze sobą sztywno związane w bok.","Fala w gazie = zagęszczenia i rozrzedzenia.","Drgania wzdłuż kierunku ruchu → fala podłużna."],
+    e:"<b>Zapamiętaj:</b> fala przenosi energię, nie materię. Dźwięk w powietrzu jest falą podłużną." },
 
-  { type:"pf", topic:"Fala w innym ośrodku",
-    ctx:"Dźwięk przechodzi z powietrza do wody. W wodzie rozchodzi się około 4 razy szybciej niż w powietrzu.",
+  { type:"pf", topic:"Wielkości opisujące falę",
+    ctx:"Fala ma długość λ, okres T i częstotliwość f. Jej prędkość to <span class=\"formula\">v = λ / T = λ·f</span>.",
     cmd:"Oceń prawdziwość poniższych zdań. Zaznacz P, jeśli zdanie jest prawdziwe, albo F – jeśli jest fałszywe.",
     items:[
-      { s:"Częstotliwość dźwięku w wodzie jest taka sama jak w powietrzu.", v:true,
-        e:"Częstotliwość ustala źródło (ile razy na sekundę drga głośnik). Zmiana ośrodka jej nie zmienia." },
-      { s:"Długość fali dźwięku w wodzie jest około 4 razy mniejsza niż w powietrzu.", v:false,
-        e:"Jest odwrotnie: <span class=\"formula\">λ = v / f</span>. Prędkość rośnie 4 razy, f się nie zmienia, więc λ rośnie 4 razy." },
-      { s:"Na granicy powietrza i wody część fali może się odbić.", v:true,
-        e:"Na granicy dwóch ośrodków fala zwykle częściowo się odbija, a częściowo przechodzi dalej." }
+      { s:"Długość fali to odległość, którą fala przebywa w czasie jednego okresu.", v:true,
+        e:"Z v = λ/T: w czasie T fala przesuwa się dokładnie o λ.",
+        w:"To jedna z definicji długości fali. Druga: odległość między dwoma najbliższymi punktami drgającymi tak samo (np. dwoma sąsiednimi grzbietami)." },
+      { s:"Częstotliwość fali to liczba pełnych drgań w ciągu jednej sekundy.", v:true,
+        e:"f = 1/T, jednostka: Hz = 1/s.",
+        w:"Okres to czas jednego drgania, a częstotliwość — ile drgań mieści się w sekundzie. Fala 50 Hz to 50 drgań na sekundę." },
+      { s:"Amplituda fali to odległość między dwoma sąsiednimi grzbietami.", v:false,
+        e:"To długość fali. Amplituda to największe wychylenie z położenia równowagi.",
+        w:"Odległość między grzbietami to długość fali λ (mierzona wzdłuż kierunku ruchu). Amplituda to „wysokość” grzbietu nad położeniem równowagi — mierzy się ją w kierunku drgań." }
     ]},
 
-  { type:"fill", topic:"Załamanie fali",
-    ctx:"Fala pada skośnie na granicę dwóch ośrodków i przechodzi do ośrodka, w którym rozchodzi się wolniej. Normalna to prosta prostopadła do granicy ośrodków.",
+  { type:"fill", topic:"Fala w innym ośrodku",
+    ctx:"Dźwięk przechodzi z powietrza do wody. W wodzie biegnie ok. 4 razy szybciej niż w powietrzu.",
     cmd:"Uzupełnij zdania. Wybierz właściwą odpowiedź w każdej luce.",
-    parts:["Kąt załamania jest ",{o:["mniejszy","większy"]}," od kąta padania, więc fala po załamaniu ",{o:["zbliża się do","oddala się od"]}," normalnej. W tej sytuacji całkowite wewnętrzne odbicie ",{o:["nie może","może"]}," zajść."],
-    e:"Prawo załamania: <span class=\"formula\">sin α / sin β = v₁ / v₂</span>. Gdy v₂ &lt; v₁, kąt β jest mniejszy niż α, więc fala zbliża się do normalnej.<br><b>Zapamiętaj:</b> wolniej = bliżej normalnej. Całkowite wewnętrzne odbicie zachodzi tylko przy przejściu do ośrodka, w którym fala biegnie szybciej." },
+    parts:["Po przejściu do wody częstotliwość dźwięku ",
+      {o:["nie zmienia się","rośnie"], w:"Częstotliwość narzuca źródło. Ile drgań na sekundę dociera do granicy ośrodków, tyle musi z niej wyjść — inaczej drgania by się gdzieś „gubiły” albo „brały znikąd”."},
+      ", prędkość ",
+      {o:["rośnie","nie zmienia się"], w:"Prędkość fali zależy od ośrodka. W wodzie cząsteczki są ciasno upakowane i szybciej przekazują sobie drgania, więc dźwięk biegnie szybciej niż w powietrzu."},
+      ", a długość fali ",
+      {o:["rośnie","maleje"], w:"λ = v / f. Częstotliwość się nie zmienia, a prędkość rośnie, więc długość fali też rośnie (tu ok. 4 razy)."}, "."],
+    steps:["f — ustala źródło, stała przy przejściu.","v — zależy od ośrodka, w wodzie większa.","λ = v/f → rośnie razem z v."],
+    e:"<b>Zapamiętaj:</b> przy przejściu do innego ośrodka częstotliwość się NIE zmienia; zmieniają się prędkość i długość fali." },
 
-  { type:"mc", topic:"Natężenie fali",
+  { type:"mc", topic:"Załamanie fali",
+    ctx:"Fala na wodzie przechodzi skośnie z głębokiej części basenu na płyciznę, gdzie biegnie wolniej.",
     cmd:"Dokończ zdanie. Wybierz właściwą odpowiedź spośród podanych.",
-    stem:"Amplituda fali dźwiękowej wzrosła dwukrotnie, a jej częstotliwość się nie zmieniła. Natężenie tej fali wzrosło",
-    opts:["czterokrotnie.","dwukrotnie.","ośmiokrotnie.","półtorakrotnie."], ok:0,
-    e:"Natężenie fali (jednostka W/m²) jest proporcjonalne do kwadratu amplitudy: <span class=\"formula\">I ~ A²</span>. Amplituda ×2, więc natężenie ×2² = ×4." },
+    stem:"Po przejściu na płyciznę fala",
+    opts:["zmienia kierunek i zbliża się do normalnej.","zmienia kierunek i oddala się od normalnej.","biegnie dalej w tym samym kierunku.","odbija się w całości od granicy płycizny."], ok:0,
+    w:{ 1:"Od normalnej (prostopadłej do granicy) fala oddala się, gdy przechodzi do ośrodka, w którym biegnie SZYBCIEJ. Tu na płyciźnie jest wolniej, więc fala zbliża się do normalnej.",
+        2:"Bez zmiany kierunku przechodzi tylko fala padająca prostopadle do granicy. Przy skośnym padaniu zmiana prędkości zawsze zmienia kierunek — to jest załamanie.",
+        3:"Całkowite odbicie może zajść tylko przy przejściu do ośrodka, w którym fala biegnie szybciej, i przy dużym kącie padania. Tu fala zwalnia, więc zawsze może przejść." },
+    steps:["Prawo załamania: sin α / sin β = v₁ / v₂.","Na płyciźnie v₂ < v₁ → sin β < sin α → β < α.","Mniejszy kąt załamania → bliżej normalnej."],
+    e:"<b>Zapamiętaj:</b> wolniej → do normalnej, szybciej → od normalnej. Dlatego fale morskie dochodzą do plaży prawie równolegle do brzegu." },
 
-  { type:"ab", topic:"Natężenie a odległość",
-    ctx:"Uczeń oddalił się od małego głośnika z odległości 2 m na odległość 6 m.",
+  { type:"ab", topic:"Natężenie fali",
+    ctx:"Natężenie fali to energia, którą fala przenosi w ciągu sekundy przez 1 m² powierzchni ustawionej prostopadle do kierunku ruchu fali.",
     cmd:"Dokończ zdanie. Wybierz odpowiedź A albo B oraz jej uzasadnienie 1., 2. albo 3.",
-    stem:"Natężenie dźwięku w miejscu, w którym stoi uczeń, zmalało",
-    A:["3 razy,","9 razy,"], okA:1,
-    R:["natężenie fali maleje proporcjonalnie do odległości od źródła.","moc źródła rozkłada się na powierzchnię kuli 4πr².","amplituda fali maleje proporcjonalnie do odległości od źródła."], okR:1,
-    e:"Poprawnie: <b>B2</b>. Moc głośnika rozkłada się na powierzchnię kuli: <span class=\"formula\">I = P / (4πr²)</span>, więc <span class=\"formula\">I ~ 1/r²</span>. Odległość ×3, natężenie ÷9.<br><b>Pułapka:</b> zdanie 3. jest prawdziwe (amplituda maleje jak 1/r), ale opisuje amplitudę, a pytanie dotyczy natężenia." },
+    stem:"Gdy amplituda fali wzrośnie 2 razy (przy tej samej częstotliwości), natężenie fali",
+    A:["wzrośnie 2 razy,","wzrośnie 4 razy,"], okA:1,
+    R:["natężenie jest wprost proporcjonalne do amplitudy.","natężenie zależy tylko od częstotliwości fali.","energia drgań jest proporcjonalna do kwadratu amplitudy."], okR:2,
+    wA:["Natężenie nie rośnie liniowo z amplitudą. Energia drgań każdej cząsteczki to jak energia ciężarka na sprężynie: kA²/2 — rośnie z kwadratem amplitudy. 2× amplituda → 4× energia → 4× natężenie.",null],
+    wR:["To częsta pomyłka: amplituda i natężenie to różne wielkości. Natężenie zależy od KWADRATU amplitudy, a nie od niej samej.","Natężenie zależy od częstotliwości, ale też od amplitudy. Głośnik grający ten sam ton ciszej i głośniej ma tę samą częstotliwość, a różne natężenia.",null],
+    steps:["Cząsteczki ośrodka drgają jak ciężarki na sprężynach: E ~ A².","Fala przenosi tę energię dalej.","A × 2 → E × 4 → natężenie × 4."],
+    e:"Poprawnie: <b>B3</b>.<br><b>Pułapka:</b> amplituda ≠ natężenie. <span class=\"formula\">I ~ A²</span>." },
 
-  { type:"pf", topic:"Dyfrakcja",
-    ctx:"Fala na wodzie przechodzi przez szczelinę w przeszkodzie (np. szparę w falochronie).",
+  { type:"pf", topic:"Natężenie a odległość",
+    ctx:"Mały głośnik na otwartej łące wysyła dźwięk równomiernie we wszystkich kierunkach (fala kulista). Pochłanianie dźwięku przez powietrze pomijamy.",
     cmd:"Oceń prawdziwość poniższych zdań. Zaznacz P, jeśli zdanie jest prawdziwe, albo F – jeśli jest fałszywe.",
     items:[
-      { s:"Ugięcie fali za szczeliną jest najwyraźniejsze, gdy szerokość szczeliny jest porównywalna z długością fali.", v:true,
-        e:"To warunek wyraźnej dyfrakcji: szczelina wąska jak długość fali albo węższa." },
-      { s:"Po zwężeniu szczeliny fala za nią rozchodzi się na boki słabiej niż przed zwężeniem.", v:false,
-        e:"Odwrotnie: węższa szczelina → fala mocniej rozchodzi się na boki. Dlatego słyszysz kogoś za rogiem (fala dźwięku ma ok. 1 m), ale go nie widzisz (fala światła ma ok. 0,0000005 m)." },
-      { s:"Po przejściu przez szczelinę długość fali się nie zmienia.", v:true,
-        e:"Fala zostaje w tym samym ośrodku, więc ma tę samą prędkość i częstotliwość, a zatem tę samą długość." }
+      { s:"W 2 razy większej odległości od głośnika natężenie dźwięku jest 4 razy mniejsze.", v:true,
+        e:"Ta sama moc rozkłada się na sferę o polu 4πr²: <span class=\"formula\">I ~ 1/r²</span>.",
+        w:"Natężenie maleje, bo energia rozkłada się na coraz większą powierzchnię kuli. Pole sfery rośnie jak r², więc 2× dalej → pole 4× większe → natężenie 4× mniejsze." },
+      { s:"Natężenie maleje z odległością, bo cząsteczki powietrza „zużywają” energię fali.", v:false,
+        e:"Tu pochłanianie pominęliśmy. Natężenie maleje, bo energia rozkłada się na coraz większą sferę.",
+        w:"Nawet bez żadnych strat natężenie fali kulistej maleje. Całkowita moc przechodząca przez każdą sferę wokół głośnika jest ta sama, ale na każdy metr kwadratowy przypada jej coraz mniej." },
+      { s:"Częstotliwość dźwięku jest daleko od głośnika taka sama jak blisko niego.", v:true,
+        e:"Słabnie natężenie, a nie częstotliwość — ton się nie zmienia.",
+        w:"Częstotliwość ustala źródło. Daleko od głośnika słyszysz ten sam ton, tylko ciszej. (Zmiana częstotliwości zachodzi np. wtedy, gdy źródło się porusza — efekt Dopplera.)" }
     ]},
 
-  { type:"mc", topic:"Nakładanie się fal",
+  { type:"mc", topic:"Dyfrakcja",
+    ctx:"Słyszysz rozmowę ludzi stojących za rogiem budynku, choć ich nie widzisz.",
     cmd:"Dokończ zdanie. Wybierz właściwą odpowiedź spośród podanych.",
-    stem:"Dwie fale o jednakowych amplitudach A docierają do punktu w zgodnych fazach (grzbiet trafia na grzbiet). Amplituda wypadkowa w tym punkcie jest równa",
-    opts:["2A.","A.","0.","4A."], ok:0,
-    e:"Zasada superpozycji: wychylenia od obu fal się dodają, więc <span class=\"formula\">A + A = 2A</span>.<br><b>Pułapka:</b> 4 razy rośnie natężenie (bo <span class=\"formula\">I ~ A²</span>), a nie amplituda." },
+    stem:"Dźwięk dociera zza rogu, a światło nie, ponieważ",
+    opts:["fale dźwiękowe są dużo dłuższe i silniej uginają się na krawędzi.","dźwięk biegnie wolniej, więc ma czas, żeby skręcić.","światło jest falą poprzeczną, a takie fale się nie uginają.","dźwięk jest głośniejszy niż światło odbite od ludzi."], ok:0,
+    w:{ 1:"Prędkość fali nie decyduje o ugięciu. O dyfrakcji decyduje to, jak długa jest fala w porównaniu z przeszkodą lub otworem.",
+        2:"Fale poprzeczne też się uginają — światło daje dyfrakcję na wąskich szczelinach. Nie widać tego za rogiem, bo fale światła są bardzo krótkie (ok. 0,5 µm) w porównaniu z budynkiem.",
+        3:"Głośność to natężenie, a nie zdolność do omijania przeszkód. Nawet cichy dźwięk ugina się za rogiem, bo ma długą falę." },
+    steps:["Dyfrakcja jest silna, gdy długość fali ≈ rozmiar przeszkody lub otworu.","Dźwięk mowy: λ rzędu metra — jak róg budynku.","Światło: λ ≈ 0,5 µm — miliony razy mniej, ugięcie niezauważalne."],
+    e:"<b>Zapamiętaj:</b> fala ugina się najsilniej, gdy jej długość jest porównywalna z rozmiarem szczeliny lub przeszkody." },
 
   { type:"fill", topic:"Interferencja",
-    ctx:"Dwa głośniki emitują ten sam dźwięk w zgodnych fazach. Do punktu P fala z jednego głośnika przebywa drogę dłuższą o 1,5λ niż fala z drugiego.",
+    ctx:"Dwa głośniki podłączone do tego samego wzmacniacza wysyłają ten sam ton (fale spójne, w zgodnych fazach). Uczeń chodzi przed nimi i słyszy miejsca głośne i ciche.",
     cmd:"Uzupełnij zdania. Wybierz właściwą odpowiedź w każdej luce.",
-    parts:["W punkcie P fale ",{o:["wygaszają","wzmacniają"]}," się, ponieważ różnica dróg jest równa ",{o:["nieparzystej wielokrotności ½λ","całkowitej wielokrotności λ"]},". Gdy odsuniemy głośniki dalej od siebie, linii wzmocnień w obrazie interferencyjnym będzie ",{o:["więcej","mniej"]},"."],
-    e:"1,5λ = 3 · ½λ, więc grzbiet jednej fali trafia na dolinę drugiej i fale się znoszą.<br><b>Zapamiętaj:</b> różnica dróg 0, λ, 2λ… → wzmocnienie; ½λ, 1½λ, 2½λ… → wygaszenie. Źródła dalej od siebie → linii wzmocnień więcej i leżą gęściej (<span class=\"formula\">d · sin θ = nλ</span>)." }
+    parts:["W miejscach głośnych fale z obu głośników spotykają się w fazach ",
+      {o:["zgodnych","przeciwnych"], w:"W fazach przeciwnych zagęszczenie jednej fali trafia na rozrzedzenie drugiej i fale się znoszą — wtedy jest cicho. Głośno jest tam, gdzie fale się wzmacniają, czyli w fazach zgodnych."},
+      ". Dzieje się tak, gdy różnica odległości od głośników jest równa ",
+      {o:["całkowitej liczbie długości fali","połowie długości fali"], w:"Różnica dróg λ/2 przesuwa fale o pół okresu, czyli daje fazy przeciwne → wygaszenie. Wzmocnienie jest dla różnicy dróg 0, λ, 2λ, …"},
+      ". To zjawisko nazywamy ",
+      {o:["interferencją","dyfrakcją"], w:"Dyfrakcja to ugięcie jednej fali na krawędzi lub szczelinie. Nakładanie się dwóch fal i ich wzmacnianie lub wygaszanie to interferencja."}, "."],
+    steps:["Fala z każdego głośnika przebywa inną drogę.","Różnica dróg nλ → zgodne fazy → wzmocnienie (głośno).","Różnica dróg (n + ½)λ → przeciwne fazy → wygaszenie (cicho)."],
+    e:"<b>Zapamiętaj:</b> wzmocnienie: Δd = nλ; wygaszenie: Δd = (n + ½)λ. Na tym działają słuchawki z aktywną redukcją hałasu." }
 ];
+
 
 const $ = id => document.getElementById(id);
 const L = ["A","B","C","D"];
 const maxPts = t => t.type==="pf" ? t.items.length : t.type==="fill" ? t.parts.filter(p=>typeof p!=="string").length : 1;
 const TOTAL = T.reduce((s,t)=>s+maxPts(t),0);
 let name="", i=0, pts=0, log=[], ans={}, checked=false;
+let isTeacher = false;
+
+$("tTitle").textContent = QUIZ + ": wyniki i klucz";
+$("paste").placeholder = QUIZ + " | Ola K. | 12/16 pkt | do powtórki: zad. 2 (zd. 2), zad. 5";
 
 function shuffle(n){ const a=[...Array(n).keys()]; for(let k=n-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[a[k],a[j]]=[a[j],a[k]];} return a; }
 function show(id){ for(const s of ["start","quiz","result","teacher"]) $(s).hidden = s!==id; $("teacherBtn").hidden = !(isTeacher && id==="start"); window.scrollTo(0,0); }
-let isTeacher = false;
 function el(tag, cls, html){ const e=document.createElement(tag); if(cls) e.className=cls; if(html!=null) e.innerHTML=html; return e; }
 
 try{ const v=localStorage.getItem("quiz-imie"); if(v) $("imie").value=v; }catch(e){}
@@ -290,8 +336,8 @@ function renderMC(t,body){
   body.append(el("p",null,t.stem+" …"));
   const box=el("div","opts"); body.append(box); const btns=[];
   shuffle(t.opts.length).forEach((src,pos)=>{
-    const b=el("button","opt"); b.id=`mc-${pos}`; b.dataset.src=src;
-    b.append(el("span","k",L[pos]+"."), Object.assign(el("span"),{textContent:t.opts[src]}));
+    const b=el("button","opt"); b.dataset.src=src;
+    b.append(el("span","k",L[pos]+"."), el("span",null,t.opts[src]));
     b.addEventListener("click",()=>pick(btns,b,"x",src,1)); btns.push(b); box.append(b);
   });
 }
@@ -299,7 +345,7 @@ function renderPF(t,body){
   const box=el("div","pf"); body.append(box);
   t.items.forEach((it,k)=>{
     const r=el("div","pfrow"); r.id=`pf-${k}`;
-    r.append(el("span","n",(k+1)+"."), Object.assign(el("span","s"),{textContent:it.s}));
+    r.append(el("span","n",(k+1)+"."), el("span","s",it.s));
     const bb=el("div","pfbtns"); const g=[];
     for(const [lab,val] of [["P",true],["F",false]]){
       const b=el("button","pfb",lab); b.dataset.v=val; b.setAttribute("aria-label",`Zdanie ${k+1}: ${lab==="P"?"prawda":"fałsz"}`);
@@ -312,11 +358,11 @@ function renderFill(t,body){
   const p=el("p","fill"); body.append(p); let g=0;
   const need=t.parts.filter(x=>typeof x!=="string").length;
   for(const part of t.parts){
-    if(typeof part==="string"){ p.append(document.createTextNode(part)); continue; }
+    if(typeof part==="string"){ p.append(el("span",null,part)); continue; }
     const k=g++; const span=el("span","gap"); span.id=`gap-${k}`; const grp=[];
     span.append(el("span","gaplab",`(${k+1})`));
     shuffle(part.o.length).forEach(src=>{
-      const b=el("button","pill"); b.textContent=part.o[src]; b.dataset.src=src;
+      const b=el("button","pill",part.o[src]); b.dataset.src=src;
       b.addEventListener("click",()=>pick(grp,b,k,src,need)); grp.push(b); span.append(b);
     });
     p.append(span);
@@ -327,17 +373,28 @@ function renderAB(t,body){
   const g=el("div","abgrid"); body.append(g);
   const r1=el("div","abrow"), ga=[];
   t.A.forEach((a,k)=>{ const b=el("button","opt"); b.id=`ab-a${k}`; b.dataset.src=k;
-    b.append(el("span","k",L[k]+"."), Object.assign(el("span"),{textContent:a}));
+    b.append(el("span","k",L[k]+"."), el("span",null,a));
     b.addEventListener("click",()=>pick(ga,b,"a",k,2)); ga.push(b); r1.append(b); });
   g.append(r1, el("p","muted","ponieważ"));
   const r2=el("div","opts"), gr=[];
   t.R.forEach((r,k)=>{ const b=el("button","opt"); b.id=`ab-r${k}`; b.dataset.src=k;
-    b.append(el("span","k",(k+1)+"."), Object.assign(el("span"),{textContent:r}));
+    b.append(el("span","k",(k+1)+"."), el("span",null,r));
     b.addEventListener("click",()=>pick(gr,b,"r",k,2)); gr.push(b); r2.append(b); });
   g.append(r2);
 }
 
+const stripT = s => String(s).replace(/<[^>]*>/g,"");
+function wrongBox(title, items){
+  const d=el("div","wrongbox"); d.append(el("span","h",title));
+  for(const it of items) d.append(el("span",null,(it.lead?`<b>${it.lead}</b> `:"")+it.text));
+  return d;
+}
+function stepsBox(steps){
+  const d=el("div","stepsbox"); d.append(el("span","h","Rozwiązanie krok po kroku"));
+  const ol=el("ol"); for(const s of steps) ol.append(el("li",null,s)); d.append(ol); return d;
+}
 function mark(btn, good){ btn.classList.add(good?"ok":"bad"); }
+
 function onCheck(){
   if(checked) return; checked=true;
   const t=T[i]; let got=0; const why=$("why"); why.innerHTML=""; const badp=[];
@@ -345,30 +402,50 @@ function onCheck(){
   if(t.type==="mc"){
     got = ans.x===t.ok ? 1 : 0;
     document.querySelectorAll("#qcard .opt").forEach(b=>{ const s=+b.dataset.src; if(s===t.ok) mark(b,true); else if(s===ans.x) mark(b,false); });
-    why.append(el("span","verdict "+(got?"good":"wrong"), got?"Dobrze. 1 pkt.":"Źle. 0 pkt. Poprawnie: „"+t.opts[t.ok]+"”"), el("span",null,t.e));
+    why.append(el("span","verdict "+(got?"good":"wrong"), got?"Dobrze. 1 pkt.":"Źle. 0 pkt. Poprawnie: „"+t.opts[t.ok]+"”"));
+    if(!got && t.w && t.w[ans.x]) why.append(wrongBox("Gdzie był błąd", [{lead:`Twoja odpowiedź „${t.opts[ans.x]}”:`, text:t.w[ans.x]}]));
+    if(!got && t.steps) why.append(stepsBox(t.steps));
+    why.append(el("span",null,t.e));
   }
   if(t.type==="pf"){
     t.items.forEach((it,k)=>{
       const good = ans[k]===it.v; if(good) got++; else badp.push("zd. "+(k+1));
       const row=$(`pf-${k}`);
       row.querySelectorAll(".pfb").forEach(b=>{ const v=b.dataset.v==="true"; if(v===it.v) mark(b,true); else if(b.classList.contains("sel")) mark(b,false); });
-      row.append(el("span","note",`<b>${it.v?"P":"F"}.</b> ${it.e}`));
+      const note=el("div","note"); note.append(el("span",null,`<b>${it.v?"P":"F"}.</b> ${it.e}`));
+      if(!good && it.w) note.append(wrongBox(`Zaznaczyłeś/aś ${it.v?"F":"P"} — gdzie był błąd`, [{text:it.w}]));
+      row.append(note);
     });
-    why.append(el("span","verdict "+(got===t.items.length?"good":"wrong"), `${got} z ${t.items.length} pkt. Wyjaśnienia są pod każdym zdaniem.`));
+    why.append(el("span","verdict "+(got===t.items.length?"good":"wrong"), `${got} z ${t.items.length} pkt. Wyjaśnienia są pod każdym zdaniem${got<t.items.length?", a przy błędnych dokładniej, na czerwono":""}.`));
   }
   if(t.type==="fill"){
-    let k=0; const right=[];
+    let k=0; const right=[], wr=[];
     for(const part of t.parts){ if(typeof part==="string") continue;
-      const good = ans[k]===0; if(good) got++; else badp.push("luka "+(k+1));
+      const good = ans[k]===0; if(good) got++; else { badp.push("luka "+(k+1)); if(part.w) wr.push({lead:`(${k+1}) Twój wybór „${part.o[ans[k]]}”:`, text:part.w}); }
       $(`gap-${k}`).querySelectorAll(".pill").forEach(b=>{ const s=+b.dataset.src; if(s===0) mark(b,true); else if(s===ans[k]) mark(b,false); });
       right.push(`(${k+1}) ${part.o[0]}`); k++; }
-    why.append(el("span","verdict "+(got===k?"good":"wrong"), `${got} z ${k} pkt. Poprawnie: ${right.join("; ")}.`), el("span",null,t.e));
+    why.append(el("span","verdict "+(got===k?"good":"wrong"), `${got} z ${k} pkt. Poprawnie: ${right.join("; ")}.`));
+    if(wr.length) why.append(wrongBox("Gdzie był błąd", wr));
+    if(got<k && t.steps) why.append(stepsBox(t.steps));
+    why.append(el("span",null,t.e));
   }
   if(t.type==="ab"){
     got = (ans.a===t.okA && ans.r===t.okR) ? 1 : 0;
     document.querySelectorAll("#qcard [id^=ab-a]").forEach(b=>{ const s=+b.dataset.src; if(s===t.okA) mark(b,true); else if(s===ans.a) mark(b,false); });
     document.querySelectorAll("#qcard [id^=ab-r]").forEach(b=>{ const s=+b.dataset.src; if(s===t.okR) mark(b,true); else if(s===ans.r) mark(b,false); });
-    why.append(el("span","verdict "+(got?"good":"wrong"), got?"Dobrze. 1 pkt.":"Źle. 0 pkt. Punkt jest tylko za dobrą odpowiedź i dobre uzasadnienie razem."), el("span",null,t.e));
+    let msg = "Dobrze. 1 pkt.";
+    if(!got){
+      if(ans.a===t.okA) msg="Źle. 0 pkt. Odpowiedź A/B dobra, ale uzasadnienie złe — punkt jest tylko za komplet.";
+      else if(ans.r===t.okR) msg="Źle. 0 pkt. Uzasadnienie dobre, ale odpowiedź A/B zła — punkt jest tylko za komplet.";
+      else msg="Źle. 0 pkt. Odpowiedź i uzasadnienie są złe.";
+    }
+    why.append(el("span","verdict "+(got?"good":"wrong"), msg));
+    const wr=[];
+    if(ans.a!==t.okA && t.wA && t.wA[ans.a]) wr.push({lead:`Twój wybór ${L[ans.a]} („${t.A[ans.a]}”):`, text:t.wA[ans.a]});
+    if(ans.r!==t.okR && t.wR && t.wR[ans.r]) wr.push({lead:`Twoje uzasadnienie ${ans.r+1}.:`, text:t.wR[ans.r]});
+    if(wr.length) why.append(wrongBox("Gdzie był błąd", wr));
+    if(!got && t.steps) why.append(stepsBox(t.steps));
+    why.append(el("span",null,t.e));
   }
   pts+=got; log.push({n:i+1, got, max:maxPts(t), parts:badp});
   $("qscore").textContent=`${pts} / ${TOTAL} pkt`;
@@ -387,7 +464,7 @@ function finish(){
   const ul=$("rmiss"); ul.innerHTML="";
   if(!miss.length) ul.append(el("li",null,"Wszystko dobrze. Nic do powtórki."));
   for(const l of miss){ const t=T[l.n-1]; const li=el("li");
-    li.append(el("span","n",`Zadanie ${l.n} · ${l.got} z ${l.max} pkt`), Object.assign(el("span"),{textContent:t.topic}));
+    li.append(el("span","n",`Zadanie ${l.n} · ${l.got} z ${l.max} pkt`), el("span",null,t.topic));
     ul.append(li); }
   $("copyMsg").hidden=true; show("result");
 }
@@ -401,27 +478,29 @@ $("copyBtn").addEventListener("click",()=>{
 });
 $("againBtn").addEventListener("click",begin);
 
-/* ---------- Panel nauczyciela ---------- */
-const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]));
+
+const escT = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]));
 function keyHTML(t){
-  if(t.type==="mc") return `<p>${esc(t.stem)} …</p><p class="ans">→ ${esc(t.opts[t.ok])}</p>`;
-  if(t.type==="ab") return `<p>${esc(t.stem)} … ponieważ …</p><p class="ans">→ ${L[t.okA]}${t.okR+1}: ${esc(t.A[t.okA])} ${esc(t.R[t.okR])}</p>`;
-  if(t.type==="pf") return t.items.map((it,k)=>`<p>${k+1}. ${esc(it.s)} <span class="ans">${it.v?"P":"F"}</span></p>`).join("");
-  if(t.type==="fill"){ let g=0; return "<p>"+t.parts.map(p=>typeof p==="string"?esc(p):`<span class="ans">[(${++g}) ${esc(p.o[0])}]</span>`).join("")+"</p>"; }
+  if(t.type==="mc") return `<p>${t.stem} …</p><p class="ans">→ ${t.opts[t.ok]}</p>`;
+  if(t.type==="ab") return `<p>${t.stem} … ponieważ …</p><p class="ans">→ ${L[t.okA]}${t.okR+1}: ${t.A[t.okA]} ${t.R[t.okR]}</p>`;
+  if(t.type==="pf") return t.items.map((it,k)=>`<p>${k+1}. ${it.s} <span class="ans">${it.v?"P":"F"}</span></p>`).join("");
+  if(t.type==="fill"){ let g=0; return "<p>"+t.parts.map(p=>typeof p==="string"?p:`<span class="ans">[(${++g}) ${p.o[0]}]</span>`).join("")+"</p>"; }
 }
 function renderKey(){
   const box=$("key"); box.innerHTML="";
   T.forEach((t,k)=>{
     const d=el("div","keyitem");
-    d.append(el("div","zhead",`<span class="z">Zadanie ${k+1}. (0–${maxPts(t)})</span><span class="t">${esc(t.topic)}</span>`));
-    if(t.ctx) d.append(el("p","ctx",esc(t.ctx)));
+    d.append(el("div","zhead",`<span class="z">Zadanie ${k+1}. (0–${maxPts(t)})</span><span class="t">${escT(t.topic)}</span>`));
+    if(t.ctx) d.append(el("p","ctx",t.ctx));
     d.append(el("div",null,keyHTML(t)));
+    if(t.steps) d.append(el("p","muted",t.steps.join(" → ")));
     if(t.e) d.append(el("p","muted",t.e));
     box.append(d);
   });
 }
+const reEsc = s => s.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");
 function parseResults(text){
-  const re=/Fale mechaniczne\s*\|\s*([^|\n]+?)\s*\|\s*(\d+)\s*\/\s*(\d+)\s*pkt\s*\|\s*do powtórki:\s*([^\n]*)/g;
+  const re=new RegExp(reEsc(QUIZ)+"\\s*\\|\\s*([^|\\n]+?)\\s*\\|\\s*(\\d+)\\s*\\/\\s*(\\d+)\\s*pkt\\s*\\|\\s*do powtórki:\\s*([^\\n]*)","g");
   const byName=new Map(); let m;
   while((m=re.exec(text))){
     const miss=[]; const zr=/zad\.\s*(\d+)(?:\s*\(([^)]*)\))?/g; let z;
@@ -432,7 +511,7 @@ function parseResults(text){
 }
 function renderStats(){
   const S=parseResults($("paste").value), out=$("stats"); out.innerHTML="";
-  if(!S.length){ $("statInfo").textContent="Nie znalazłam żadnego wyniku. Sprawdź, czy wklejone linijki zaczynają się od „Fale mechaniczne |”."; return; }
+  if(!S.length){ $("statInfo").textContent=`Nie znalazłam żadnego wyniku. Sprawdź, czy wklejone linijki zaczynają się od „${QUIZ} |”.`; return; }
   const avg=(S.reduce((s,x)=>s+x.pts,0)/S.length).toFixed(1).replace(".",",");
   $("statInfo").textContent=`Uczniów: ${S.length} · średnio ${avg} / ${TOTAL} pkt`;
   let rows="";
@@ -441,10 +520,10 @@ function renderStats(){
     const pct=Math.round(who.length/S.length*100);
     const cnt={}; who.forEach(s=>s.miss.filter(x=>x.n===n).forEach(x=>x.parts.forEach(p=>cnt[p]=(cnt[p]||0)+1)));
     const parts=Object.entries(cnt).sort((a,b)=>b[1]-a[1]).map(([p,c])=>`${p}: ${c}×`).join(", ");
-    rows+=`<tr><td><b>${n}.</b> ${esc(t.topic)}</td><td class="${pct>=50?"hot":""}"><span class="meter"><i style="width:${pct}%"></i></span>${who.length} z ${S.length}</td><td>${parts?esc(parts):(who.length?"całe zadanie":"–")}</td></tr>`;
+    rows+=`<tr><td><b>${n}.</b> ${escT(t.topic)}</td><td class="${pct>=50?"hot":""}"><span class="meter"><i style="width:${pct}%"></i></span>${who.length} z ${S.length}</td><td>${parts?escT(parts):(who.length?"całe zadanie":"–")}</td></tr>`;
   });
   const t1=el("div","tablewrap",`<table><thead><tr><th>Zadanie</th><th>Ilu straciło punkty</th><th>Gdzie najczęściej</th></tr></thead><tbody>${rows}</tbody></table>`);
-  const srows=S.sort((a,b)=>a.pts-b.pts).map(s=>`<tr><td>${esc(s.name)}</td><td>${s.pts}/${s.max}</td><td>${esc(s.raw)}</td></tr>`).join("");
+  const srows=S.sort((a,b)=>a.pts-b.pts).map(s=>`<tr><td>${escT(s.name)}</td><td>${s.pts}/${s.max}</td><td>${escT(s.raw)}</td></tr>`).join("");
   const t2=el("div","tablewrap",`<table><thead><tr><th>Uczeń</th><th>Wynik</th><th>Do powtórki</th></tr></thead><tbody>${srows}</tbody></table>`);
   out.append(el("p","muted","Na czerwono: zadania, w których punkty straciła co najmniej połowa uczniów. Od nich zacznij lekcję."), t1, el("h2",null,"Uczniowie"), t2);
 }
@@ -453,5 +532,5 @@ $("teacherBtn").addEventListener("click",()=>{ renderKey(); show("teacher"); });
 $("backBtn").addEventListener("click",()=>show("start"));
 
 </script>
-
-</body></html>
+</body>
+</html>

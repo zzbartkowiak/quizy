@@ -1,10 +1,13 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
-<title>Rozgrzewka z dynamiki 2</title>
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Rozgrzewka: dynamika 2</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gelasio:wght@500;600;700&family=Source+Sans+3:wght@400;600;700&display=swap">
 <style>
-/* Układ: jedna kolumna jak strona arkusza CKE; nagłówek „Zadanie n. (0–k)”, polecenie pogrubione, potem odpowiedzi i ramka wyjaśnienia */
 :root{
   --bg:#F5F7FA; --paper:#FFFFFF; --ink:#16233A; --muted:#55627A; --line:#D7DEE8;
   --navy:#1B3A6B; --azure:#2E6DA4; --berry:#C2185B; --emerald:#1B7A5A; --amber:#B8860B;
@@ -21,9 +24,11 @@
   --navy:#9DB8E6; --azure:#6FA6DC; --berry:#F06292; --emerald:#4DC497; --amber:#E2B34A;
   --ok-bg:#123629; --bad-bg:#3A1626; --note-bg:#17304F; --sel-bg:#1E3A5F; color-scheme:dark}
 *{box-sizing:border-box}
-body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.5;
-  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:20px 40px}
-.wrap{max-width:660px;margin:0 auto;display:flex;flex-direction:column;gap:18px}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.5;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
+  padding-top:max(20px,env(safe-area-inset-top,0px));padding-bottom:max(40px,env(safe-area-inset-bottom,0px))}
+.wrap{max-width:660px;margin:0 auto;display:flex;flex-direction:column;gap:18px;width:100%}
 .eyebrow{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--azure);font-weight:700}
 h1,h2{font-family:var(--display);color:var(--navy);text-wrap:balance;margin:0;line-height:1.2}
 h1{font-size:30px} h2{font-size:21px;font-weight:600}
@@ -62,7 +67,7 @@ button:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
 .pfbtns{display:flex;gap:6px}
 .pfb{font:inherit;font-weight:700;width:44px;height:40px;border:1.5px solid var(--line);border-radius:8px;background:var(--paper);color:var(--ink);cursor:pointer}
 .pfb.sel{border-color:var(--azure);background:var(--sel-bg)}
-.note{grid-column:2 / -1;font-size:15px}
+.note{grid-column:2 / -1;font-size:15px;display:flex;flex-direction:column;gap:6px}
 .fill{line-height:2.3}
 .gap{display:inline-flex;gap:4px;flex-wrap:wrap;vertical-align:middle}
 .pill{font:inherit;font-size:16px;line-height:1.3;padding:5px 10px;border:1.5px solid var(--line);border-radius:999px;background:var(--paper);color:var(--ink);cursor:pointer}
@@ -71,9 +76,14 @@ button:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
 .abgrid{display:flex;flex-direction:column;gap:12px}
 .abrow{display:flex;gap:10px;flex-wrap:wrap}
 .abrow .opt{flex:1 1 140px;width:auto}
-.why{border-left:4px solid var(--amber);background:var(--note-bg);padding:12px 14px;border-radius:0 8px 8px 0;display:flex;flex-direction:column;gap:8px}
+.why{border-left:4px solid var(--amber);background:var(--note-bg);padding:12px 14px;border-radius:0 8px 8px 0;display:flex;flex-direction:column;gap:10px}
 .verdict{font-weight:700}
 .verdict.good{color:var(--emerald)} .verdict.wrong{color:var(--berry)}
+.wrongbox{border-left:4px solid var(--berry);background:var(--bad-bg);padding:10px 12px;border-radius:0 8px 8px 0;display:flex;flex-direction:column;gap:6px;font-size:16px}
+.wrongbox .h{font-weight:700;color:var(--berry);font-size:14px;text-transform:uppercase;letter-spacing:.04em}
+.stepsbox{display:flex;flex-direction:column;gap:6px}
+.stepsbox .h{font-weight:700;color:var(--navy);font-size:14px;text-transform:uppercase;letter-spacing:.04em}
+.stepsbox ol{margin:0;padding-left:1.4em;display:flex;flex-direction:column;gap:4px}
 .formula{font-family:var(--display);font-style:italic;white-space:nowrap}
 .score{font-family:var(--display);font-size:56px;color:var(--navy);line-height:1;font-variant-numeric:tabular-nums}
 .score small{font-size:24px;color:var(--muted)}
@@ -97,13 +107,14 @@ th{font-size:13px;color:var(--muted);font-weight:600}
 .keyitem .ans{color:var(--emerald);font-weight:600}
 @media (prefers-reduced-motion: reduce){.bar>span{transition:none}}
 </style>
-
+</head>
+<body>
 <main class="wrap">
 
   <section id="start" class="wrap">
     <div>
       <div class="eyebrow">Rozgrzewka przed lekcją · fizyka rozszerzona</div>
-      <h1>Dynamika <span class="muted" style="font-size:20px">· zestaw 2</span></h1>
+      <h1>Dynamika 2</h1>
     </div>
     <div class="facts">
       <span><b>8</b> zadań</span><span><b>16</b> pkt</span><span>około <b>7 min</b></span><span>zadania w stylu matury CKE</span>
@@ -111,7 +122,7 @@ th{font-size:13px;color:var(--muted);font-weight:600}
     <div class="card">
       <label for="imie">Twoje imię i pierwsza litera nazwiska</label>
       <input type="text" id="imie" placeholder="np. Ola K." autocomplete="name" maxlength="40">
-      <p class="muted" style="font-size:15px">Zaznacz odpowiedź i kliknij „Sprawdź”. Zobaczysz, co jest dobrze, co źle i dlaczego. Na końcu skopiujesz wynik i wkleisz go na Discordzie.</p>
+      <p class="muted" style="font-size:15px">Zaznacz odpowiedź i kliknij „Sprawdź”. Zobaczysz, co jest dobrze, co źle i dlaczego. Gdy się pomylisz, dostaniesz też wyjaśnienie Twojego błędu i rozwiązanie krok po kroku. Na końcu skopiujesz wynik i wkleisz go na Discordzie.</p>
       <p id="nameMsg" role="alert" style="color:var(--berry);font-weight:600;font-size:15px" hidden>Wpisz imię i pierwszą literę nazwiska (co najmniej 2 znaki).</p>
       <button class="btn" id="startBtn">Zaczynam</button>
     </div>
@@ -149,12 +160,12 @@ th{font-size:13px;color:var(--muted);font-weight:600}
   <section id="teacher" class="wrap" hidden>
     <div>
       <div class="eyebrow">Tylko dla Ciebie · panel nauczyciela</div>
-      <h1>Dynamika 2: wyniki i klucz</h1>
+      <h1 id="tTitle"></h1>
     </div>
     <div class="card">
       <h2>Wyniki uczniów</h2>
       <label for="paste">Wklej wiadomości z kanału Discorda (może być cały kanał naraz)</label>
-      <textarea id="paste" rows="5" placeholder="Dynamika 2 | Ola K. | 12/16 pkt | do powtórki: zad. 2 (zd. 2), zad. 4"></textarea>
+      <textarea id="paste" rows="5"></textarea>
       <div class="row"><button class="btn" id="statBtn">Policz</button><span class="muted" id="statInfo"></span></div>
       <div id="stats"></div>
     </div>
@@ -171,83 +182,120 @@ th{font-size:13px;color:var(--muted);font-weight:600}
 
 <script>
 const QUIZ = "Dynamika 2";
-/* Typy: mc = dokończ zdanie A–D (ok = indeks poprawnej), pf = prawda/fałsz (każde zdanie 1 pkt),
-   fill = uzupełnij zdania (każda luka 1 pkt, pierwsza opcja poprawna), ab = A albo B + uzasadnienie 1–3 (1 pkt za komplet). */
 const T = [
-  { type:"mc", topic:"II zasada dynamiki",
+  { type:"mc", topic:"Przyspieszenie a prędkość",
+    ctx:"Piłkę rzucono pionowo w górę. Opór powietrza pomijamy.",
     cmd:"Dokończ zdanie. Wybierz właściwą odpowiedź spośród podanych.",
-    stem:"Piłkę rzucono pionowo w górę. Opór powietrza pomijamy. W najwyższym punkcie toru przyspieszenie piłki",
-    opts:["jest równe g i skierowane w dół.","jest równe zeru, bo piłka stoi.","jest równe g i skierowane w górę.","jest mniejsze od g, ale niezerowe."], ok:0,
-    e:"Na piłkę cały czas działa tylko siła ciężkości, więc z II zasady <span class=\"formula\">a = F / m = g</span>, w dół. W najwyższym punkcie zeruje się prędkość, a nie przyspieszenie.<br><b>Pułapka:</b> v = 0 nie oznacza a = 0. Gdyby przyspieszenie było zerowe, piłka zawisłaby w powietrzu." },
+    stem:"W najwyższym punkcie lotu piłka ma",
+    opts:["prędkość zero i przyspieszenie g skierowane w dół.","prędkość zero i przyspieszenie także równe zeru.","największą prędkość i przyspieszenie równe zeru.","prędkość zero i przyspieszenie g skierowane w górę."], ok:0,
+    w:{ 1:"Gdyby przyspieszenie było zerowe, piłka zostałaby w górze na zawsze (I zasada). Na piłkę cały czas działa ciężar, więc przyspieszenie przez cały lot wynosi g w dół — także na samej górze.",
+        2:"Na górze piłka zatrzymuje się na chwilę i zawraca, więc jej prędkość jest równa zeru, a nie największa.",
+        3:"Jedyna siła to ciężar, skierowany w dół. Przyspieszenie ma zwrot siły wypadkowej, więc jest skierowane w dół, nigdy w górę." },
+    steps:["Jedyna siła: ciężar mg (w dół).","a = F/m = g, w dół, przez cały lot.","Na górze v = 0, ale a = g."],
+    e:"<b>Pułapka:</b> v = 0 nie oznacza a = 0. Przyspieszenie zależy od siły, a nie od prędkości." },
 
   { type:"pf", topic:"Układ ciał połączonych nicią",
-    ctx:"Dwa klocki leżą na gładkim stole (tarcie pomijamy) i są połączone lekką nicią. Klocek 2 (3 kg) ciągniemy poziomo siłą 8 N, a za nim jedzie klocek 1 (1 kg).",
+    ctx:"Dwa klocki leżą na gładkim stole, połączone lekką nicią: lżejszy z przodu, cięższy z tyłu. Uczeń ciągnie lżejszy klocek stałą siłą F.",
     cmd:"Oceń prawdziwość poniższych zdań. Zaznacz P, jeśli zdanie jest prawdziwe, albo F – jeśli jest fałszywe.",
     items:[
-      { s:"Oba klocki poruszają się z przyspieszeniem 2 m/s².", v:true,
-        e:"Klocki jadą razem, więc liczymy je jako jedno ciało: <span class=\"formula\">a = F / (m₁ + m₂) = 8 N / 4 kg = 2 m/s²</span>." },
-      { s:"Siła napięcia nici (siła, z jaką nić ciągnie klocek) ma wartość 8 N.", v:false,
-        e:"Nić rozpędza tylko klocek 1: <span class=\"formula\">N = m₁ · a = 1 kg · 2 m/s² = 2 N</span>. Pozostałe 6 N idzie na rozpędzenie klocka 2." },
-      { s:"Gdy tą samą siłą pociągniemy klocek 1, a klocek 2 pojedzie z tyłu, napięcie nici wzrośnie.", v:true,
-        e:"Przyspieszenie zostaje 2 m/s², ale nić ciągnie teraz cięższy klocek: <span class=\"formula\">N = 3 kg · 2 m/s² = 6 N</span>." }
+      { s:"Oba klocki poruszają się z takim samym przyspieszeniem.", v:true,
+        e:"Nić jest nierozciągliwa, więc klocki jadą razem.",
+        w:"Gdyby klocki miały różne przyspieszenia, odległość między nimi by się zmieniała, a nić by się rozciągała albo luzowała. Klocki połączone napiętą nicią poruszają się jak jedno ciało." },
+      { s:"Siła napięcia nici jest równa sile F.", v:false,
+        e:"Napięcie jest mniejsze od F: nić rozpędza tylko cięższy klocek, a F rozpędza oba.",
+        w:"Siła F musi rozpędzić oba klocki (cały układ). Nić ciągnie tylko klocek tylny, czyli część masy. Przy tym samym przyspieszeniu na mniejszą masę wystarcza mniejsza siła: N = m_tylny·a < F." },
+      { s:"Gdyby uczeń ciągnął z tą samą siłą cięższy klocek (zamieniając je miejscami), napięcie nici byłoby mniejsze.", v:true,
+        e:"Teraz nić rozpędza lżejszy klocek, a przyspieszenie układu jest takie samo.",
+        w:"Przyspieszenie a = F/(m₁ + m₂) się nie zmienia. Nić ciągnie teraz klocek lżejszy, więc wystarczy mniejsza siła: N = m_lekki·a." }
     ]},
 
   { type:"fill", topic:"Tarcie kinetyczne",
-    ctx:"Prostopadłościenną skrzynię przesuwamy ruchem jednostajnym po poziomej podłodze. Działa na nią siła tarcia kinetycznego (tarcia podczas ślizgania się).",
+    ctx:"Uczeń przesuwa ze stałą prędkością drewniany klocek po stole, raz leżący na dużej ścianie, raz postawiony na małej. Siła tarcia kinetycznego: <span class=\"formula\">T = μk·N</span>.",
     cmd:"Uzupełnij zdania. Wybierz właściwą odpowiedź w każdej luce.",
-    parts:["Gdy postawimy skrzynię na mniejszej ścianie (mniejsza powierzchnia styku), siła tarcia ",{o:["nie zmieni się","wzrośnie"]},". Gdy włożymy do skrzyni książki, siła tarcia ",{o:["wzrośnie","nie zmieni się"]},". Zwykle współczynnik tarcia kinetycznego jest ",{o:["mniejszy","większy"]}," od współczynnika tarcia statycznego."],
-    e:"<span class=\"formula\">T = μ · N</span>. Tarcie zależy od nacisku i od rodzaju powierzchni, a nie od pola styku. Książki zwiększają nacisk, więc tarcie rośnie.<br><b>Zapamiętaj:</b> μk &lt; μs. Dlatego najtrudniej jest ruszyć szafę z miejsca, a potem pcha się ją lżej." },
+    parts:["Siła tarcia w obu przypadkach jest ",
+      {o:["taka sama","różna"], w:"We wzorze T = μk·N nie ma pola powierzchni. Na małej ścianie nacisk na każdy cm² jest większy, ale cm² jest mniej — efekty się znoszą."},
+      ", bo tarcie zależy od siły nacisku i ",
+      {o:["rodzaju powierzchni","pola powierzchni styku"], w:"Współczynnik μ opisuje rodzaj i stan powierzchni (drewno o drewno, guma o asfalt). Pole styku nie ma znaczenia (w modelu ze szkoły)."},
+      ". Zwykle tarcie kinetyczne jest ",
+      {o:["mniejsze od","większe od"], w:"Łatwiej utrzymać ruch niż go zacząć: μk < μs. Dlatego trudno ruszyć szafę, a potem jest łatwiej ją przesuwać."},
+      " największego tarcia statycznego."],
+    steps:["T = μk·N.","N = mg — tak samo dla obu ustawień.","μk < μs → ruszyć trudniej niż pchać."],
+    e:"<b>Zapamiętaj:</b> tarcie nie zależy od pola powierzchni styku, tylko od nacisku i rodzaju powierzchni." },
 
   { type:"mc", topic:"Układ nieinercjalny",
+    ctx:"Na suficie autobusu wisi na nitce kulka. Autobus rusza z przystanku z przyspieszeniem.",
     cmd:"Dokończ zdanie. Wybierz właściwą odpowiedź spośród podanych.",
-    stem:"W autobusie wisi na nici mała kulka. Kulka odchyliła się od pionu do tyłu (przeciwnie do kierunku jazdy) o stały kąt α. Autobus",
-    opts:["przyspiesza z a = g · tg α.","hamuje z a = g · tg α.","przyspiesza z a = g · sin α.","jedzie ze stałą prędkością."], ok:0,
-    e:"W układzie autobusu na kulkę działa siła bezwładności <span class=\"formula\">−m·a</span>, zwrócona przeciwnie do przyspieszenia. Kulka odchyla się do tyłu, więc autobus przyspiesza do przodu. Siły się równoważą: <span class=\"formula\">tg α = ma / mg</span>, czyli <span class=\"formula\">a = g · tg α</span>.<br><b>Pułapka:</b> przy hamowaniu kulka odchyla się do przodu, tak jak pasażerowie." },
+    stem:"Podczas ruszania nitka z kulką",
+    opts:["odchyla się do tyłu autobusu.","odchyla się do przodu autobusu.","wisi dokładnie pionowo.","odchyla się w bok autobusu."], ok:0,
+    w:{ 1:"Kulka „chce” zostać w miejscu (bezwładność), a autobus jedzie do przodu, więc kulka zostaje z tyłu. W układzie autobusu siła bezwładności działa przeciwnie do przyspieszenia — do tyłu.",
+        2:"Pionowo wisi, gdy autobus stoi albo jedzie ze stałą prędkością. Przy przyspieszaniu nitka musi być odchylona, żeby jej siła napięcia miała składową poziomą, która rozpędza kulkę.",
+        3:"Autobus przyspiesza do przodu, nie skręca — nie ma powodu do odchylenia w bok. W bok nitka odchyliłaby się na zakręcie." },
+    steps:["W układzie autobusu: siła bezwładności −ma (do tyłu).","Ciężar (w dół) + siła bezwładności (do tyłu) → nitka ustawia się ukośnie do tyłu.","Kąt: tg α = a/g."],
+    e:"<b>Zapamiętaj:</b> taką kulkę można użyć jako przyspieszeniomierza: tg α = a/g." },
 
   { type:"ab", topic:"Ruch po okręgu",
-    ctx:"Samochód objeżdża rondo (łuk okręgu) ze stałą wartością prędkości 30 km/h.",
+    ctx:"Samochód jedzie po rondzie ze stałą szybkością 30 km/h.",
     cmd:"Dokończ zdanie. Wybierz odpowiedź A albo B oraz jej uzasadnienie 1., 2. albo 3.",
-    stem:"Przyspieszenie samochodu jest",
-    A:["różne od zera,","równe zeru,"], okA:0,
-    R:["zmienia się kierunek wektora prędkości.","wartość prędkości się nie zmienia.","siła odśrodkowa równoważy dośrodkową."], okR:0,
-    e:"Poprawnie: <b>A1</b>. Prędkość to wektor (ma wartość i kierunek). Na rondzie kierunek ciągle się zmienia, więc jest przyspieszenie dośrodkowe: <span class=\"formula\">a = v² / r</span>.<br><b>Pułapka:</b> siła odśrodkowa nie istnieje dla obserwatora na chodniku. Gdyby coś równoważyło siłę dośrodkową, samochód pojechałby prosto." },
+    stem:"Przyspieszenie samochodu",
+    A:["jest równe zeru,","jest różne od zera,"], okA:1,
+    R:["zmienia się kierunek prędkości, a prędkość to wektor.","szybkość samochodu jest cały czas stała.","na samochód nie działa żadna siła wypadkowa."], okR:0,
+    wA:["Stała szybkość to nie stała prędkość. Prędkość ma kierunek, a na rondzie ciągle się on zmienia. Zmiana prędkości = przyspieszenie (dośrodkowe).",null],
+    wR:[null,"Stała jest tylko wartość prędkości (szybkość). To wyjaśnia, dlaczego nie ma przyspieszenia STYCZNEGO, ale nie wyklucza dośrodkowego.","Na samochód działa siła wypadkowa skierowana do środka ronda (tarcie). Bez niej samochód pojechałby prosto."],
+    steps:["Prędkość to wektor: zmiana kierunku = zmiana prędkości.","Zmiana prędkości w czasie = przyspieszenie.","Na rondzie: a = v²/r, do środka."],
+    e:"Poprawnie: <b>B1</b>.<br><b>Zapamiętaj:</b> ruch jednostajny po okręgu jest ruchem przyspieszonym (przyspieszenie dośrodkowe)." },
 
   { type:"pf", topic:"Siła dośrodkowa – wypukły most",
-    ctx:"Samochód o masie m przejeżdża przez szczyt wypukłego mostu (łuk okręgu o promieniu r) z prędkością v.",
+    ctx:"Samochód przejeżdża przez szczyt wypukłego mostu (łuk okręgu wygięty w górę).",
     cmd:"Oceń prawdziwość poniższych zdań. Zaznacz P, jeśli zdanie jest prawdziwe, albo F – jeśli jest fałszywe.",
     items:[
-      { s:"Na szczycie mostu siła wypadkowa działająca na samochód jest skierowana w dół.", v:true,
-        e:"Środek okręgu leży pod mostem, a wypadkowa w ruchu po okręgu zawsze wskazuje środek." },
-      { s:"Na szczycie mostu samochód naciska na most siłą większą niż mg.", v:false,
-        e:"<span class=\"formula\">mg − N = mv² / r</span>, więc <span class=\"formula\">N = mg − mv² / r</span>, czyli mniej niż mg. Dlatego na „hopce” czujesz, że lekko podnosisz się z fotela." },
-      { s:"Im szybciej samochód jedzie, tym mniejszy jest jego nacisk na most.", v:true,
-        e:"Ze wzoru <span class=\"formula\">N = mg − mv² / r</span>: większe v → mniejsze N. Przy <span class=\"formula\">v² = g · r</span> nacisk spada do zera i koła odrywają się od jezdni." }
+      { s:"Na szczycie mostu siła nacisku samochodu na jezdnię jest mniejsza niż na płaskiej drodze.", v:true,
+        e:"Na szczycie <span class=\"formula\">N = mg − mv²/r</span>.",
+        w:"Środek okręgu jest pod mostem, więc siła wypadkowa musi być skierowana w dół. Ciężar musi „wygrywać” z siłą nacisku jezdni — dlatego nacisk jest mniejszy od ciężaru." },
+      { s:"Im szybciej samochód jedzie, tym mniejszy jest nacisk na szczycie mostu.", v:true,
+        e:"Większe v → większe mv²/r → mniejsze N.",
+        w:"Przy większej prędkości potrzeba większej siły dośrodkowej, więc nacisk jezdni musi bardziej zmaleć. Przy dużej prędkości N spada do zera i koła tracą kontakt z jezdnią." },
+      { s:"Na szczycie mostu siła dośrodkowa jest skierowana w górę.", v:false,
+        e:"Jest skierowana w dół — do środka okręgu, który leży pod mostem.",
+        w:"Siła dośrodkowa wskazuje zawsze środek okręgu. Most jest wypukły, więc środek jego łuku jest pod spodem — siła dośrodkowa działa w dół." }
     ]},
 
-  { type:"fill", topic:"Równia pochyła z tarciem",
-    ctx:"Klocek zsuwa się z równi pochyłej (pochylni nachylonej pod kątem α) ruchem przyspieszonym. Między klockiem a równią działa tarcie o współczynniku μ.",
-    cmd:"Uzupełnij zdania. Wybierz właściwą odpowiedź w każdej luce.",
-    parts:["Siła tarcia działająca na klocek jest skierowana ",{o:["w górę równi","w dół równi"]},". Przyspieszenie klocka jest ",{o:["mniejsze od","równe"]}," g · sin α. Gdy zwiększymy masę klocka, jego przyspieszenie ",{o:["nie zmieni się","wzrośnie"]},"."],
-    e:"Tarcie zawsze przeciwdziała ruchowi, więc działa w górę równi. Z II zasady: <span class=\"formula\">a = g(sin α − μ cos α)</span>, czyli mniej niż g · sin α (tyle byłoby bez tarcia).<br><b>Zapamiętaj:</b> masa skraca się we wzorze, więc ciężki i lekki klocek z tego samego materiału zsuwają się tak samo szybko." },
+  { type:"mc", topic:"Równia pochyła z tarciem",
+    ctx:"Klocek zsuwa się z przyspieszeniem po równi pochyłej z tarciem. Jego przyspieszenie wynosi <span class=\"formula\">a = g(sin α − μ cos α)</span>.",
+    cmd:"Dokończ zdanie. Wybierz właściwą odpowiedź spośród podanych.",
+    stem:"Gdy na klocek położymy drugi taki sam klocek, przyspieszenie",
+    opts:["nie zmieni się, bo masa we wzorze się skraca.","zmaleje 2 razy, bo masa wzrośnie 2 razy.","wzrośnie 2 razy, bo ciężar wzrośnie 2 razy.","zmaleje, bo wzrośnie siła tarcia o równię."], ok:0,
+    w:{ 1:"Masa rzeczywiście wzrośnie 2 razy, ale siła zsuwająca (mg sin α) i tarcie (μmg cos α) też wzrosną 2 razy. Siła wypadkowa i masa rosną razem, więc a = F/m zostaje takie samo.",
+        2:"Ciężar rośnie 2 razy, ale masa też rośnie 2 razy. Przyspieszenie a = F/m się nie zmienia — tak jak w spadku swobodnym lekkie i ciężkie ciała spadają tak samo.",
+        3:"Tarcie rzeczywiście wzrośnie (większy nacisk), ale siła zsuwająca też wzrośnie, w tej samej proporcji. Obie są proporcjonalne do m." },
+    steps:["Siła zsuwająca: mg sin α; tarcie: μmg cos α.","F_wyp = mg(sin α − μ cos α).","a = F_wyp/m = g(sin α − μ cos α) — masy brak."],
+    e:"<b>Zapamiętaj:</b> na równi (z tarciem i bez) przyspieszenie nie zależy od masy ciała." },
 
-  { type:"ab", topic:"III zasada dynamiki",
-    ctx:"Książka leży nieruchomo na stole.",
-    cmd:"Dokończ zdanie. Wybierz odpowiedź A albo B oraz jej uzasadnienie 1., 2. albo 3.",
-    stem:"Siła, którą stół działa na książkę, oraz ciężar książki",
-    A:["nie są parą sił z III zasady dynamiki,","są parą sił z III zasady dynamiki,"], okA:0,
-    R:["obie działają na to samo ciało, czyli na książkę.","mają równe wartości i przeciwne zwroty.","obie wynikają z przyciągania książki przez Ziemię."], okR:0,
-    e:"Poprawnie: <b>A1</b>. Siły z III zasady działają zawsze na <i>dwa różne</i> ciała. Para dla ciężaru książki to siła, którą książka przyciąga Ziemię. Para dla siły od stołu to nacisk książki na stół.<br><b>Pułapka:</b> zdanie 2. jest prawdziwe, ale wynika z I zasady (książka spoczywa), a nie z III." }
+  { type:"fill", topic:"III zasada dynamiki",
+    ctx:"Książka leży nieruchomo na stole. Działają na nią: ciężar (Ziemia przyciąga książkę) i siła sprężystości stołu.",
+    cmd:"Uzupełnij zdania. Wybierz właściwą odpowiedź w każdej luce.",
+    parts:["Ciężar książki i siła sprężystości stołu ",
+      {o:["równoważą się","są akcją i reakcją"], w:"Obie siły działają na TĘ SAMĄ książkę, a siły z III zasady działają zawsze na dwa różne ciała. Te dwie siły się po prostu równoważą (I zasada)."},
+      ". Siłą reakcji do ciężaru książki jest siła, którą ",
+      {o:["książka przyciąga Ziemię","stół podpiera książkę"], w:"Ciężar to Ziemia ciągnąca książkę. Para do niego to książka ciągnąca Ziemię — tak samo grawitacyjna, równa i przeciwnie skierowana."},
+      ". Siły akcji i reakcji ",
+      {o:["nie mogą się równoważyć","zawsze się równoważą"], w:"Siły akcji i reakcji działają na różne ciała, więc nie można ich dodawać jako sił działających na jedno ciało. Dlatego nigdy się nie równoważą."}, "."],
+    steps:["Para z III zasady: ten sam rodzaj siły, dwa różne ciała.","Ziemia → książka (ciężar) ⇄ książka → Ziemia.","Stół → książka (sprężystość) ⇄ książka → stół (nacisk)."],
+    e:"<b>Pułapka:</b> równe i przeciwne siły na tym samym ciele to równowaga (I zasada), a nie akcja i reakcja (III zasada)." }
 ];
+
 
 const $ = id => document.getElementById(id);
 const L = ["A","B","C","D"];
 const maxPts = t => t.type==="pf" ? t.items.length : t.type==="fill" ? t.parts.filter(p=>typeof p!=="string").length : 1;
 const TOTAL = T.reduce((s,t)=>s+maxPts(t),0);
 let name="", i=0, pts=0, log=[], ans={}, checked=false;
+let isTeacher = false;
+
+$("tTitle").textContent = QUIZ + ": wyniki i klucz";
+$("paste").placeholder = QUIZ + " | Ola K. | 12/16 pkt | do powtórki: zad. 2 (zd. 2), zad. 5";
 
 function shuffle(n){ const a=[...Array(n).keys()]; for(let k=n-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[a[k],a[j]]=[a[j],a[k]];} return a; }
 function show(id){ for(const s of ["start","quiz","result","teacher"]) $(s).hidden = s!==id; $("teacherBtn").hidden = !(isTeacher && id==="start"); window.scrollTo(0,0); }
-let isTeacher = false;
 function el(tag, cls, html){ const e=document.createElement(tag); if(cls) e.className=cls; if(html!=null) e.innerHTML=html; return e; }
 
 try{ const v=localStorage.getItem("quiz-imie"); if(v) $("imie").value=v; }catch(e){}
@@ -289,8 +337,8 @@ function renderMC(t,body){
   body.append(el("p",null,t.stem+" …"));
   const box=el("div","opts"); body.append(box); const btns=[];
   shuffle(t.opts.length).forEach((src,pos)=>{
-    const b=el("button","opt"); b.id=`mc-${pos}`; b.dataset.src=src;
-    b.append(el("span","k",L[pos]+"."), Object.assign(el("span"),{textContent:t.opts[src]}));
+    const b=el("button","opt"); b.dataset.src=src;
+    b.append(el("span","k",L[pos]+"."), el("span",null,t.opts[src]));
     b.addEventListener("click",()=>pick(btns,b,"x",src,1)); btns.push(b); box.append(b);
   });
 }
@@ -298,7 +346,7 @@ function renderPF(t,body){
   const box=el("div","pf"); body.append(box);
   t.items.forEach((it,k)=>{
     const r=el("div","pfrow"); r.id=`pf-${k}`;
-    r.append(el("span","n",(k+1)+"."), Object.assign(el("span","s"),{textContent:it.s}));
+    r.append(el("span","n",(k+1)+"."), el("span","s",it.s));
     const bb=el("div","pfbtns"); const g=[];
     for(const [lab,val] of [["P",true],["F",false]]){
       const b=el("button","pfb",lab); b.dataset.v=val; b.setAttribute("aria-label",`Zdanie ${k+1}: ${lab==="P"?"prawda":"fałsz"}`);
@@ -311,11 +359,11 @@ function renderFill(t,body){
   const p=el("p","fill"); body.append(p); let g=0;
   const need=t.parts.filter(x=>typeof x!=="string").length;
   for(const part of t.parts){
-    if(typeof part==="string"){ p.append(document.createTextNode(part)); continue; }
+    if(typeof part==="string"){ p.append(el("span",null,part)); continue; }
     const k=g++; const span=el("span","gap"); span.id=`gap-${k}`; const grp=[];
     span.append(el("span","gaplab",`(${k+1})`));
     shuffle(part.o.length).forEach(src=>{
-      const b=el("button","pill"); b.textContent=part.o[src]; b.dataset.src=src;
+      const b=el("button","pill",part.o[src]); b.dataset.src=src;
       b.addEventListener("click",()=>pick(grp,b,k,src,need)); grp.push(b); span.append(b);
     });
     p.append(span);
@@ -326,17 +374,28 @@ function renderAB(t,body){
   const g=el("div","abgrid"); body.append(g);
   const r1=el("div","abrow"), ga=[];
   t.A.forEach((a,k)=>{ const b=el("button","opt"); b.id=`ab-a${k}`; b.dataset.src=k;
-    b.append(el("span","k",L[k]+"."), Object.assign(el("span"),{textContent:a}));
+    b.append(el("span","k",L[k]+"."), el("span",null,a));
     b.addEventListener("click",()=>pick(ga,b,"a",k,2)); ga.push(b); r1.append(b); });
   g.append(r1, el("p","muted","ponieważ"));
   const r2=el("div","opts"), gr=[];
   t.R.forEach((r,k)=>{ const b=el("button","opt"); b.id=`ab-r${k}`; b.dataset.src=k;
-    b.append(el("span","k",(k+1)+"."), Object.assign(el("span"),{textContent:r}));
+    b.append(el("span","k",(k+1)+"."), el("span",null,r));
     b.addEventListener("click",()=>pick(gr,b,"r",k,2)); gr.push(b); r2.append(b); });
   g.append(r2);
 }
 
+const stripT = s => String(s).replace(/<[^>]*>/g,"");
+function wrongBox(title, items){
+  const d=el("div","wrongbox"); d.append(el("span","h",title));
+  for(const it of items) d.append(el("span",null,(it.lead?`<b>${it.lead}</b> `:"")+it.text));
+  return d;
+}
+function stepsBox(steps){
+  const d=el("div","stepsbox"); d.append(el("span","h","Rozwiązanie krok po kroku"));
+  const ol=el("ol"); for(const s of steps) ol.append(el("li",null,s)); d.append(ol); return d;
+}
 function mark(btn, good){ btn.classList.add(good?"ok":"bad"); }
+
 function onCheck(){
   if(checked) return; checked=true;
   const t=T[i]; let got=0; const why=$("why"); why.innerHTML=""; const badp=[];
@@ -344,30 +403,50 @@ function onCheck(){
   if(t.type==="mc"){
     got = ans.x===t.ok ? 1 : 0;
     document.querySelectorAll("#qcard .opt").forEach(b=>{ const s=+b.dataset.src; if(s===t.ok) mark(b,true); else if(s===ans.x) mark(b,false); });
-    why.append(el("span","verdict "+(got?"good":"wrong"), got?"Dobrze. 1 pkt.":"Źle. 0 pkt. Poprawnie: „"+t.opts[t.ok]+"”"), el("span",null,t.e));
+    why.append(el("span","verdict "+(got?"good":"wrong"), got?"Dobrze. 1 pkt.":"Źle. 0 pkt. Poprawnie: „"+t.opts[t.ok]+"”"));
+    if(!got && t.w && t.w[ans.x]) why.append(wrongBox("Gdzie był błąd", [{lead:`Twoja odpowiedź „${t.opts[ans.x]}”:`, text:t.w[ans.x]}]));
+    if(!got && t.steps) why.append(stepsBox(t.steps));
+    why.append(el("span",null,t.e));
   }
   if(t.type==="pf"){
     t.items.forEach((it,k)=>{
       const good = ans[k]===it.v; if(good) got++; else badp.push("zd. "+(k+1));
       const row=$(`pf-${k}`);
       row.querySelectorAll(".pfb").forEach(b=>{ const v=b.dataset.v==="true"; if(v===it.v) mark(b,true); else if(b.classList.contains("sel")) mark(b,false); });
-      row.append(el("span","note",`<b>${it.v?"P":"F"}.</b> ${it.e}`));
+      const note=el("div","note"); note.append(el("span",null,`<b>${it.v?"P":"F"}.</b> ${it.e}`));
+      if(!good && it.w) note.append(wrongBox(`Zaznaczyłeś/aś ${it.v?"F":"P"} — gdzie był błąd`, [{text:it.w}]));
+      row.append(note);
     });
-    why.append(el("span","verdict "+(got===t.items.length?"good":"wrong"), `${got} z ${t.items.length} pkt. Wyjaśnienia są pod każdym zdaniem.`));
+    why.append(el("span","verdict "+(got===t.items.length?"good":"wrong"), `${got} z ${t.items.length} pkt. Wyjaśnienia są pod każdym zdaniem${got<t.items.length?", a przy błędnych dokładniej, na czerwono":""}.`));
   }
   if(t.type==="fill"){
-    let k=0; const right=[];
+    let k=0; const right=[], wr=[];
     for(const part of t.parts){ if(typeof part==="string") continue;
-      const good = ans[k]===0; if(good) got++; else badp.push("luka "+(k+1));
+      const good = ans[k]===0; if(good) got++; else { badp.push("luka "+(k+1)); if(part.w) wr.push({lead:`(${k+1}) Twój wybór „${part.o[ans[k]]}”:`, text:part.w}); }
       $(`gap-${k}`).querySelectorAll(".pill").forEach(b=>{ const s=+b.dataset.src; if(s===0) mark(b,true); else if(s===ans[k]) mark(b,false); });
       right.push(`(${k+1}) ${part.o[0]}`); k++; }
-    why.append(el("span","verdict "+(got===k?"good":"wrong"), `${got} z ${k} pkt. Poprawnie: ${right.join("; ")}.`), el("span",null,t.e));
+    why.append(el("span","verdict "+(got===k?"good":"wrong"), `${got} z ${k} pkt. Poprawnie: ${right.join("; ")}.`));
+    if(wr.length) why.append(wrongBox("Gdzie był błąd", wr));
+    if(got<k && t.steps) why.append(stepsBox(t.steps));
+    why.append(el("span",null,t.e));
   }
   if(t.type==="ab"){
     got = (ans.a===t.okA && ans.r===t.okR) ? 1 : 0;
     document.querySelectorAll("#qcard [id^=ab-a]").forEach(b=>{ const s=+b.dataset.src; if(s===t.okA) mark(b,true); else if(s===ans.a) mark(b,false); });
     document.querySelectorAll("#qcard [id^=ab-r]").forEach(b=>{ const s=+b.dataset.src; if(s===t.okR) mark(b,true); else if(s===ans.r) mark(b,false); });
-    why.append(el("span","verdict "+(got?"good":"wrong"), got?"Dobrze. 1 pkt.":"Źle. 0 pkt. Punkt jest tylko za dobrą odpowiedź i dobre uzasadnienie razem."), el("span",null,t.e));
+    let msg = "Dobrze. 1 pkt.";
+    if(!got){
+      if(ans.a===t.okA) msg="Źle. 0 pkt. Odpowiedź A/B dobra, ale uzasadnienie złe — punkt jest tylko za komplet.";
+      else if(ans.r===t.okR) msg="Źle. 0 pkt. Uzasadnienie dobre, ale odpowiedź A/B zła — punkt jest tylko za komplet.";
+      else msg="Źle. 0 pkt. Odpowiedź i uzasadnienie są złe.";
+    }
+    why.append(el("span","verdict "+(got?"good":"wrong"), msg));
+    const wr=[];
+    if(ans.a!==t.okA && t.wA && t.wA[ans.a]) wr.push({lead:`Twój wybór ${L[ans.a]} („${t.A[ans.a]}”):`, text:t.wA[ans.a]});
+    if(ans.r!==t.okR && t.wR && t.wR[ans.r]) wr.push({lead:`Twoje uzasadnienie ${ans.r+1}.:`, text:t.wR[ans.r]});
+    if(wr.length) why.append(wrongBox("Gdzie był błąd", wr));
+    if(!got && t.steps) why.append(stepsBox(t.steps));
+    why.append(el("span",null,t.e));
   }
   pts+=got; log.push({n:i+1, got, max:maxPts(t), parts:badp});
   $("qscore").textContent=`${pts} / ${TOTAL} pkt`;
@@ -386,7 +465,7 @@ function finish(){
   const ul=$("rmiss"); ul.innerHTML="";
   if(!miss.length) ul.append(el("li",null,"Wszystko dobrze. Nic do powtórki."));
   for(const l of miss){ const t=T[l.n-1]; const li=el("li");
-    li.append(el("span","n",`Zadanie ${l.n} · ${l.got} z ${l.max} pkt`), Object.assign(el("span"),{textContent:t.topic}));
+    li.append(el("span","n",`Zadanie ${l.n} · ${l.got} z ${l.max} pkt`), el("span",null,t.topic));
     ul.append(li); }
   $("copyMsg").hidden=true; show("result");
 }
@@ -400,27 +479,29 @@ $("copyBtn").addEventListener("click",()=>{
 });
 $("againBtn").addEventListener("click",begin);
 
-/* ---------- Panel nauczyciela ---------- */
-const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]));
+
+const escT = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]));
 function keyHTML(t){
-  if(t.type==="mc") return `<p>${esc(t.stem)} …</p><p class="ans">→ ${esc(t.opts[t.ok])}</p>`;
-  if(t.type==="ab") return `<p>${esc(t.stem)} … ponieważ …</p><p class="ans">→ ${L[t.okA]}${t.okR+1}: ${esc(t.A[t.okA])} ${esc(t.R[t.okR])}</p>`;
-  if(t.type==="pf") return t.items.map((it,k)=>`<p>${k+1}. ${esc(it.s)} <span class="ans">${it.v?"P":"F"}</span></p>`).join("");
-  if(t.type==="fill"){ let g=0; return "<p>"+t.parts.map(p=>typeof p==="string"?esc(p):`<span class="ans">[(${++g}) ${esc(p.o[0])}]</span>`).join("")+"</p>"; }
+  if(t.type==="mc") return `<p>${t.stem} …</p><p class="ans">→ ${t.opts[t.ok]}</p>`;
+  if(t.type==="ab") return `<p>${t.stem} … ponieważ …</p><p class="ans">→ ${L[t.okA]}${t.okR+1}: ${t.A[t.okA]} ${t.R[t.okR]}</p>`;
+  if(t.type==="pf") return t.items.map((it,k)=>`<p>${k+1}. ${it.s} <span class="ans">${it.v?"P":"F"}</span></p>`).join("");
+  if(t.type==="fill"){ let g=0; return "<p>"+t.parts.map(p=>typeof p==="string"?p:`<span class="ans">[(${++g}) ${p.o[0]}]</span>`).join("")+"</p>"; }
 }
 function renderKey(){
   const box=$("key"); box.innerHTML="";
   T.forEach((t,k)=>{
     const d=el("div","keyitem");
-    d.append(el("div","zhead",`<span class="z">Zadanie ${k+1}. (0–${maxPts(t)})</span><span class="t">${esc(t.topic)}</span>`));
-    if(t.ctx) d.append(el("p","ctx",esc(t.ctx)));
+    d.append(el("div","zhead",`<span class="z">Zadanie ${k+1}. (0–${maxPts(t)})</span><span class="t">${escT(t.topic)}</span>`));
+    if(t.ctx) d.append(el("p","ctx",t.ctx));
     d.append(el("div",null,keyHTML(t)));
+    if(t.steps) d.append(el("p","muted",t.steps.join(" → ")));
     if(t.e) d.append(el("p","muted",t.e));
     box.append(d);
   });
 }
+const reEsc = s => s.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");
 function parseResults(text){
-  const re=new RegExp(QUIZ+"\\s*\\|\\s*([^|\\n]+?)\\s*\\|\\s*(\\d+)\\s*\\/\\s*(\\d+)\\s*pkt\\s*\\|\\s*do powtórki:\\s*([^\\n]*)","g");
+  const re=new RegExp(reEsc(QUIZ)+"\\s*\\|\\s*([^|\\n]+?)\\s*\\|\\s*(\\d+)\\s*\\/\\s*(\\d+)\\s*pkt\\s*\\|\\s*do powtórki:\\s*([^\\n]*)","g");
   const byName=new Map(); let m;
   while((m=re.exec(text))){
     const miss=[]; const zr=/zad\.\s*(\d+)(?:\s*\(([^)]*)\))?/g; let z;
@@ -440,17 +521,17 @@ function renderStats(){
     const pct=Math.round(who.length/S.length*100);
     const cnt={}; who.forEach(s=>s.miss.filter(x=>x.n===n).forEach(x=>x.parts.forEach(p=>cnt[p]=(cnt[p]||0)+1)));
     const parts=Object.entries(cnt).sort((a,b)=>b[1]-a[1]).map(([p,c])=>`${p}: ${c}×`).join(", ");
-    rows+=`<tr><td><b>${n}.</b> ${esc(t.topic)}</td><td class="${pct>=50?"hot":""}"><span class="meter"><i style="width:${pct}%"></i></span>${who.length} z ${S.length}</td><td>${parts?esc(parts):(who.length?"całe zadanie":"–")}</td></tr>`;
+    rows+=`<tr><td><b>${n}.</b> ${escT(t.topic)}</td><td class="${pct>=50?"hot":""}"><span class="meter"><i style="width:${pct}%"></i></span>${who.length} z ${S.length}</td><td>${parts?escT(parts):(who.length?"całe zadanie":"–")}</td></tr>`;
   });
   const t1=el("div","tablewrap",`<table><thead><tr><th>Zadanie</th><th>Ilu straciło punkty</th><th>Gdzie najczęściej</th></tr></thead><tbody>${rows}</tbody></table>`);
-  const srows=S.sort((a,b)=>a.pts-b.pts).map(s=>`<tr><td>${esc(s.name)}</td><td>${s.pts}/${s.max}</td><td>${esc(s.raw)}</td></tr>`).join("");
+  const srows=S.sort((a,b)=>a.pts-b.pts).map(s=>`<tr><td>${escT(s.name)}</td><td>${s.pts}/${s.max}</td><td>${escT(s.raw)}</td></tr>`).join("");
   const t2=el("div","tablewrap",`<table><thead><tr><th>Uczeń</th><th>Wynik</th><th>Do powtórki</th></tr></thead><tbody>${srows}</tbody></table>`);
   out.append(el("p","muted","Na czerwono: zadania, w których punkty straciła co najmniej połowa uczniów. Od nich zacznij lekcję."), t1, el("h2",null,"Uczniowie"), t2);
 }
 $("statBtn").addEventListener("click",renderStats);
-$("teacherBtn").addEventListener("click",()=>{ if(!isTeacher) return; renderKey(); show("teacher"); });
+$("teacherBtn").addEventListener("click",()=>{ renderKey(); show("teacher"); });
 $("backBtn").addEventListener("click",()=>show("start"));
 
 </script>
-
-</body></html>
+</body>
+</html>
